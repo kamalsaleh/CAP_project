@@ -5020,6 +5020,56 @@ AddDerivationToCAP( MonomorphismIntoSomeInjectiveObject,
     
 end : is_with_given_derivation := true );
 
+## MorphismAsLinearCombinationOfWordsInGeneratingMorphisms
+InstallMethod( AddMorphismAsLinearCombinationOfWordsInGeneratingMorphisms,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "MorphismAsLinearCombinationOfWordsInGeneratingMorphisms", category, func, -1 );
+    
+end );
+
+InstallMethod( AddMorphismAsLinearCombinationOfWordsInGeneratingMorphisms,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "MorphismAsLinearCombinationOfWordsInGeneratingMorphisms", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## MorphismAsWordInGeneratingMorphisms
+InstallMethod( AddMorphismAsWordInGeneratingMorphisms,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "MorphismAsWordInGeneratingMorphisms", category, func, -1 );
+    
+end );
+
+InstallMethod( AddMorphismAsWordInGeneratingMorphisms,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "MorphismAsWordInGeneratingMorphisms", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## MorphismBetweenDirectSums
 InstallMethod( AddMorphismBetweenDirectSums,
                [ IsCapCategory, IsFunction ],

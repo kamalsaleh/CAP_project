@@ -57,6 +57,26 @@ SetOfGeneratingLinearRelationsOfLinearCategory := rec(
   dual_operation := "SetOfGeneratingLinearRelationsOfLinearCategory",
 ),
 
+MorphismAsWordInGeneratingMorphisms := rec(
+  filter_list := [ "category", "morphism" ],
+  input_arguments_names := [ "cat", "alpha" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "MorphismAsWordInGeneratingMorphisms",
+  # the generating morphisms of the opposite category are the opposites of the generating morphisms, and passing to the opposite category reverses the order of traversal
+  dual_postprocessor_func_string := "word -> List( Reversed( word ), mor -> MorphismConstructor( cat, ObjectConstructor( cat, Range( mor ) ), mor, ObjectConstructor( cat, Source( mor ) ) ) )",
+  compatible_with_congruence_of_morphisms := false,
+),
+
+MorphismAsLinearCombinationOfWordsInGeneratingMorphisms := rec(
+  filter_list := [ "category", "morphism" ],
+  input_arguments_names := [ "cat", "alpha" ],
+  return_type := "list_of_pairs_of_element_of_commutative_semiring_of_linear_structure_and_list_of_morphisms",
+  dual_operation := "MorphismAsLinearCombinationOfWordsInGeneratingMorphisms",
+  # see MorphismAsWordInGeneratingMorphisms
+  dual_postprocessor_func_string := "linear_combination -> List( linear_combination, summand -> Pair( summand[1], List( Reversed( summand[2] ), mor -> MorphismConstructor( cat, ObjectConstructor( cat, Range( mor ) ), mor, ObjectConstructor( cat, Source( mor ) ) ) ) ) )",
+  compatible_with_congruence_of_morphisms := false,
+),
+
 LiftAlongMonomorphism := rec(
   filter_list := [ "category", "morphism", "morphism" ],
   input_arguments_names := [ "cat", "iota", "tau" ],

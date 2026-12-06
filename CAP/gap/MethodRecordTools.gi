@@ -19,6 +19,7 @@ BindGlobal( "CAP_INTERNAL_VALID_RETURN_TYPES",
         "morphism_datum",
         "nonneg_integer_or_infinity",
         "list_of_elements_of_commutative_semiring_of_linear_structure",
+        "list_of_pairs_of_element_of_commutative_semiring_of_linear_structure_and_list_of_morphisms",
     ]
 #! @EndCode
 );

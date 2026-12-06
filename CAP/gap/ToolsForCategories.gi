@@ -236,6 +236,13 @@ InstallGlobalFunction( "CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING", function ( stri
         
         return CapJitDataTypeOfListOf( CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "element_of_commutative_semiring_of_linear_structure", category ) );
         
+    elif string = "list_of_pairs_of_element_of_commutative_semiring_of_linear_structure_and_list_of_morphisms" then
+        
+        return CapJitDataTypeOfListOf(
+                       CapJitDataTypeOfNTupleOf( 2,
+                               CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "element_of_commutative_semiring_of_linear_structure", category ),
+                               CapJitDataTypeOfListOf( CapJitDataTypeOfMorphismOfCategory( category ) ) ) );
+        
     elif string = "list_of_integers_and_list_of_morphisms" then
         
         return CapJitDataTypeOfNTupleOf( 2,
