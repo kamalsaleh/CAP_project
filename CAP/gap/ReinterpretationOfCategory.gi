@@ -4,6 +4,66 @@
 # Implementations
 #
 
+BindGlobal( "CAP_INTERNAL_REINTERPRET_SELF_HOM_STRUCTURE", function( C, D, operations )
+
+    if "DistinguishedObjectOfHomomorphismStructure" in operations then
+        AddDistinguishedObjectOfHomomorphismStructure( D,
+          function( D )
+            return ReinterpretationOfObject( D, DistinguishedObjectOfHomomorphismStructure( ModelingCategory( D ) ) );
+        end, OperationWeight( C, "DistinguishedObjectOfHomomorphismStructure" ) );
+    fi;
+
+    if "HomomorphismStructureOnObjects" in operations then
+        AddHomomorphismStructureOnObjects( D,
+          function( D, a, b )
+            return ReinterpretationOfObject( D, HomomorphismStructureOnObjects( ModelingCategory( D ), ModelingObject( D, a ), ModelingObject( D, b ) ) );
+        end, OperationWeight( C, "HomomorphismStructureOnObjects" ) );
+    fi;
+
+    if "HomomorphismStructureOnMorphisms" in operations then
+        AddHomomorphismStructureOnMorphisms( D,
+          function( D, alpha, beta )
+            local f;
+            f := HomomorphismStructureOnMorphisms( ModelingCategory( D ), ModelingMorphism( D, alpha ), ModelingMorphism( D, beta ) );
+            return ReinterpretationOfMorphism( D, ReinterpretationOfObject( D, Source( f ) ),
+                f, ReinterpretationOfObject( D, Range( f ) ) );
+        end, OperationWeight( C, "HomomorphismStructureOnMorphisms" ) );
+    fi;
+
+    if "HomomorphismStructureOnMorphismsWithGivenObjects" in operations then
+        AddHomomorphismStructureOnMorphismsWithGivenObjects( D,
+          function( D, s, alpha, beta, r )
+            return ReinterpretationOfMorphism( D, s,
+                HomomorphismStructureOnMorphismsWithGivenObjects( ModelingCategory( D ), ModelingObject( D, s ), ModelingMorphism( D, alpha ), ModelingMorphism( D, beta ), ModelingObject( D, r ) ), r );
+        end, OperationWeight( C, "HomomorphismStructureOnMorphismsWithGivenObjects" ) );
+    fi;
+
+    if "InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure" in operations then
+        AddInterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( D,
+          function( D, alpha )
+            local f;
+            f := InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( ModelingCategory( D ), ModelingMorphism( D, alpha ) );
+            return ReinterpretationOfMorphism( D, ReinterpretationOfObject( D, Source( f ) ),
+                f, ReinterpretationOfObject( D, Range( f ) ) );
+        end, OperationWeight( C, "InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure" ) );
+    fi;
+
+    if "InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructureWithGivenObjects" in operations then
+        AddInterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructureWithGivenObjects( D,
+          function( D, s, alpha, r )
+            return ReinterpretationOfMorphism( D, s,
+                InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructureWithGivenObjects( ModelingCategory( D ), ModelingObject( D, s ), ModelingMorphism( D, alpha ), ModelingObject( D, r ) ), r );
+        end, OperationWeight( C, "InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructureWithGivenObjects" ) );
+    fi;
+
+    if "InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism" in operations then
+        AddInterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( D,
+          function( D, a, b, iota )
+            return ReinterpretationOfMorphism( D, a, InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( ModelingCategory( D ), ModelingObject( D, a ), ModelingObject( D, b ), ModelingMorphism( D, iota ) ), b );
+        end, OperationWeight( C, "InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism" ) );
+    fi;
+end );
+
 ##
 InstallMethod( ReinterpretationOfCategory,
         "for a CAP category and a record of options",
@@ -15,7 +75,7 @@ InstallMethod( ReinterpretationOfCategory,
     [ "overhead", true ],
   ],
   function( CAP_NAMED_ARGUMENTS, C, options )
-    local known_options_with_filters, filter, mandatory_options, category_constructor_options, list_of_operations_to_install, D, operations_of_homomorphism_structure, HC, object_function, morphism_function, object_function_inverse, morphism_function_inverse, option_name, option, operation;
+    local known_options_with_filters, filter, mandatory_options, category_constructor_options, list_of_operations_to_install, D, operations_of_homomorphism_structure, HC, option_name, option, operation;
     
     ## check given options
     known_options_with_filters := rec(
@@ -339,55 +399,17 @@ InstallMethod( ReinterpretationOfCategory,
     
     if HasRangeCategoryOfHomomorphismStructure( C ) and not IsEmpty( Intersection( list_of_operations_to_install, operations_of_homomorphism_structure ) ) then
         
+        # For a self-enriched category transport inside D. Registering a full
+        # embedding on C would install competing compiler methods for every
+        # reinterpretation of C, all with the same first category filter.
         if IsIdenticalObj( D, HC ) then
-            
-            # prepare for ExtendRangeOfHomomorphismStructureByFullEmbedding
-            object_function := function ( C, HC, object )
-                #% CAP_JIT_RESOLVE_FUNCTION
-                
-                return ReinterpretationOfObject( HC, object );
-                
-            end;
-            
-            morphism_function := function ( C, HC, source, morphism, range )
-                #% CAP_JIT_RESOLVE_FUNCTION
-                
-                return ReinterpretationOfMorphism( HC,
-                    source,
-                    morphism,
-                    range
-                );
-                
-            end;
-            
-            object_function_inverse := function ( C, HC, object )
-                #% CAP_JIT_RESOLVE_FUNCTION
-                
-                return ModelingObject( HC, object );
-                
-            end;
-            
-            morphism_function_inverse := function ( C, HC, source, morphism, range )
-                #% CAP_JIT_RESOLVE_FUNCTION
-                
-                #% CAP_JIT_DROP_NEXT_STATEMENT
-                Assert( 0, IsEqualForObjects( source, Source( ModelingMorphism( HC, morphism ) ) ) );
-                
-                #% CAP_JIT_DROP_NEXT_STATEMENT
-                Assert( 0, IsEqualForObjects( source, Source( ModelingMorphism( HC, morphism ) ) ) );
-                
-                return ModelingMorphism( HC, morphism );
-                
-            end;
-            
-            ExtendRangeOfHomomorphismStructureByFullEmbedding( C, HC, object_function, morphism_function, object_function_inverse, morphism_function_inverse );
-            
+            CAP_INTERNAL_REINTERPRET_SELF_HOM_STRUCTURE( C, D, list_of_operations_to_install );
         else
-            
             ExtendRangeOfHomomorphismStructureByIdentityAsFullEmbedding( C );
-            
         fi;
-        
+    fi;
+
+    if HasRangeCategoryOfHomomorphismStructure( C ) and not IsIdenticalObj( D, HC ) then
         if "DistinguishedObjectOfHomomorphismStructure" in list_of_operations_to_install then
             AddDistinguishedObjectOfHomomorphismStructure( D,
               function( D )
