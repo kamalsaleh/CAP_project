@@ -4544,6 +4544,103 @@ AddDerivationToCAP( IsInRadical,
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
+# Compute one row of the ideal power at a time. If every object is a
+# finite direct sum of generators, inserting the sum of their projectors
+# between two factors shows that these intermediates suffice.
+BindGlobal( "CAP_INTERNAL_RADICAL_POWER_BASIS", function( cat, a, b, n, objects )
+    local layer, advance, i;
+
+    layer := List( objects, x -> BasisOfRadicalOfExternalHom( cat, a, x ) );
+    advance := function( y )
+        local products, rows, basis;
+
+        basis := BasisOfExternalHom( cat, a, y );
+        if IsEmpty( basis ) then
+            return [ ];
+        fi;
+        products := Concatenation( List( [ 1 .. Length( objects ) ], j ->
+            Concatenation( List( layer[j], f ->
+                List( BasisOfRadicalOfExternalHom( cat, objects[j], y ), g ->
+                    PreCompose( cat, f, g ) ) ) ) ) );
+        if IsEmpty( products ) then
+            return [ ];
+        fi;
+        rows := BaseMat( List( products, f -> CoefficientsOfMorphism( cat, f ) ) );
+        return List( rows, row -> LinearCombinationOfMorphisms( cat, a, row, basis, y ) );
+    end;
+
+    i := 2;
+    while i < n do
+        if ForAll( layer, IsEmpty ) then
+            return [ ];
+        fi;
+        layer := List( objects, advance );
+        i := i + 1;
+    od;
+    return advance( b );
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_RADICAL_POWER_BASIS := [
+        [ "BasisOfRadicalOfExternalHom", 2 ], [ "PreCompose", 1 ],
+        [ "CoefficientsOfMorphism", 1 ], [ "BasisOfExternalHom", 1 ],
+        [ "LinearCombinationOfMorphisms", 1 ] ],
+) );
+
+##
+AddDerivationToCAP( BasisOfRadicalPowerOfExternalHom,
+                    "Compose radical bases through additive generators",
+                    [ [ AdditiveGenerators, 1 ], [ BasisOfExternalHom, 2 ],
+                      [ BasisOfRadicalOfExternalHom, 3 ], [ PreCompose, 1 ],
+                      [ CoefficientsOfMorphism, 1 ], [ LinearCombinationOfMorphisms, 1 ] ],
+
+  function( cat, a, b, n )
+
+    if n = 0 then
+        return BasisOfExternalHom( cat, a, b );
+    elif n = 1 then
+        return BasisOfRadicalOfExternalHom( cat, a, b );
+    fi;
+    return CAP_INTERNAL_RADICAL_POWER_BASIS( cat, a, b, n, AdditiveGenerators( cat ) );
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+##
+AddDerivationToCAP( BasisOfRadicalPowerOfExternalHom,
+                    "Compose radical bases through all intermediate objects",
+                    [ [ SetOfObjectsOfCategory, 1 ], [ BasisOfExternalHom, 2 ],
+                      [ BasisOfRadicalOfExternalHom, 3 ], [ PreCompose, 1 ],
+                      [ CoefficientsOfMorphism, 1 ], [ LinearCombinationOfMorphisms, 1 ] ],
+
+  function( cat, a, b, n )
+
+    if n = 0 then
+        return BasisOfExternalHom( cat, a, b );
+    elif n = 1 then
+        return BasisOfRadicalOfExternalHom( cat, a, b );
+    fi;
+    return CAP_INTERNAL_RADICAL_POWER_BASIS( cat, a, b, n, SetOfObjectsOfCategory( cat ) );
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+##
+AddDerivationToCAP( IsInRadicalPower,
+                    "Test membership in the span of a radical power basis",
+                    [ [ IsZeroForMorphisms, 1 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
+                      [ CoefficientsOfMorphism, 3 ] ],
+
+  function( cat, f, n )
+    local basis;
+
+    if n = 0 or IsZeroForMorphisms( cat, f ) then
+        return true;
+    fi;
+    basis := BasisOfRadicalPowerOfExternalHom( cat, Source( f ), Range( f ), n );
+    return not IsEmpty( basis ) and SolutionMat( List( basis, g -> CoefficientsOfMorphism( cat, g ) ),
+                                               CoefficientsOfMorphism( cat, f ) ) <> fail;
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##
