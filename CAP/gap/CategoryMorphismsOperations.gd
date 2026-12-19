@@ -129,6 +129,25 @@ DeclareProperty( "IsNilpotentEndomorphism",
                  IsCapCategoryMorphism );
 
 #! @Description
+#! Return <C>[ [ i, j ], [ p, q ] ]</C> with the embeddings and
+#! projections of the invertible and nilpotent parts of <A>f</A>,
+#! in that order. Keep both positions even when a part is zero.
+#! The pair <C>[ i, p ]</C> splits the Fitting idempotent and
+#! <C>[ j, q ]</C> splits its complement.
+#! @Returns a list of two lists of morphisms
+#! @Arguments f
+DeclareAttribute( "FittingDecomposition",
+                  IsCapCategoryMorphism );
+
+#! @Description
+#! Try to construct the same two lists as <C>FittingDecomposition</C>.
+#! Return <K>fail</K> if either splitting cannot be constructed.
+#! @Returns a list of two lists of morphisms or fail
+#! @Arguments f
+DeclareAttribute( "FittingDecompositionOrFail",
+                  IsCapCategoryMorphism );
+
+#! @Description
 #! Decompose the idempotent <A>e</A> into nonzero pairwise orthogonal
 #! primitive endomorphisms of its source. Their sum is <A>e</A>.
 #! The zero idempotent has the empty decomposition.

@@ -1180,6 +1180,55 @@ AddDerivationToCAP( IsNilpotentEndomorphism,
 end );
 
 ##
+AddDerivationToCAP( FittingDecomposition,
+                    "Split the Fitting idempotent and its complement",
+                    [ [ FittingIdempotent, 1 ], [ IdentityMorphism, 1 ],
+                      [ SubtractionForMorphisms, 1 ], [ IdempotentSplitting, 2 ] ],
+
+  function( cat, f )
+    local e, s, t;
+
+    e := FittingIdempotent( cat, f );
+    s := IdempotentSplitting( cat, e );
+    t := IdempotentSplitting( cat, SubtractionForMorphisms( cat, IdentityMorphism( cat, Source( f ) ), e ) );
+    return [ [ s[1], t[1] ], [ s[2], t[2] ] ];
+
+end );
+
+##
+AddDerivationToCAP( FittingDecompositionOrFail,
+                    "Use a total Fitting decomposition",
+                    [ [ FittingDecomposition, 1 ] ],
+
+  function( cat, f )
+
+    return FittingDecomposition( cat, f );
+
+end );
+
+##
+AddDerivationToCAP( FittingDecompositionOrFail,
+                    "Try to split both complementary Fitting projectors",
+                    [ [ FittingIdempotent, 1 ], [ IdentityMorphism, 1 ],
+                      [ SubtractionForMorphisms, 1 ], [ IdempotentSplittingOrFail, 2 ] ],
+
+  function( cat, f )
+    local e, s, t;
+
+    e := FittingIdempotent( cat, f );
+    s := IdempotentSplittingOrFail( cat, e );
+    if s = fail then
+        return fail;
+    fi;
+    t := IdempotentSplittingOrFail( cat, SubtractionForMorphisms( cat, IdentityMorphism( cat, Source( f ) ), e ) );
+    if t = fail then
+        return fail;
+    fi;
+    return [ [ s[1], t[1] ], [ s[2], t[2] ] ];
+
+end );
+
+##
 AddDerivationToCAP( PrimitiveIdempotentDecomposition,
                     "Transport the primitive projectors of the retract through the splitting",
                     [ [ IdempotentSplitting, 1 ],
