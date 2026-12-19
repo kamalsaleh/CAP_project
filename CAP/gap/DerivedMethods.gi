@@ -4947,6 +4947,28 @@ AddDerivationToCAP( AuslanderReitenSuccessorClosureOrFail,
 
 end : CategoryFilter := IsHomFiniteLinearCategory and IsKrullSchmidtCategory );
 
+##
+AddDerivationToCAP( IndecomposablesFromInjectivesOrFail,
+                    "Start predecessor discovery at the indecomposable injectives",
+                    [ [ AuslanderReitenPredecessorClosureOrFail, 1 ], [ IndecomposableInjectiveObjects, 1 ] ],
+
+  function( cat, limit )
+
+    return AuslanderReitenPredecessorClosureOrFail( cat, IndecomposableInjectiveObjects( cat ), limit );
+
+end : CategoryFilter := IsAbelianCategory and IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( IndecomposablesFromProjectivesOrFail,
+                    "Start successor discovery at the indecomposable projectives",
+                    [ [ AuslanderReitenSuccessorClosureOrFail, 1 ], [ IndecomposableProjectiveObjects, 1 ] ],
+
+  function( cat, limit )
+
+    return AuslanderReitenSuccessorClosureOrFail( cat, IndecomposableProjectiveObjects( cat ), limit );
+
+end : CategoryFilter := IsAbelianCategory and IsKrullSchmidtCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

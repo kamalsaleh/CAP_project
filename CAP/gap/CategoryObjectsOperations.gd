@@ -102,6 +102,26 @@ DeclareOperation( "AuslanderReitenPredecessorClosureOrFail", [ IsList, IsObject 
 #! @Returns a list of objects or fail
 DeclareOperation( "AuslanderReitenSuccessorClosureOrFail", [ IsList, IsObject ] );
 
+#! @Description
+#! Compute the predecessor closure of the indecomposable injectives.
+#! This gives all indecomposables for finite-dimensional modules when it terminates.
+#! In general the result covers only objects reached by this traversal.
+#! Return fail if more than <A>limit</A> classes are encountered.
+#! A bound of infinity can lead to nontermination.
+#! @Arguments C, limit
+#! @Returns a list of objects or fail
+DeclareOperation( "IndecomposablesFromInjectivesOrFail", [ IsCapCategory, IsObject ] );
+
+#! @Description
+#! Compute the successor closure of the indecomposable projectives.
+#! This gives all indecomposables for finite-dimensional modules when it terminates.
+#! In general the result covers only objects reached by this traversal.
+#! Return fail if more than <A>limit</A> classes are encountered.
+#! A bound of infinity can lead to nontermination.
+#! @Arguments C, limit
+#! @Returns a list of objects or fail
+DeclareOperation( "IndecomposablesFromProjectivesOrFail", [ IsCapCategory, IsObject ] );
+
 #! @Section Equalities for Objects
 ##
 ###################################
