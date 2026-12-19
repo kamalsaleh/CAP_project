@@ -2626,6 +2626,20 @@ CompletenessCertificateFromProjectivesOrFail := rec(
   dual_operation := "CompletenessCertificateFromInjectivesOrFail",
 ),
 
+IsValidCompletenessCertificateFromInjectives := rec(
+  filter_list := [ "category", "list_of_objects", "list_of_lists_of_morphisms" ],
+  input_arguments_names := [ "cat", "objects", "witness" ],
+  return_type := "bool",
+  dual_operation := "IsValidCompletenessCertificateFromProjectives",
+),
+
+IsValidCompletenessCertificateFromProjectives := rec(
+  filter_list := [ "category", "list_of_objects", "list_of_lists_of_morphisms" ],
+  input_arguments_names := [ "cat", "objects", "witness" ],
+  return_type := "bool",
+  dual_operation := "IsValidCompletenessCertificateFromInjectives",
+),
+
 KrullSchmidtDecompositionOfObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_lists_of_morphisms",

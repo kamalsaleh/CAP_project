@@ -167,6 +167,22 @@ DeclareOperation( "CompletenessCertificateFromInjectivesOrFail", [ IsList ] );
 #! @Returns a list of lists of morphisms or fail
 DeclareOperation( "CompletenessCertificateFromProjectivesOrFail", [ IsList ] );
 
+#! @Description
+#! Check the injective and predecessors isomorphisms, the
+#! indecomposable representatives and the radical powers. This does
+#! not call discovery or the completeness certificate constructor.
+#! @Arguments C, objects, witness
+#! @Returns a boolean
+DeclareOperation( "IsValidCompletenessCertificateFromInjectives", [ IsList, IsList ] );
+
+#! @Description
+#! Check the projective and successors isomorphisms, the
+#! indecomposable representatives and the radical powers. This does
+#! not call discovery or the completeness certificate constructor.
+#! @Arguments C, objects, witness
+#! @Returns a boolean
+DeclareOperation( "IsValidCompletenessCertificateFromProjectives", [ IsList, IsList ] );
+
 #! @Section Equalities for Objects
 ##
 ###################################

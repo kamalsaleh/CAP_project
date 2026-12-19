@@ -4751,6 +4751,56 @@ InstallMethod( AddIsTerminal,
     )
 );
 
+## IsValidCompletenessCertificateFromInjectives
+InstallMethod( AddIsValidCompletenessCertificateFromInjectives,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsValidCompletenessCertificateFromInjectives", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsValidCompletenessCertificateFromInjectives,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsValidCompletenessCertificateFromInjectives", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsValidCompletenessCertificateFromProjectives
+InstallMethod( AddIsValidCompletenessCertificateFromProjectives,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsValidCompletenessCertificateFromProjectives", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsValidCompletenessCertificateFromProjectives,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsValidCompletenessCertificateFromProjectives", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsValidRadicalNilpotencyCertificate
 InstallMethod( AddIsValidRadicalNilpotencyCertificate,
                [ IsCapCategory, IsFunction ],
