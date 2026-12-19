@@ -1994,6 +1994,31 @@ AddDerivationToCAP( FiberProductFunctorial,
     
 end : is_with_given_derivation := true );
 
+## FittingIdempotent
+InstallMethod( AddFittingIdempotent,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "FittingIdempotent", category, func, -1 );
+    
+end );
+
+InstallMethod( AddFittingIdempotent,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "FittingIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## HomologyObject
 InstallMethod( AddHomologyObject,
                [ IsCapCategory, IsFunction ],
