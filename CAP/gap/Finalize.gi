@@ -26,6 +26,16 @@ InstallMethod( Finalize,
         
     fi;
     
+    # Recognize the field specialization before selecting derivations.
+    # Do not trigger a field test or infer anything from missing data.
+    if HasIsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms( category ) and
+       IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms( category ) and
+       HasCommutativeSemiringOfLinearCategory( category ) and
+       HasIsField( CommutativeSemiringOfLinearCategory( category ) ) and
+       IsField( CommutativeSemiringOfLinearCategory( category ) ) then
+        SetIsHomFiniteLinearCategory( category, true );
+    fi;
+
     if not CAP_NAMED_ARGUMENTS.disable_derivations then
         
         InstallDerivations( category );
