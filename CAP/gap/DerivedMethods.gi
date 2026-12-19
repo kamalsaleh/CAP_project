@@ -4641,6 +4641,49 @@ AddDerivationToCAP( IsInRadicalPower,
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
+##
+AddDerivationToCAP( BasisOfIrreducibleMorphisms,
+                    "Extend a basis of the radical square by radical morphisms",
+                    [ [ BasisOfRadicalOfExternalHom, 1 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
+                      [ CoefficientsOfMorphism, 2 ] ],
+
+  function( cat, a, b )
+    local radical, square, rows, pivots, result, f, row, i, pivot;
+
+    radical := BasisOfRadicalOfExternalHom( cat, a, b );
+    if IsEmpty( radical ) then
+        return [ ];
+    fi;
+    square := BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 );
+    if IsEmpty( square ) then
+        return radical;
+    fi;
+
+    # Reduce only the coordinates. Preserve the chosen morphisms and
+    # their order even when the radical square is not a coordinate space.
+    rows := [ ];
+    pivots := [ ];
+    result := [ ];
+    for f in Concatenation( square, radical ) do
+        row := CoefficientsOfMorphism( cat, f );
+        for i in [ 1 .. Length( rows ) ] do
+            if not IsZero( row[pivots[i]] ) then
+                row := row - row[pivots[i]] * rows[i];
+            fi;
+        od;
+        pivot := PositionProperty( row, c -> not IsZero( c ) );
+        if pivot <> fail then
+            Add( pivots, pivot );
+            Add( rows, row[pivot]^-1 * row );
+            if Length( rows ) > Length( square ) then
+                Add( result, f );
+            fi;
+        fi;
+    od;
+    return result;
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

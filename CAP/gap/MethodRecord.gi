@@ -4111,6 +4111,13 @@ IsInRadicalPower := rec(
   dual_operation := "IsInRadicalPower",
 ),
 
+BasisOfIrreducibleMorphisms := rec(
+  filter_list := [ "category", "object", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "BasisOfIrreducibleMorphisms",
+  dual_arguments_reversed := true,
+),
+
 CoefficientsOfMorphism := rec(
   filter_list := [ "category", "morphism" ],
   return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
