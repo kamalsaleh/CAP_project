@@ -3476,6 +3476,31 @@ InstallMethod( AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotents,
     )
 );
 
+## IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail
+InstallMethod( AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsCongruentForMorphisms
 InstallMethod( AddIsCongruentForMorphisms,
                [ IsCapCategory, IsFunction ],

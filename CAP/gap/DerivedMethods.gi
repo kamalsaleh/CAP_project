@@ -1073,6 +1073,31 @@ AddDerivationToCAP( IsCompleteFamilyOfOrthogonalIdempotents,
 end : CategoryFilter := IsAbCategory );
 
 ##
+AddDerivationToCAP( IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail,
+                    "Check orthogonality and completeness before testing each corner",
+                    [ [ IsCompleteFamilyOfOrthogonalIdempotents, 1 ],
+                      [ IsPrimitiveIdempotentMorphismOrFail, 2 ] ],
+
+  function( cat, a, es )
+    local result, e, primitive;
+
+    if not IsCompleteFamilyOfOrthogonalIdempotents( cat, a, es ) then
+        return false;
+    fi;
+    result := true;
+    for e in es do
+        primitive := IsPrimitiveIdempotentMorphismOrFail( cat, e );
+        if primitive = false then
+            return false;
+        elif primitive = fail then
+            result := fail;
+        fi;
+    od;
+    return result;
+
+end : CategoryFilter := IsAbCategory );
+
+##
 AddDerivationToCAP( IsCompleteFamilyOfPrimitiveOrthogonalIdempotents,
                     "Check primitivity after verifying a complete orthogonal family",
                     [ [ IsCompleteFamilyOfOrthogonalIdempotents, 1 ],
