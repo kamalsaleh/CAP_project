@@ -5156,6 +5156,66 @@ AddDerivationToCAP( CompletenessCertificateFromProjectivesOrFail,
 
 end : CategoryFilter := IsAbelianCategoryWithEnoughProjectives and IsHomFiniteLinearCategory and IsCategoryWithLeftAlmostSplitMorphisms );
 
+##
+AddDerivationToCAP( IsValidCompletenessCertificateFromInjectives,
+                    "Verify all injective and predecessors witnesses and the radical layers",
+                    [ [ IndecomposableInjectiveObjects, 1 ], [ AuslanderReitenPredecessors, 2 ],
+                      [ IsIndecomposableObject, 2 ], [ BasisOfExternalHom, 4 ], [ IsIsomorphism, 12 ],
+                      [ IsEqualForObjects, 12 ], [ IsValidRadicalNilpotencyCertificate, 1 ] ],
+
+  function( cat, objects, witness )
+    local match, valid, neighbours;
+
+    match := { candidates, x } -> CAP_INTERNAL_AR_MATCH( candidates, x, { a, b } ->
+        First( BasisOfExternalHom( cat, a, b ), f -> IsIsomorphism( cat, f ) ) );
+    if Length( witness ) < 3 or
+       not CAP_INTERNAL_AR_TRANSVERSAL( objects, x -> IsIndecomposableObject( cat, x ), match ) then
+        return false;
+    fi;
+    valid := { required, maps } -> Length( required ) = Length( maps ) and
+        ForAll( [ 1 .. Length( maps ) ], i ->
+            IsEqualForObjects( cat, Source( maps[i] ), required[i] ) and
+            ForAny( objects, x -> IsEqualForObjects( cat, Range( maps[i] ), x ) ) and
+            IsIsomorphism( cat, maps[i] ) );
+    if not valid( IndecomposableInjectiveObjects( cat ), witness[1] ) then
+        return false;
+    fi;
+    neighbours := Concatenation( List( objects, x -> AuslanderReitenPredecessors( cat, x ) ) );
+    return valid( neighbours, witness[2] ) and
+        IsValidRadicalNilpotencyCertificate( cat, objects, witness{[ 3 .. Length( witness ) ]} );
+
+end : CategoryFilter := IsAbelianCategoryWithEnoughInjectives and IsHomFiniteLinearCategory and IsCategoryWithRightAlmostSplitMorphisms );
+
+##
+AddDerivationToCAP( IsValidCompletenessCertificateFromProjectives,
+                    "Verify all projective and successors witnesses and the radical layers",
+                    [ [ IndecomposableProjectiveObjects, 1 ], [ AuslanderReitenSuccessors, 2 ],
+                      [ IsIndecomposableObject, 2 ], [ BasisOfExternalHom, 4 ], [ IsIsomorphism, 12 ],
+                      [ IsEqualForObjects, 12 ], [ IsValidRadicalNilpotencyCertificate, 1 ] ],
+
+  function( cat, objects, witness )
+    local match, valid, neighbours;
+
+    match := { candidates, x } -> CAP_INTERNAL_AR_MATCH( candidates, x, { a, b } ->
+        First( BasisOfExternalHom( cat, a, b ), f -> IsIsomorphism( cat, f ) ) );
+    if Length( witness ) < 3 or
+       not CAP_INTERNAL_AR_TRANSVERSAL( objects, x -> IsIndecomposableObject( cat, x ), match ) then
+        return false;
+    fi;
+    valid := { required, maps } -> Length( required ) = Length( maps ) and
+        ForAll( [ 1 .. Length( maps ) ], i ->
+            IsEqualForObjects( cat, Range( maps[i] ), required[i] ) and
+            ForAny( objects, x -> IsEqualForObjects( cat, Source( maps[i] ), x ) ) and
+            IsIsomorphism( cat, maps[i] ) );
+    if not valid( IndecomposableProjectiveObjects( cat ), witness[1] ) then
+        return false;
+    fi;
+    neighbours := Concatenation( List( objects, x -> AuslanderReitenSuccessors( cat, x ) ) );
+    return valid( neighbours, witness[2] ) and
+        IsValidRadicalNilpotencyCertificate( cat, objects, witness{[ 3 .. Length( witness ) ]} );
+
+end : CategoryFilter := IsAbelianCategoryWithEnoughProjectives and IsHomFiniteLinearCategory and IsCategoryWithLeftAlmostSplitMorphisms );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

@@ -3129,6 +3129,44 @@ DeclareOperation( "AddIsTerminal",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `IsValidCompletenessCertificateFromInjectives`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( objects, witness ) \mapsto \mathtt{IsValidCompletenessCertificateFromInjectives}(objects, witness)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIsValidCompletenessCertificateFromInjectives",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIsValidCompletenessCertificateFromInjectives",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `IsValidCompletenessCertificateFromProjectives`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( objects, witness ) \mapsto \mathtt{IsValidCompletenessCertificateFromProjectives}(objects, witness)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIsValidCompletenessCertificateFromProjectives",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIsValidCompletenessCertificateFromProjectives",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `IsValidRadicalNilpotencyCertificate`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
