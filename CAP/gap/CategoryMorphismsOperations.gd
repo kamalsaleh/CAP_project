@@ -1556,6 +1556,22 @@ DeclareOperation( "BasisOfExternalHom",
                   [ IsCapCategoryObject, IsCapCategoryObject ] );
 
 #! @Description
+#! Return a basis of the categorical radical from <A>a</A> to <A>b</A>.
+#! A morphism $f:a\to b$ belongs to this subspace if every composite
+#! $g\circ f$ with $g:b\to a$ belongs to the Jacobson radical of
+#! $\mathrm{End}(a)$. No additive generator is required.
+#! @Arguments a, b
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfRadicalOfExternalHom",
+                  [ IsCapCategoryObject, IsCapCategoryObject ] );
+
+#! @Description
+#! Test membership of <A>f</A> in the categorical radical.
+#! @Arguments f
+#! @Returns a boolean
+DeclareProperty( "IsInRadical", IsCapCategoryMorphism );
+
+#! @Description
 #! This is a convenience method.
 #! The argument is a morphism  $\alpha: a \to b$ in a $k$-linear category $C$.
 #! The output is a list of coefficients of $\alpha$ with respect to the list
