@@ -2608,6 +2608,24 @@ IsValidRadicalNilpotencyCertificate := rec(
   dual_operation := "IsValidRadicalNilpotencyCertificate",
 ),
 
+CompletenessCertificateFromInjectivesOrFail := rec(
+  filter_list := [ "category", "list_of_objects" ],
+  input_arguments_names := [ "cat", "objects" ],
+  return_type := "list_of_lists_of_morphisms",
+  may_return_fail := true,
+  dual_postprocessor_func_string := "rows -> List( rows, row -> List( row, f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
+  dual_operation := "CompletenessCertificateFromProjectivesOrFail",
+),
+
+CompletenessCertificateFromProjectivesOrFail := rec(
+  filter_list := [ "category", "list_of_objects" ],
+  input_arguments_names := [ "cat", "objects" ],
+  return_type := "list_of_lists_of_morphisms",
+  may_return_fail := true,
+  dual_postprocessor_func_string := "rows -> List( rows, row -> List( row, f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
+  dual_operation := "CompletenessCertificateFromInjectivesOrFail",
+),
+
 KrullSchmidtDecompositionOfObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_lists_of_morphisms",

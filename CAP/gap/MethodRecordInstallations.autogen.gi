@@ -1335,6 +1335,56 @@ InstallMethod( AddColiftAlongEpimorphism,
     )
 );
 
+## CompletenessCertificateFromInjectivesOrFail
+InstallMethod( AddCompletenessCertificateFromInjectivesOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CompletenessCertificateFromInjectivesOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCompletenessCertificateFromInjectivesOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CompletenessCertificateFromInjectivesOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## CompletenessCertificateFromProjectivesOrFail
+InstallMethod( AddCompletenessCertificateFromProjectivesOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CompletenessCertificateFromProjectivesOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCompletenessCertificateFromProjectivesOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CompletenessCertificateFromProjectivesOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## ComponentOfMorphismFromCoproduct
 InstallMethod( AddComponentOfMorphismFromCoproduct,
                [ IsCapCategory, IsFunction ],

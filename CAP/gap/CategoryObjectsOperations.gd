@@ -139,6 +139,34 @@ DeclareOperation( "RadicalNilpotencyCertificate", [ IsList ] );
 #! @Returns a boolean
 DeclareOperation( "IsValidRadicalNilpotencyCertificate", [ IsList, IsList ] );
 
+#! @Description
+#! Certify a duplicate-free list of all indecomposables using enough injectives.
+#! Row one matches the indecomposable injectives, row two matches the
+#! AR predecessors concatenated in list order, retaining multiplicities.
+#! These are isomorphisms from each required object to a listed one.
+#! The remaining rows form a radical nilpotency certificate.
+#! Return fail for missing classes, duplicates or decomposable entries.
+#! An omitted indecomposable would have a nonzero map to a listed
+#! injective. Repeated almost split factorization would force this
+#! map to factor through arbitrarily high radical powers, a contradiction.
+#! @Arguments C, objects
+#! @Returns a list of lists of morphisms or fail
+DeclareOperation( "CompletenessCertificateFromInjectivesOrFail", [ IsList ] );
+
+#! @Description
+#! Certify a duplicate-free list of all indecomposables using enough projectives.
+#! Row one matches the indecomposable projectives, row two matches the
+#! AR successors concatenated in list order, retaining multiplicities.
+#! These are isomorphisms from a listed object to each required one.
+#! The remaining rows form a radical nilpotency certificate.
+#! Return fail for missing classes, duplicates or decomposable entries.
+#! An omitted indecomposable would have a nonzero map from a listed
+#! projective. Repeated almost split factorization would force this
+#! map to factor through arbitrarily high radical powers, a contradiction.
+#! @Arguments C, objects
+#! @Returns a list of lists of morphisms or fail
+DeclareOperation( "CompletenessCertificateFromProjectivesOrFail", [ IsList ] );
+
 #! @Section Equalities for Objects
 ##
 ###################################
