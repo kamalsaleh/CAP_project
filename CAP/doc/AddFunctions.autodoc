@@ -115,6 +115,11 @@ The entries of method name records can have the following components:
                used for the result of the computation. Otherwise, no <C>Add</C> function is used after all.
 @InsertCode CAP_INTERNAL_VALID_RETURN_TYPES
 
+* may_return_fail (optional): Set this to <K>true</K> to allow <K>fail</K> in addition
+  to <C>list_of_morphisms</C> or <C>list_of_lists_of_morphisms</C>. Successful
+  results use the usual type checks. Opposite and wrapper categories propagate
+  <K>fail</K> without applying the transformation for a successful result.
+
 * functorial (optional): If an object has a corresponding functorial function, e.g., `KernelObject` and `KernelObjectFunctorial`,
                          the name of the functorial is stored as a string.
 

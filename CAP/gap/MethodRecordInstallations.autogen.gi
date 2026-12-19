@@ -2217,6 +2217,31 @@ InstallMethod( AddIdempotentSplitting,
     )
 );
 
+## IdempotentSplittingOrFail
+InstallMethod( AddIdempotentSplittingOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IdempotentSplittingOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIdempotentSplittingOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IdempotentSplittingOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IdentityMorphism
 InstallMethod( AddIdentityMorphism,
                [ IsCapCategory, IsFunction ],

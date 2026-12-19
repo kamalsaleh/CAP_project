@@ -114,6 +114,11 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
     if IsBound( CAP_INTERNAL_METHOD_NAME_RECORD.(gvar) ) then
         
         info := CAP_INTERNAL_METHOD_NAME_RECORD.(gvar);
+
+        # A partial operation may return fail instead of the declared list.
+        if IsBound( info.may_return_fail ) then
+            return fail;
+        fi;
         
         if IsSpecializationOfFilterList( info.filter_list, input_filters ) then
             

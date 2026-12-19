@@ -320,6 +320,11 @@ InstallMethod( AddCapOperation,
                 
             fi;
             
+            # Failure carries no categorical output or logical consequences.
+            if IsBound( record.may_return_fail ) and IsIdenticalObj( result, fail ) then
+                return fail;
+            fi;
+
             if not is_derivation and not is_final_derivation then
                 if category!.add_primitive_output then
                     record.add_value_to_category_function( category, result );

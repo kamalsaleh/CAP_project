@@ -32,6 +32,7 @@ BindGlobal( "CAP_INTERNAL_VALID_METHOD_NAME_RECORD_COMPONENTS",
     [
         "filter_list",
         "input_arguments_names",
+        "may_return_fail",
         "return_type",
         "output_source_getter_string",
         "output_source_getter_preconditions",
@@ -936,6 +937,12 @@ InstallGlobalFunction( CAP_INTERNAL_ENHANCE_NAME_RECORD,
             Error( "<current_rec> has no return_type" );
         fi;
         
+        if IsBound( current_rec.may_return_fail ) and
+           ( current_rec.may_return_fail <> true or
+             not current_rec.return_type in [ "list_of_morphisms", "list_of_lists_of_morphisms" ] ) then
+            Error( "may_return_fail must be true and requires a morphism list or a list of morphism lists" );
+        fi;
+
         if current_rec.return_type in [ "other_object", "other_morphism" ] then
             Error( "The return types \"other_object\" and \"other_morphism\" are not supported anymore. If you need those, please report this using the CAP_projects's issue tracker." );
         fi;
