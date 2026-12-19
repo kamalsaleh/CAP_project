@@ -114,6 +114,14 @@ InstallGlobalFunction( CAP_INTERNAL_CONSTRUCTOR_FOR_TERMINAL_CATEGORY,
     end, 1 );
     
     ##
+    AddPrimitiveIdempotentsOfIdentity( T,
+      function( T, a )
+
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", T ) );
+
+    end, 1 );
+
+    ##
     AddBasisOfExternalHom( T,
       function( T, object_1, object_2 )
         

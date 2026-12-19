@@ -69,6 +69,10 @@ InstallTrueMethod( IsLinearCategoryOverCommutativeSemiringWithFinitelyGeneratedF
 
 InstallTrueMethod( IsLinearCategoryOverCommutativeSemiring, IsLinearCategoryOverCommutativeSemiringWithFinitelyGeneratedFreeExternalHoms );
 
+InstallTrueMethod( IsAbCategory, IsCategoryWithSemiperfectEndomorphismRings );
+
+InstallTrueMethod( IsCategoryWithSemiperfectEndomorphismRings, IsHomFiniteLinearCategory );
+
 InstallTrueMethod( IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms, IsHomFiniteLinearCategory );
 
 InstallTrueMethod( IsLinearCategoryOverCommutativeRing, IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms );
