@@ -203,6 +203,31 @@ AddDerivationToCAP( AstrictionToCoimage,
     
 end : is_with_given_derivation := true );
 
+## AuslanderReitenTranslateOrFail
+InstallMethod( AddAuslanderReitenTranslateOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "AuslanderReitenTranslateOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddAuslanderReitenTranslateOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "AuslanderReitenTranslateOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfExternalHom
 InstallMethod( AddBasisOfExternalHom,
                [ IsCapCategory, IsFunction ],
@@ -3347,6 +3372,31 @@ InstallMethod( AddInterpretMorphismFromDistinguishedObjectToHomomorphismStructur
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## InverseAuslanderReitenTranslateOrFail
+InstallMethod( AddInverseAuslanderReitenTranslateOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "InverseAuslanderReitenTranslateOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddInverseAuslanderReitenTranslateOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "InverseAuslanderReitenTranslateOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

@@ -50,6 +50,24 @@ DeclareAttribute( "AlmostSplitSequenceEndingInOrFail", IsCapCategoryObject );
 #! @Returns a list of two morphisms or fail
 DeclareAttribute( "AlmostSplitSequenceStartingInOrFail", IsCapCategoryObject );
 
+#! @Description
+#! Return the Auslander-Reiten translate of the
+#! indecomposable <A>a</A>, or <K>fail</K> if it is projective.
+#! The result is the first object of the almost split sequence
+#! ending in <A>a</A>, determined up to isomorphism.
+#! @Arguments a
+#! @Returns an object or fail
+DeclareAttribute( "AuslanderReitenTranslateOrFail", IsCapCategoryObject );
+
+#! @Description
+#! Return the inverse Auslander-Reiten translate of the
+#! indecomposable <A>a</A>, or <K>fail</K> if it is injective.
+#! The result is the last object of the almost split sequence
+#! starting in <A>a</A>, determined up to isomorphism.
+#! @Arguments a
+#! @Returns an object or fail
+DeclareAttribute( "InverseAuslanderReitenTranslateOrFail", IsCapCategoryObject );
+
 #! @Section Equalities for Objects
 ##
 ###################################
