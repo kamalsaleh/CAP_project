@@ -2863,6 +2863,25 @@ DeclareOperation( "AddIsIndecomposableObject",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `IsIndecomposableObjectOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{IsIndecomposableObjectOrFail}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIsIndecomposableObjectOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIsIndecomposableObjectOrFail",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `IsInitial`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -2988,6 +3007,25 @@ DeclareOperation( "AddIsLocalEndomorphismRing",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddIsLocalEndomorphismRing",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `IsLocalEndomorphismRingOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{IsLocalEndomorphismRingOrFail}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIsLocalEndomorphismRingOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIsLocalEndomorphismRingOrFail",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -4869,6 +4907,25 @@ DeclareOperation( "AddPrimitiveIdempotentsOfIdentity",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddPrimitiveIdempotentsOfIdentity",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `PrimitiveIdempotentsOfIdentityOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{PrimitiveIdempotentsOfIdentityOrFail}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddPrimitiveIdempotentsOfIdentityOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddPrimitiveIdempotentsOfIdentityOrFail",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 

@@ -300,7 +300,7 @@ DeclareAttribute( "KrullSchmidtDecompositionOfObject",
 #! decomposition of <A>a</A>. A successful result has the format of
 #! <C>KrullSchmidtDecompositionOfObject</C>, including <C>[ [ ], [ ] ]</C>
 #! for zero. The partial splitting derivation requires a complete family
-#! of primitive projectors. If any splitting returns <K>fail</K>, the
+#! of primitive projectors. If finding the family or any splitting returns <K>fail</K>, the
 #! entire operation returns <K>fail</K> without deciding nonexistence.
 #! @Returns a list of two lists of morphisms or <K>fail</K>
 #! @Arguments a
@@ -351,6 +351,30 @@ DeclareProperty( "IsLocalEndomorphismRing",
 #! @Arguments a
 DeclareAttribute( "PrimitiveIdempotentsOfIdentity",
                   IsCapCategoryObject );
+
+#! @Description
+#! Try to decide locality of the endomorphism ring for <A>a</A>.
+#! Return the result of <C>IsLocalEndomorphismRing</C> when certified.
+#! An inconclusive computation returns <K>fail</K>.
+#! @Returns a boolean or <K>fail</K>
+#! @Arguments a
+DeclareAttribute( "IsLocalEndomorphismRingOrFail", IsCapCategoryObject );
+
+#! @Description
+#! Try to decide indecomposability for <A>a</A>.
+#! Return the result of <C>IsIndecomposableObject</C> when certified.
+#! An inconclusive computation returns <K>fail</K>.
+#! @Returns a boolean or <K>fail</K>
+#! @Arguments a
+DeclareAttribute( "IsIndecomposableObjectOrFail", IsCapCategoryObject );
+
+#! @Description
+#! Try to compute a complete family of primitive projectors for <A>a</A>.
+#! Return the result of <C>PrimitiveIdempotentsOfIdentity</C> when certified.
+#! An inconclusive computation returns <K>fail</K>.
+#! @Returns a list of morphisms or <K>fail</K>
+#! @Arguments a
+DeclareAttribute( "PrimitiveIdempotentsOfIdentityOrFail", IsCapCategoryObject );
 
 #! @Description
 #! Try to find an idempotent of <A>a</A> distinct from zero and the identity.

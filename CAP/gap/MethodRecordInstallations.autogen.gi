@@ -4401,6 +4401,31 @@ InstallMethod( AddIsIndecomposableObject,
     )
 );
 
+## IsIndecomposableObjectOrFail
+InstallMethod( AddIsIndecomposableObjectOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsIndecomposableObjectOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsIndecomposableObjectOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsIndecomposableObjectOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsInitial
 InstallMethod( AddIsInitial,
                [ IsCapCategory, IsFunction ],
@@ -4571,6 +4596,31 @@ InstallMethod( AddIsLocalEndomorphismRing,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "IsLocalEndomorphismRing", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsLocalEndomorphismRingOrFail
+InstallMethod( AddIsLocalEndomorphismRingOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsLocalEndomorphismRingOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsLocalEndomorphismRingOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsLocalEndomorphismRingOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -7346,6 +7396,31 @@ InstallMethod( AddPrimitiveIdempotentsOfIdentity,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "PrimitiveIdempotentsOfIdentity", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## PrimitiveIdempotentsOfIdentityOrFail
+InstallMethod( AddPrimitiveIdempotentsOfIdentityOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "PrimitiveIdempotentsOfIdentityOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddPrimitiveIdempotentsOfIdentityOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "PrimitiveIdempotentsOfIdentityOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

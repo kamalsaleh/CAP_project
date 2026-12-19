@@ -2673,10 +2673,24 @@ IndecomposableSummandsOfObject := rec(
   dual_operation := "IndecomposableSummandsOfObject",
 ),
 
+IsIndecomposableObjectOrFail := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "bool",
+  may_return_fail := true,
+  dual_operation := "IsIndecomposableObjectOrFail",
+),
+
 IsIndecomposableObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "bool",
   dual_operation := "IsIndecomposableObject",
+),
+
+IsLocalEndomorphismRingOrFail := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "bool",
+  may_return_fail := true,
+  dual_operation := "IsLocalEndomorphismRingOrFail",
 ),
 
 IsLocalEndomorphismRing := rec(
@@ -2705,6 +2719,13 @@ PrimitiveIdempotentDecomposition := rec(
   pre_function := "IdempotentSplitting",
   return_type := "list_of_morphisms",
   dual_operation := "PrimitiveIdempotentDecomposition",
+),
+
+PrimitiveIdempotentsOfIdentityOrFail := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  may_return_fail := true,
+  dual_operation := "PrimitiveIdempotentsOfIdentityOrFail",
 ),
 
 PrimitiveIdempotentsOfIdentity := rec(

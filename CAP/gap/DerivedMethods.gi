@@ -934,16 +934,63 @@ AddDerivationToCAP( KrullSchmidtDecompositionOfObjectOrFail,
 end );
 
 ##
+AddDerivationToCAP( IsLocalEndomorphismRingOrFail,
+                    "Use the total operation IsLocalEndomorphismRing",
+                    [ [ IsLocalEndomorphismRing, 1 ] ],
+
+  function( cat, a )
+
+    return IsLocalEndomorphismRing( cat, a );
+
+end );
+
+##
+AddDerivationToCAP( IsIndecomposableObjectOrFail,
+                    "Use the total operation IsIndecomposableObject",
+                    [ [ IsIndecomposableObject, 1 ] ],
+
+  function( cat, a )
+
+    return IsIndecomposableObject( cat, a );
+
+end );
+
+##
+AddDerivationToCAP( PrimitiveIdempotentsOfIdentityOrFail,
+                    "Use the total operation PrimitiveIdempotentsOfIdentity",
+                    [ [ PrimitiveIdempotentsOfIdentity, 1 ] ],
+
+  function( cat, a )
+
+    return PrimitiveIdempotentsOfIdentity( cat, a );
+
+end );
+
+##
+AddDerivationToCAP( IsIndecomposableObjectOrFail,
+                    "Try to decide locality in a Krull-Schmidt category",
+                    [ [ IsLocalEndomorphismRingOrFail, 1 ] ],
+
+  function( cat, a )
+
+    return IsLocalEndomorphismRingOrFail( cat, a );
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
 AddDerivationToCAP( KrullSchmidtDecompositionOfObjectOrFail,
                     "Try to split every primitive projector of the identity",
-                    [ [ PrimitiveIdempotentsOfIdentity, 1 ],
+                    [ [ PrimitiveIdempotentsOfIdentityOrFail, 1 ],
                       [ IdempotentSplittingOrFail, 2 ] ],
 
   function( cat, a )
     local projectors, splittings, e, pair;
 
     splittings := [ ];
-    projectors := PrimitiveIdempotentsOfIdentity( cat, a );
+    projectors := PrimitiveIdempotentsOfIdentityOrFail( cat, a );
+    if projectors = fail then
+        return fail;
+    fi;
     for e in projectors do
         pair := IdempotentSplittingOrFail( cat, e );
         if IsIdenticalObj( pair, fail ) then
