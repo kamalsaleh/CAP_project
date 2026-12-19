@@ -84,6 +84,24 @@ DeclareAttribute( "AuslanderReitenPredecessors", IsCapCategoryObject );
 #! @Returns a list of objects
 DeclareAttribute( "AuslanderReitenSuccessors", IsCapCategoryObject );
 
+#! @Description
+#! Compute the predecessor closure of the indecomposable objects in <A>seeds</A>
+#! in breadth-first order, keeping one representative per isomorphism class.
+#! Return fail if more than <A>limit</A> classes are encountered.
+#! A bound of infinity can lead to nontermination.
+#! @Arguments C, seeds, limit
+#! @Returns a list of objects or fail
+DeclareOperation( "AuslanderReitenPredecessorClosureOrFail", [ IsList, IsObject ] );
+
+#! @Description
+#! Compute the successor closure of the indecomposable objects in <A>seeds</A>
+#! in breadth-first order, keeping one representative per isomorphism class.
+#! Return fail if more than <A>limit</A> classes are encountered.
+#! A bound of infinity can lead to nontermination.
+#! @Arguments C, seeds, limit
+#! @Returns a list of objects or fail
+DeclareOperation( "AuslanderReitenSuccessorClosureOrFail", [ IsList, IsObject ] );
+
 #! @Section Equalities for Objects
 ##
 ###################################

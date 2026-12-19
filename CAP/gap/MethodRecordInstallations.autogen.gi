@@ -203,6 +203,31 @@ AddDerivationToCAP( AstrictionToCoimage,
     
 end : is_with_given_derivation := true );
 
+## AuslanderReitenPredecessorClosureOrFail
+InstallMethod( AddAuslanderReitenPredecessorClosureOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "AuslanderReitenPredecessorClosureOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddAuslanderReitenPredecessorClosureOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "AuslanderReitenPredecessorClosureOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## AuslanderReitenPredecessors
 InstallMethod( AddAuslanderReitenPredecessors,
                [ IsCapCategory, IsFunction ],
@@ -223,6 +248,31 @@ InstallMethod( AddAuslanderReitenPredecessors,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "AuslanderReitenPredecessors", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## AuslanderReitenSuccessorClosureOrFail
+InstallMethod( AddAuslanderReitenSuccessorClosureOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "AuslanderReitenSuccessorClosureOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddAuslanderReitenSuccessorClosureOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "AuslanderReitenSuccessorClosureOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

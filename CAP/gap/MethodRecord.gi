@@ -2561,6 +2561,22 @@ AuslanderReitenSuccessors := rec(
   dual_operation := "AuslanderReitenPredecessors",
 ),
 
+AuslanderReitenPredecessorClosureOrFail := rec(
+  filter_list := [ "category", "list_of_objects", "nonneg_integer_or_infinity" ],
+  input_arguments_names := [ "cat", "seeds", "limit" ],
+  return_type := "list_of_objects",
+  may_return_fail := true,
+  dual_operation := "AuslanderReitenSuccessorClosureOrFail",
+),
+
+AuslanderReitenSuccessorClosureOrFail := rec(
+  filter_list := [ "category", "list_of_objects", "nonneg_integer_or_infinity" ],
+  input_arguments_names := [ "cat", "seeds", "limit" ],
+  return_type := "list_of_objects",
+  may_return_fail := true,
+  dual_operation := "AuslanderReitenPredecessorClosureOrFail",
+),
+
 KrullSchmidtDecompositionOfObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_lists_of_morphisms",
