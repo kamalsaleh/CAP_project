@@ -478,6 +478,31 @@ InstallMethod( AddBasisOfSolutionsOfHomogeneousLinearSystemInLinearCategory,
     )
 );
 
+## CertifiedAdditiveGenerators
+InstallMethod( AddCertifiedAdditiveGenerators,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CertifiedAdditiveGenerators", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCertifiedAdditiveGenerators,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CertifiedAdditiveGenerators", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## CertifiedAdditiveGeneratorsOrFail
 InstallMethod( AddCertifiedAdditiveGeneratorsOrFail,
                [ IsCapCategory, IsFunction ],

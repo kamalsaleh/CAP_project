@@ -5260,6 +5260,78 @@ AddDerivationToCAP( CertifiedAdditiveGeneratorsOrFail,
 
 end : CategoryFilter := IsAbelianCategoryWithEnoughProjectives and IsKrullSchmidtCategory );
 
+##
+# Finite type bounds the number of insertions in the closure. Every
+# required object therefore has a representative. Between indecomposables
+# an isomorphism exists iff a Hom basis contains one. In the full finite
+# transversal the radical is nilpotent, so a nonzero map from a projective
+# to an indecomposable forces a path of irreducibles to it (dually for
+# injectives). Build the witness without dispatching to partial operations.
+BindGlobal( "CAP_INTERNAL_CERTIFIED_AR_GENERATORS", function( seeds, neighbours, find, layers, valid )
+    local objects, match, witness;
+
+    objects := CAP_INTERNAL_AR_CLOSURE( seeds, infinity, neighbours, { x, y } -> find( x, y ) <> fail );
+    match := x -> CAP_INTERNAL_AR_MATCH( objects, x, find );
+    witness := [ List( seeds, match ), List( Concatenation( List( objects, neighbours ) ), match ) ];
+    if fail in witness[1] or fail in witness[2] then
+        Error( "the AR closure is missing a required representative" );
+    fi;
+    Append( witness, layers( objects ) );
+    if not valid( objects, witness ) then
+        Error( "the constructed AR completeness certificate is invalid" );
+    fi;
+    return objects;
+end );
+
+##
+AddDerivationToCAP( CertifiedAdditiveGenerators,
+                    "Certify the finite AR closure of the indecomposable projectives",
+                    [ [ IndecomposableProjectiveObjects, 1 ], [ AuslanderReitenSuccessors, 2 ],
+                      [ BasisOfExternalHom, 2 ], [ IsIsomorphism, 4 ],
+                      [ RadicalNilpotencyCertificate, 2 ], [ IsValidCompletenessCertificateFromProjectives, 2 ] ],
+
+  function( cat )
+
+    return CAP_INTERNAL_CERTIFIED_AR_GENERATORS(
+        IndecomposableProjectiveObjects( cat ),
+        x -> AuslanderReitenSuccessors( cat, x ),
+        { a, b } -> First( BasisOfExternalHom( cat, b, a ), f -> IsIsomorphism( cat, f ) ),
+        objects -> RadicalNilpotencyCertificate( cat, objects ),
+        { objects, witness } -> IsValidCompletenessCertificateFromProjectives( cat, objects, witness ) );
+
+end : CategoryFilter := IsOfFiniteRepresentationType and IsHomFiniteLinearCategory and
+                         IsAbelianCategoryWithEnoughProjectives and IsCategoryWithLeftAlmostSplitMorphisms );
+
+##
+AddDerivationToCAP( CertifiedAdditiveGenerators,
+                    "Certify the finite AR closure of the indecomposable injectives",
+                    [ [ IndecomposableInjectiveObjects, 1 ], [ AuslanderReitenPredecessors, 2 ],
+                      [ BasisOfExternalHom, 2 ], [ IsIsomorphism, 4 ],
+                      [ RadicalNilpotencyCertificate, 2 ], [ IsValidCompletenessCertificateFromInjectives, 2 ] ],
+
+  function( cat )
+
+    return CAP_INTERNAL_CERTIFIED_AR_GENERATORS(
+        IndecomposableInjectiveObjects( cat ),
+        x -> AuslanderReitenPredecessors( cat, x ),
+        { a, b } -> First( BasisOfExternalHom( cat, a, b ), f -> IsIsomorphism( cat, f ) ),
+        objects -> RadicalNilpotencyCertificate( cat, objects ),
+        { objects, witness } -> IsValidCompletenessCertificateFromInjectives( cat, objects, witness ) );
+
+end : CategoryFilter := IsOfFiniteRepresentationType and IsHomFiniteLinearCategory and
+                         IsAbelianCategoryWithEnoughInjectives and IsCategoryWithRightAlmostSplitMorphisms );
+
+##
+AddDerivationToCAP( AdditiveGenerators,
+                    "Use the certified indecomposable representatives as additive generators",
+                    [ [ CertifiedAdditiveGenerators, 1 ] ],
+
+  function( cat )
+
+    return CertifiedAdditiveGenerators( cat );
+
+end : CategoryFilter := IsAdditiveCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

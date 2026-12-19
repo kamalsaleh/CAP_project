@@ -238,6 +238,11 @@ CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsKrullSchmidtCategory :=
                   ListOfDefiningOperations( "IsIdempotentCompleteCategory" ),
                   ListOfDefiningOperations( "IsCategoryWithSemiperfectEndomorphismRings" ) ) );
 
+CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsOfFiniteRepresentationType := Concatenation(
+    ListOfDefiningOperations( "IsKrullSchmidtCategory" ),
+    [ "AdditiveGenerators" ]
+);
+
 CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsCategoryWithRightAlmostSplitMorphisms := Concatenation(
     ListOfDefiningOperations( "IsKrullSchmidtCategory" ),
     [ "MinimalRightAlmostSplitMorphism" ]

@@ -408,6 +408,17 @@ DeclareProperty( "IsKrullSchmidtCategory", IsCapCategory );
 AddCategoricalProperty( [ "IsKrullSchmidtCategory", "IsKrullSchmidtCategory" ] );
 
 #! @Description
+#! The Krull-Schmidt category <A>C</A> has finitely many isomorphism
+#! classes of indecomposable objects. Its constructive operation is
+#! <C>AdditiveGenerators</C>. Set this property before finalization only
+#! when finite representation type is known. In infinite type the
+#! unbounded search for generators need not terminate.
+#! @Arguments C
+DeclareProperty( "IsOfFiniteRepresentationType", IsCapCategory );
+
+AddCategoricalProperty( [ "IsOfFiniteRepresentationType", "IsOfFiniteRepresentationType" ] );
+
+#! @Description
 #! Every indecomposable in the Krull-Schmidt category <A>C</A> admits
 #! a minimal right almost split morphism ending in it.
 #! @Arguments C
@@ -672,6 +683,14 @@ InstallMethod( SetRangeCategoryOfHomomorphismStructure,
     
 end );
 # =#
+
+#! @Description
+#! Return a complete list of pairwise nonisomorphic indecomposables of <A>C</A>
+#! after verifying a completeness certificate. The finite-type derivations
+#! traverse successors of projectives or predecessors of injectives.
+#! @Arguments C
+#! @Returns a list of objects
+DeclareAttribute( "CertifiedAdditiveGenerators", IsCapCategory );
 
 #! @Description
 #! Search for at most <A>limit</A> indecomposable representatives in
