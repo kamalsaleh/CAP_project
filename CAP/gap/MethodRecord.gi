@@ -2584,6 +2584,18 @@ IsCompleteFamilyOfPrimitiveOrthogonalIdempotents := rec(
   dual_operation := "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
 ),
 
+FittingIdempotent := rec(
+  filter_list := [ "category", "morphism" ],
+  input_arguments_names := [ "cat", "f" ],
+  output_source_getter_string := "Source( f )",
+  output_source_getter_preconditions := [ ],
+  output_range_getter_string := "Range( f )",
+  output_range_getter_preconditions := [ ],
+  pre_function := "IsIdempotent",
+  return_type := "morphism",
+  dual_operation := "FittingIdempotent",
+),
+
 IdempotentSplitting := rec(
   filter_list := [ "category", "morphism" ],
   input_arguments_names := [ "cat", "e" ],

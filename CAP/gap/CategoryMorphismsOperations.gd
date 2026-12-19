@@ -103,6 +103,16 @@ DeclareProperty( "IsIdempotent",
                  IsCapCategoryMorphism );
 
 #! @Description
+#! Return the Fitting idempotent of an endomorphism <A>f</A>.
+#! It commutes with <A>f</A> and projects onto the invertible part
+#! along the nilpotent part. It exists in the endomorphism algebra
+#! even if its image is only available in the idempotent completion.
+#! @Returns an endomorphism
+#! @Arguments f
+DeclareAttribute( "FittingIdempotent",
+                  IsCapCategoryMorphism );
+
+#! @Description
 #! Decompose the idempotent <A>e</A> into nonzero pairwise orthogonal
 #! primitive endomorphisms of its source. Their sum is <A>e</A>.
 #! The zero idempotent has the empty decomposition.

@@ -1086,6 +1086,35 @@ AddDerivationToCAP( IsCompleteFamilyOfPrimitiveOrthogonalIdempotents,
 end : CategoryFilter := IsAbCategory );
 
 ##
+# For d = dim End(a), the nilpotent part of f vanishes by exponent d.
+# In the right regular representation g = f^n (n >= d) thus has blocks
+# [u, 0] with u invertible. Every solution of g^2 b g = g has upper
+# left block u^(-2), so g b g is the same projector for every solution.
+# This uses neither a basis of End(a) nor a splitting of the projector.
+AddDerivationToCAP( FittingIdempotent,
+                    "Project onto the stable image of a power by a two-sided linear equation",
+                    [ [ DimensionOfExternalHom, 1 ], [ PreCompose, 5 ],
+                      [ SolveLinearSystemInAbCategory, 1 ] ],
+
+  function( cat, f )
+    local d, n, g, b;
+
+    d := DimensionOfExternalHom( cat, Source( f ), Source( f ) );
+    if d = 0 then
+        return f;
+    fi;
+    n := 1;
+    g := f;
+    while n < d do
+        g := PreCompose( cat, g, g );
+        n := 2 * n;
+    od;
+    b := SolveLinearSystemInAbCategory( cat, [ [ PreCompose( cat, g, g ) ] ], [ [ g ] ], [ g ] )[1];
+    return PreCompose( cat, PreCompose( cat, g, b ), g );
+
+end : CategoryFilter := IsHomFiniteLinearCategory );
+
+##
 AddDerivationToCAP( PrimitiveIdempotentDecomposition,
                     "Transport the primitive projectors of the retract through the splitting",
                     [ [ IdempotentSplitting, 1 ],
