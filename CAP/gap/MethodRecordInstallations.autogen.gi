@@ -6226,6 +6226,31 @@ InstallMethod( AddMultiplyWithElementOfCommutativeSemiringForMorphisms,
     )
 );
 
+## NontrivialIdempotentOfObjectOrFail
+InstallMethod( AddNontrivialIdempotentOfObjectOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "NontrivialIdempotentOfObjectOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddNontrivialIdempotentOfObjectOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "NontrivialIdempotentOfObjectOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## ObjectConstructor
 InstallMethod( AddObjectConstructor,
                [ IsCapCategory, IsFunction ],
