@@ -153,9 +153,30 @@ BindGlobal( "CAP_INTERNAL_INSTALL_PRODUCT_ADDS_FROM_CATEGORY",
             continue;
         fi;
         
+        if current_recname in [ "IsPrimitiveIdempotentMorphism", "IsPrimitiveIdempotentMorphismOrFail" ] and
+           not ForAll( components, category -> CanCompute( category, "IsZeroForMorphisms" ) ) then
+            continue;
+        fi;
+
         create_func := function( current_name )
             
-            if current_entry.return_type = "bool" then
+            # A primitive projector has precisely one nonzero component.
+            # In particular, componentwise conjunction is incorrect and
+            # cannot propagate an undecided test in the supported factor.
+            if current_name in [ "IsPrimitiveIdempotentMorphism", "IsPrimitiveIdempotentMorphismOrFail" ] then
+
+                return function( cat, e )
+                    local support;
+
+                    support := Filtered( Components( e ), f -> not IsZeroForMorphisms( f ) );
+                    if Length( support ) <> 1 then
+                        return false;
+                    fi;
+                    return CallFuncList( ValueGlobal( current_name ), support );
+
+                end;
+
+            elif current_entry.return_type = "bool" then
                 
                 return function( cat, arg... )
                     local product_args, result_list;

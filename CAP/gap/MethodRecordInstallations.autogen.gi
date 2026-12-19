@@ -4151,6 +4151,31 @@ InstallMethod( AddIsPrimitiveIdempotentMorphism,
     )
 );
 
+## IsPrimitiveIdempotentMorphismOrFail
+InstallMethod( AddIsPrimitiveIdempotentMorphismOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsPrimitiveIdempotentMorphismOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsPrimitiveIdempotentMorphismOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsPrimitiveIdempotentMorphismOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsProjective
 InstallMethod( AddIsProjective,
                [ IsCapCategory, IsFunction ],

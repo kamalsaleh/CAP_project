@@ -681,7 +681,7 @@ InstallGlobalFunction( CAP_INTERNAL_FIND_OPPOSITE_PROPERTY_PAIRS_IN_METHOD_NAME_
         
         current_rec := method_name_record.( current_recname );
         
-        if not (current_rec.return_type = "bool" and Length( current_rec.filter_list ) = 2) then
+        if IsBound( current_rec.may_return_fail ) or not (current_rec.return_type = "bool" and Length( current_rec.filter_list ) = 2) then
             continue;
         fi;
         
@@ -939,8 +939,8 @@ InstallGlobalFunction( CAP_INTERNAL_ENHANCE_NAME_RECORD,
         
         if IsBound( current_rec.may_return_fail ) and
            ( current_rec.may_return_fail <> true or
-             not current_rec.return_type in [ "morphism", "list_of_morphisms", "list_of_lists_of_morphisms", "nonneg_integer_or_infinity" ] ) then
-            Error( "may_return_fail must be true and requires a morphism, a morphism list, a list of morphism lists or a nonnegative integer or infinity" );
+             not current_rec.return_type in [ "bool", "morphism", "list_of_morphisms", "list_of_lists_of_morphisms", "nonneg_integer_or_infinity" ] ) then
+            Error( "may_return_fail must be true and requires a boolean, a morphism, a morphism list, a list of morphism lists or a nonnegative integer or infinity" );
         fi;
 
         if current_rec.return_type in [ "other_object", "other_morphism" ] then

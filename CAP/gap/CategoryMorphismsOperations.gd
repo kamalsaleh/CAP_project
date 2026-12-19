@@ -164,6 +164,14 @@ DeclareAttribute( "PrimitiveIdempotentDecomposition",
 DeclareProperty( "IsPrimitiveIdempotentMorphism",
                  IsCapCategoryMorphism );
 
+#! @Description
+#! Test whether the endomorphism <A>e</A> is a nonzero primitive idempotent.
+#! Return <K>fail</K> if primitivity is undecided.
+#! @Returns a boolean or <K>fail</K>
+#! @Arguments e
+DeclareOperation( "IsPrimitiveIdempotentMorphismOrFail",
+                  [ IsCapCategoryMorphism ] );
+
 ###################################
 ##
 #! @Section Random Morphisms
