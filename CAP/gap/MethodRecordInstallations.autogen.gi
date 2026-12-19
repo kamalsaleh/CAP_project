@@ -178,6 +178,31 @@ InstallMethod( AddBasisOfExternalHom,
     )
 );
 
+## BasisOfRadicalOfExternalHom
+InstallMethod( AddBasisOfRadicalOfExternalHom,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfRadicalOfExternalHom", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfRadicalOfExternalHom,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfRadicalOfExternalHom", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfSolutionsOfHomogeneousDoubleLinearSystemInLinearCategory
 InstallMethod( AddBasisOfSolutionsOfHomogeneousDoubleLinearSystemInLinearCategory,
                [ IsCapCategory, IsFunction ],
@@ -3871,6 +3896,31 @@ InstallMethod( AddIsIdempotent,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "IsIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsInRadical
+InstallMethod( AddIsInRadical,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsInRadical", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsInRadical,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsInRadical", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

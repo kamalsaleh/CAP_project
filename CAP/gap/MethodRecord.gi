@@ -4071,6 +4071,19 @@ BasisOfExternalHom := rec(
   dual_arguments_reversed := true
 ),
 
+BasisOfRadicalOfExternalHom := rec(
+  filter_list := [ "category", "object", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "BasisOfRadicalOfExternalHom",
+  dual_arguments_reversed := true,
+),
+
+IsInRadical := rec(
+  filter_list := [ "category", "morphism" ],
+  return_type := "bool",
+  dual_operation := "IsInRadical",
+),
+
 CoefficientsOfMorphism := rec(
   filter_list := [ "category", "morphism" ],
   return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",

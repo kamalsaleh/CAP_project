@@ -4461,6 +4461,89 @@ end :
 
   end );
 
+# The regular representation and row reduction below use GAP scalars.
+# CAP can also be loaded without MatricesForHomalg.
+BindGlobal( "CAP_INTERNAL_RADICAL_FIELD", function( cat )
+    local k;
+
+    if not ( HasIsHomFiniteLinearCategory( cat ) and IsHomFiniteLinearCategory( cat )
+             and HasCommutativeSemiringOfLinearCategory( cat ) ) then
+        return fail;
+    fi;
+    k := CommutativeSemiringOfLinearCategory( cat );
+    if IsBoundGlobal( "IsHomalgInternalRingRep" ) and ValueGlobal( "IsHomalgInternalRingRep" )( k ) then
+        k := k!.ring;
+    fi;
+    if IsIdenticalObj( k, Rationals ) or ( IsField( k ) and IsFFECollection( k ) ) then
+        return k;
+    fi;
+    return fail;
+end );
+
+##
+AddDerivationToCAP( BasisOfRadicalOfExternalHom,
+                    "Pull back the Jacobson radical along composition with reverse morphisms",
+                    [ [ BasisOfExternalHom, 3 ], [ CoefficientsOfMorphism, 2 ],
+                      [ PreCompose, 8 ], [ IdentityMorphism, 1 ], [ IsEqualForObjects, 1 ],
+                      [ LinearCombinationOfMorphisms, 2 ] ],
+
+  function( cat, a, b )
+    local basis, reverse, field, coords, endos, matrices, algebra, unit, rows, tests, constraints;
+
+    basis := BasisOfExternalHom( cat, a, b );
+    if IsEmpty( basis ) then
+        return [ ];
+    fi;
+    reverse := BasisOfExternalHom( cat, b, a );
+    if IsEmpty( reverse ) then
+        return basis;
+    fi;
+
+    field := CAP_INTERNAL_RADICAL_FIELD( cat );
+    coords := f -> List( CoefficientsOfMorphism( cat, f ), c -> One( field ) * c );
+    endos := BasisOfExternalHom( cat, a, a );
+    rows := [ ];
+    if Length( endos ) > 1 then
+        matrices := List( endos, f -> List( endos, g -> coords( PreCompose( cat, g, f ) ) ) );
+        algebra := AlgebraWithOne( field, matrices, "basis" );
+        unit := coords( IdentityMorphism( cat, a ) );
+        rows := List( Basis( RadicalOfAlgebra( algebra ) ), m -> unit * m );
+    fi;
+
+    if not IsEqualForObjects( cat, a, b ) then
+        # The annihilator tests membership in the radical of End(a).
+        if IsEmpty( rows ) then
+            tests := IdentityMat( Length( endos ), field );
+        else
+            tests := NullspaceMat( TransposedMat( rows ) );
+        fi;
+        constraints := List( basis, f -> Concatenation( List( reverse,
+            g -> tests * coords( PreCompose( cat, f, g ) ) ) ) );
+        rows := NullspaceMat( constraints );
+    fi;
+
+    return List( rows, row -> LinearCombinationOfMorphisms( cat, a, row, basis, b ) );
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+##
+AddDerivationToCAP( IsInRadical,
+                    "Test membership in the span of a radical basis",
+                    [ [ IsZeroForMorphisms, 1 ], [ BasisOfRadicalOfExternalHom, 1 ],
+                      [ CoefficientsOfMorphism, 3 ] ],
+
+  function( cat, f )
+    local basis;
+
+    if IsZeroForMorphisms( cat, f ) then
+        return true;
+    fi;
+    basis := BasisOfRadicalOfExternalHom( cat, Source( f ), Range( f ) );
+    return not IsEmpty( basis ) and SolutionMat( List( basis, g -> CoefficientsOfMorphism( cat, g ) ),
+                                               CoefficientsOfMorphism( cat, f ) ) <> fail;
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##
