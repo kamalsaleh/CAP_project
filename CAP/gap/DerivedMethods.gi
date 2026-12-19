@@ -4969,6 +4969,120 @@ AddDerivationToCAP( IndecomposablesFromProjectivesOrFail,
 
 end : CategoryFilter := IsAbelianCategory and IsKrullSchmidtCategory );
 
+# Use only the given full subcategory. Ambient radical powers can factor
+# through omitted objects and would make a completeness test circular.
+BindGlobal( "CAP_INTERNAL_RADICAL_LAYERS", function( cat, objects )
+    local radical, current, layers, indices, advance, next;
+
+    indices := [ 1 .. Length( objects ) ];
+    radical := List( objects, x -> List( objects, y -> BasisOfRadicalOfExternalHom( cat, x, y ) ) );
+    current := radical;
+    layers := [ Concatenation( Concatenation( current ) ) ];
+    advance := function( i, j )
+        local products, rows, basis;
+        if IsEmpty( current[i][j] ) then
+            return [ ];
+        fi;
+        products := Concatenation( List( indices, k -> Concatenation( List( current[i][k],
+            f -> List( radical[k][j], g -> PreCompose( cat, f, g ) ) ) ) ) );
+        if IsEmpty( products ) then
+            return [ ];
+        fi;
+        rows := BaseMat( List( products, f -> CoefficientsOfMorphism( cat, f ) ) );
+        basis := BasisOfExternalHom( cat, objects[i], objects[j] );
+        return List( rows, row -> LinearCombinationOfMorphisms( cat, objects[i], row, basis, objects[j] ) );
+    end;
+    while not IsEmpty( Last( layers ) ) do
+        current := List( indices, i -> List( indices, j -> advance( i, j ) ) );
+        next := Concatenation( Concatenation( current ) );
+        if Length( next ) >= Length( Last( layers ) ) then
+            Error( "the radical powers did not strictly decrease" );
+        fi;
+        Add( layers, next );
+    od;
+    return layers;
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_RADICAL_LAYERS := [
+        [ "BasisOfRadicalOfExternalHom", 1 ], [ "PreCompose", 1 ],
+        [ "CoefficientsOfMorphism", 1 ], [ "BasisOfExternalHom", 1 ],
+        [ "LinearCombinationOfMorphisms", 1 ] ],
+) );
+
+##
+AddDerivationToCAP( RadicalNilpotencyCertificate,
+                    "Multiply radical blocks inside the supplied full subcategory",
+                    [ [ BasisOfRadicalOfExternalHom, 1 ], [ PreCompose, 1 ],
+                      [ CoefficientsOfMorphism, 1 ], [ BasisOfExternalHom, 1 ],
+                      [ LinearCombinationOfMorphisms, 1 ] ],
+
+  function( cat, objects )
+
+    return CAP_INTERNAL_RADICAL_LAYERS( cat, objects );
+
+end : CategoryFilter := IsHomFiniteLinearCategory );
+
+##
+AddDerivationToCAP( IsValidRadicalNilpotencyCertificate,
+                    "Check the initial radical and successive product spans independently",
+                    [ [ BasisOfRadicalOfExternalHom, 4 ], [ IsEqualForObjects, 12 ],
+                      [ CoefficientsOfMorphism, 4 ], [ PreCompose, 8 ] ],
+
+  function( cat, objects, witness )
+    local index, blocks, radical, expected, row, given, i, j, t, rows, basis, products;
+
+    if IsEmpty( witness ) or not IsEmpty( Last( witness ) ) then
+        return false;
+    fi;
+    index := x -> PositionProperty( objects, y -> IsEqualForObjects( cat, x, y ) );
+    blocks := function( maps )
+        local result, f, s, r;
+        result := List( objects, x -> List( objects, y -> [ ] ) );
+        for f in maps do
+            s := index( Source( f ) );
+            r := index( Range( f ) );
+            if s = fail or r = fail then
+                return fail;
+            fi;
+            Add( result[s][r], CoefficientsOfMorphism( cat, f ) );
+        od;
+        return result;
+    end;
+    radical := Concatenation( List( objects, x -> Concatenation( List( objects,
+        y -> BasisOfRadicalOfExternalHom( cat, x, y ) ) ) ) );
+    expected := blocks( radical );
+    for i in [ 1 .. Length( witness ) ] do
+        row := witness[i];
+        if i < Length( witness ) and IsEmpty( row ) then
+            return false;
+        fi;
+        given := blocks( row );
+        if given = fail then
+            return false;
+        fi;
+        for j in [ 1 .. Length( objects ) ] do
+            for t in [ 1 .. Length( objects ) ] do
+                rows := expected[j][t];
+                basis := given[j][t];
+                if IsEmpty( rows ) or IsEmpty( rows[1] ) then
+                    if not IsEmpty( basis ) then
+                        return false;
+                    fi;
+                elif RankMat( rows ) <> Length( basis ) or
+                     ( not IsEmpty( basis ) and ( RankMat( basis ) <> Length( basis ) or
+                       RankMat( Concatenation( rows, basis ) ) <> Length( basis ) ) ) then
+                    return false;
+                fi;
+            od;
+        od;
+        products := Concatenation( List( row, f -> List( Filtered( radical,
+            g -> IsEqualForObjects( cat, Range( f ), Source( g ) ) ), g -> PreCompose( cat, f, g ) ) ) );
+        expected := blocks( products );
+    od;
+    return true;
+end : CategoryFilter := IsHomFiniteLinearCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

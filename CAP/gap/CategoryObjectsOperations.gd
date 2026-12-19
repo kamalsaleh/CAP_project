@@ -122,6 +122,23 @@ DeclareOperation( "IndecomposablesFromInjectivesOrFail", [ IsCapCategory, IsObje
 #! @Returns a list of objects or fail
 DeclareOperation( "IndecomposablesFromProjectivesOrFail", [ IsCapCategory, IsObject ] );
 
+#! @Description
+#! For a list of distinct objects return bases of successive powers of
+#! the radical of their full subcategory, starting at power one.
+#! Each row collects bases across all source and target pairs.
+#! The final empty row witnesses vanishing. Its index is the nilpotency
+#! index. No ambient additive generators are required.
+#! @Arguments C, objects
+#! @Returns a list of lists of morphisms
+DeclareOperation( "RadicalNilpotencyCertificate", [ IsList ] );
+
+#! @Description
+#! Check all block spans, independence and the first vanishing power.
+#! The rows may use different bases and orderings.
+#! @Arguments C, objects, witness
+#! @Returns a boolean
+DeclareOperation( "IsValidRadicalNilpotencyCertificate", [ IsList, IsList ] );
+
 #! @Section Equalities for Objects
 ##
 ###################################

@@ -2593,6 +2593,21 @@ IndecomposablesFromProjectivesOrFail := rec(
   dual_operation := "IndecomposablesFromInjectivesOrFail",
 ),
 
+RadicalNilpotencyCertificate := rec(
+  filter_list := [ "category", "list_of_objects" ],
+  input_arguments_names := [ "cat", "objects" ],
+  return_type := "list_of_lists_of_morphisms",
+  dual_postprocessor_func_string := "rows -> List( rows, row -> List( row, f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
+  dual_operation := "RadicalNilpotencyCertificate",
+),
+
+IsValidRadicalNilpotencyCertificate := rec(
+  filter_list := [ "category", "list_of_objects", "list_of_lists_of_morphisms" ],
+  input_arguments_names := [ "cat", "objects", "witness" ],
+  return_type := "bool",
+  dual_operation := "IsValidRadicalNilpotencyCertificate",
+),
+
 KrullSchmidtDecompositionOfObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_lists_of_morphisms",

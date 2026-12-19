@@ -4701,6 +4701,31 @@ InstallMethod( AddIsTerminal,
     )
 );
 
+## IsValidRadicalNilpotencyCertificate
+InstallMethod( AddIsValidRadicalNilpotencyCertificate,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsValidRadicalNilpotencyCertificate", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsValidRadicalNilpotencyCertificate,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsValidRadicalNilpotencyCertificate", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsWeakInitial
 InstallMethod( AddIsWeakInitial,
                [ IsCapCategory, IsFunction ],
@@ -7738,6 +7763,31 @@ AddDerivationToCAP( PushoutFunctorial,
     return PushoutFunctorialWithGivenPushouts( cat, Pushout( cat, morphisms ), morphisms, L, morphismsp, Pushout( cat, morphismsp ) );
     
 end : is_with_given_derivation := true );
+
+## RadicalNilpotencyCertificate
+InstallMethod( AddRadicalNilpotencyCertificate,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "RadicalNilpotencyCertificate", category, func, -1 );
+    
+end );
+
+InstallMethod( AddRadicalNilpotencyCertificate,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "RadicalNilpotencyCertificate", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
 
 ## RandomMorphismByInteger
 InstallMethod( AddRandomMorphismByInteger,
