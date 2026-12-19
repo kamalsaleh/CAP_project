@@ -2596,6 +2596,21 @@ FittingIdempotent := rec(
   dual_operation := "FittingIdempotent",
 ),
 
+NilpotencyIndexOfEndomorphismOrFail := rec(
+  filter_list := [ "category", "morphism" ],
+  pre_function := "IsIdempotent",
+  return_type := "nonneg_integer_or_infinity",
+  may_return_fail := true,
+  dual_operation := "NilpotencyIndexOfEndomorphismOrFail",
+),
+
+IsNilpotentEndomorphism := rec(
+  filter_list := [ "category", "morphism" ],
+  pre_function := "IsIdempotent",
+  return_type := "bool",
+  dual_operation := "IsNilpotentEndomorphism",
+),
+
 IdempotentSplitting := rec(
   filter_list := [ "category", "morphism" ],
   input_arguments_names := [ "cat", "e" ],
