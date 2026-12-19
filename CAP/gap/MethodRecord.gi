@@ -2515,6 +2515,52 @@ IdempotentSplitting := rec(
   dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
 ),
 
+ImageObjectOfIdempotent := rec(
+  filter_list := [ "category", "morphism" ],
+  pre_function := "IdempotentSplitting",
+  return_type := "object",
+  dual_operation := "ImageObjectOfIdempotent" ),
+
+ImageEmbeddingOfIdempotent := rec(
+  filter_list := [ "category", "morphism" ],
+  input_arguments_names := [ "cat", "e" ],
+  pre_function := "IdempotentSplitting",
+  output_range_getter_string := "Range( e )",
+  output_range_getter_preconditions := [ ],
+  with_given_object_position := "Source",
+  return_type := "morphism",
+  dual_operation := "CoastrictionToImageOfIdempotent" ),
+
+ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent := rec(
+  filter_list := [ "category", "morphism", "object" ],
+  input_arguments_names := [ "cat", "e", "I" ],
+  output_source_getter_string := "I",
+  output_source_getter_preconditions := [ ],
+  output_range_getter_string := "Range( e )",
+  output_range_getter_preconditions := [ ],
+  return_type := "morphism",
+  dual_operation := "CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent" ),
+
+CoastrictionToImageOfIdempotent := rec(
+  filter_list := [ "category", "morphism" ],
+  input_arguments_names := [ "cat", "e" ],
+  pre_function := "IdempotentSplitting",
+  output_source_getter_string := "Source( e )",
+  output_source_getter_preconditions := [ ],
+  with_given_object_position := "Range",
+  return_type := "morphism",
+  dual_operation := "ImageEmbeddingOfIdempotent" ),
+
+CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent := rec(
+  filter_list := [ "category", "morphism", "object" ],
+  input_arguments_names := [ "cat", "e", "I" ],
+  output_source_getter_string := "Source( e )",
+  output_source_getter_preconditions := [ ],
+  output_range_getter_string := "I",
+  output_range_getter_preconditions := [ ],
+  return_type := "morphism",
+  dual_operation := "ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent" ),
+
 ImageObject := rec(
   filter_list := [ "category", "morphism" ],
   return_type := "object",

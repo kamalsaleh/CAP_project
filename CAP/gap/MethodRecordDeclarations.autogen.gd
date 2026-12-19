@@ -184,6 +184,44 @@ DeclareOperation( "AddCoastrictionToImage",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `CoastrictionToImageOfIdempotent`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( e ) \mapsto \mathtt{CoastrictionToImageOfIdempotent}(e)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddCoastrictionToImageOfIdempotent",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddCoastrictionToImageOfIdempotent",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( e, I ) \mapsto \mathtt{CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent}(e, I)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddCoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddCoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `CoastrictionToImageWithGivenImageObject`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -1343,6 +1381,44 @@ DeclareOperation( "AddImageEmbedding",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `ImageEmbeddingOfIdempotent`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( e ) \mapsto \mathtt{ImageEmbeddingOfIdempotent}(e)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddImageEmbeddingOfIdempotent",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddImageEmbeddingOfIdempotent",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( e, I ) \mapsto \mathtt{ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent}(e, I)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `ImageEmbeddingWithGivenImageObject`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -1411,6 +1487,25 @@ DeclareOperation( "AddImageObjectFunctorialWithGivenImageObjects",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddImageObjectFunctorialWithGivenImageObjects",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ImageObjectOfIdempotent`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{ImageObjectOfIdempotent}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddImageObjectOfIdempotent",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddImageObjectOfIdempotent",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 

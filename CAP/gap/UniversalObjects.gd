@@ -2287,6 +2287,41 @@ DeclareOperation( "PushoutFunctorialWithGivenPushouts",
 DeclareAttribute( "IdempotentSplitting",
                   IsCapCategoryMorphism );
 
+#! @Description
+#! Return the chosen retract of the idempotent <A>e</A>.
+#! @Returns an object
+#! @Arguments e
+DeclareAttribute( "ImageObjectOfIdempotent",
+                  IsCapCategoryMorphism );
+
+#! @Description
+#! Return the inclusion in the chosen splitting of <A>e</A>.
+#! @Returns a morphism
+#! @Arguments e
+DeclareAttribute( "ImageEmbeddingOfIdempotent",
+                  IsCapCategoryMorphism );
+
+#! @Description
+#! Return the inclusion for the given image object <A>I</A> of <A>e</A>.
+#! @Returns a morphism
+#! @Arguments e, I
+DeclareOperation( "ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent",
+                  [ IsCapCategoryMorphism, IsCapCategoryObject ] );
+
+#! @Description
+#! Return the projection in the chosen splitting of <A>e</A>.
+#! @Returns a morphism
+#! @Arguments e
+DeclareAttribute( "CoastrictionToImageOfIdempotent",
+                  IsCapCategoryMorphism );
+
+#! @Description
+#! Return the projection for the given image object <A>I</A> of <A>e</A>.
+#! @Returns a morphism
+#! @Arguments e, I
+DeclareOperation( "CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent",
+                  [ IsCapCategoryMorphism, IsCapCategoryObject ] );
+
 #! @Section Image
 ##
 ####################################
