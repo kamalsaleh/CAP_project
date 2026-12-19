@@ -908,6 +908,87 @@ AddDerivationToCAP( UniversalMorphismIntoEqualizer,
   end );
 
 ##
+AddDerivationToCAP( IdempotentSplitting,
+                    "IdempotentSplitting by factoring an idempotent through its image",
+                    [ [ ImageEmbedding, 1 ],
+                      [ CoastrictionToImage, 1 ] ],
+
+  function( cat, e )
+
+    return [ ImageEmbedding( cat, e ), CoastrictionToImage( cat, e ) ];
+
+end );
+
+##
+AddDerivationToCAP( IdempotentSplitting,
+                    "IdempotentSplitting by taking the kernel of the complementary idempotent",
+                    [ [ IdentityMorphism, 1 ],
+                      [ SubtractionForMorphisms, 1 ],
+                      [ KernelEmbedding, 1 ],
+                      [ KernelLift, 1 ] ],
+
+  function( cat, e )
+    local x, a;
+
+    x := Source( e );
+    a := SubtractionForMorphisms( cat, IdentityMorphism( cat, x ), e );
+
+    return [ KernelEmbedding( cat, a ), KernelLift( cat, a, x, e ) ];
+
+end : CategoryFilter := IsAbCategory );
+
+##
+AddDerivationToCAP( IdempotentSplitting,
+                    "IdempotentSplitting by equalizing an idempotent and the identity",
+                    [ [ IdentityMorphism, 1 ],
+                      [ EmbeddingOfEqualizer, 1 ],
+                      [ UniversalMorphismIntoEqualizer, 1 ] ],
+
+  function( cat, e )
+    local x, diagram;
+
+    x := Source( e );
+    diagram := [ e, IdentityMorphism( cat, x ) ];
+
+    return [ EmbeddingOfEqualizer( cat, x, diagram ), UniversalMorphismIntoEqualizer( cat, x, diagram, x, e ) ];
+
+end );
+
+##
+AddDerivationToCAP( IdempotentSplitting,
+                    "IdempotentSplitting from the chosen inclusion and projection",
+                    [ [ ImageEmbeddingOfIdempotent, 1 ],
+                      [ CoastrictionToImageOfIdempotent, 1 ] ],
+
+  function( cat, e )
+
+    return [ ImageEmbeddingOfIdempotent( cat, e ), CoastrictionToImageOfIdempotent( cat, e ) ];
+
+end );
+
+##
+AddDerivationToCAP( ImageEmbeddingOfIdempotent,
+                    "ImageEmbeddingOfIdempotent as the inclusion of the splitting",
+                    [ [ IdempotentSplitting, 1 ] ],
+
+  function( cat, e )
+
+    return IdempotentSplitting( cat, e )[1];
+
+end );
+
+##
+AddDerivationToCAP( ImageObjectOfIdempotent,
+                    "ImageObjectOfIdempotent as the source of the inclusion",
+                    [ [ ImageEmbeddingOfIdempotent, 1 ] ],
+
+  function( cat, e )
+
+    return Source( ImageEmbeddingOfIdempotent( cat, e ) );
+
+end );
+
+##
 AddDerivationToCAP( ImageEmbedding,
                     "ImageEmbedding as the kernel embedding of the cokernel projection",
                     [ [ CokernelProjection, 1 ],

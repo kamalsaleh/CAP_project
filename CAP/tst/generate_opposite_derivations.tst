@@ -261,6 +261,8 @@ gap> BindGlobal( "GenerateOppositeDerivation", function ( derivation )
 >       
 >       recoercion_function_string := "(mor -> CoercedMorphism( copy, cat, mor ))";
 >       
+>   elif return_type = "list_of_morphisms" then
+>       recoercion_function_string := "(mors -> List( mors, mor -> CoercedMorphism( copy, cat, mor ) ))";
 >   else
 >       
 >       Error( "this case is not handled yet" );

@@ -253,6 +253,79 @@ InstallMethod( AddCoastrictionToImage,
     )
 );
 
+## CoastrictionToImageOfIdempotent
+InstallMethod( AddCoastrictionToImageOfIdempotent,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CoastrictionToImageOfIdempotent", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCoastrictionToImageOfIdempotent,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CoastrictionToImageOfIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent
+InstallMethod( AddCoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+AddDerivationToCAP( CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent,
+                    "CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent by calling CoastrictionToImageOfIdempotent with the WithGiven argument(s) dropped",
+                    [
+                        [ CoastrictionToImageOfIdempotent, 1 ],
+                    ],
+  function( cat, e, I )
+    
+    return CoastrictionToImageOfIdempotent( cat, e );
+        
+end : is_with_given_derivation := true );
+
+AddDerivationToCAP( CoastrictionToImageOfIdempotent,
+                    "CoastrictionToImageOfIdempotent by calling CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent with the WithGiven object(s)",
+                    [
+                        [ CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent, 1 ],
+                        [ ImageObjectOfIdempotent, 1 ],
+                    ],
+  function( cat, e )
+    
+    return CoastrictionToImageOfIdempotentWithGivenImageObjectOfIdempotent( cat, e, ImageObjectOfIdempotent( cat, e ) );
+    
+end : is_with_given_derivation := true );
+
 ## CoastrictionToImageWithGivenImageObject
 InstallMethod( AddCoastrictionToImageWithGivenImageObject,
                [ IsCapCategory, IsFunction ],
@@ -2169,6 +2242,79 @@ InstallMethod( AddImageEmbedding,
     )
 );
 
+## ImageEmbeddingOfIdempotent
+InstallMethod( AddImageEmbeddingOfIdempotent,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ImageEmbeddingOfIdempotent", category, func, -1 );
+    
+end );
+
+InstallMethod( AddImageEmbeddingOfIdempotent,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ImageEmbeddingOfIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent
+InstallMethod( AddImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent", category, func, -1 );
+    
+end );
+
+InstallMethod( AddImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+AddDerivationToCAP( ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent,
+                    "ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent by calling ImageEmbeddingOfIdempotent with the WithGiven argument(s) dropped",
+                    [
+                        [ ImageEmbeddingOfIdempotent, 1 ],
+                    ],
+  function( cat, e, I )
+    
+    return ImageEmbeddingOfIdempotent( cat, e );
+        
+end : is_with_given_derivation := true );
+
+AddDerivationToCAP( ImageEmbeddingOfIdempotent,
+                    "ImageEmbeddingOfIdempotent by calling ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent with the WithGiven object(s)",
+                    [
+                        [ ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent, 1 ],
+                        [ ImageObjectOfIdempotent, 1 ],
+                    ],
+  function( cat, e )
+    
+    return ImageEmbeddingOfIdempotentWithGivenImageObjectOfIdempotent( cat, e, ImageObjectOfIdempotent( cat, e ) );
+    
+end : is_with_given_derivation := true );
+
 ## ImageEmbeddingWithGivenImageObject
 InstallMethod( AddImageEmbeddingWithGivenImageObject,
                [ IsCapCategory, IsFunction ],
@@ -2314,6 +2460,31 @@ AddDerivationToCAP( ImageObjectFunctorial,
     return ImageObjectFunctorialWithGivenImageObjects( cat, ImageObject( cat, alpha ), alpha, nu, alphap, ImageObject( cat, alphap ) );
     
 end : is_with_given_derivation := true );
+
+## ImageObjectOfIdempotent
+InstallMethod( AddImageObjectOfIdempotent,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ImageObjectOfIdempotent", category, func, -1 );
+    
+end );
+
+InstallMethod( AddImageObjectOfIdempotent,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ImageObjectOfIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
 
 ## IndecomposableInjectiveObjects
 InstallMethod( AddIndecomposableInjectiveObjects,
