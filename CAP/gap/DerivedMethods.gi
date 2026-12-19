@@ -1247,6 +1247,17 @@ AddDerivationToCAP( PrimitiveIdempotentDecomposition,
 end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
 
 ##
+AddDerivationToCAP( IsPrimitiveIdempotentMorphismOrFail,
+                    "Use the total primitivity test when available",
+                    [ [ IsPrimitiveIdempotentMorphism, 1 ] ],
+
+  function( cat, e )
+
+    return IsPrimitiveIdempotentMorphism( cat, e );
+
+end );
+
+##
 AddDerivationToCAP( IsPrimitiveIdempotentMorphism,
                     "An idempotent is primitive if its primitive decomposition has length one",
                     [ [ IsIdempotent, 1 ],

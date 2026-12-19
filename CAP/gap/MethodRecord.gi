@@ -2547,6 +2547,14 @@ IsPrimitiveIdempotentMorphism := rec(
   dual_operation := "IsPrimitiveIdempotentMorphism",
 ),
 
+IsPrimitiveIdempotentMorphismOrFail := rec(
+  filter_list := [ "category", "morphism" ],
+  pre_function := "IsIdempotent",
+  return_type := "bool",
+  may_return_fail := true,
+  dual_operation := "IsPrimitiveIdempotentMorphismOrFail",
+),
+
 PrimitiveIdempotentDecomposition := rec(
   filter_list := [ "category", "morphism" ],
   pre_function := "IdempotentSplitting",
