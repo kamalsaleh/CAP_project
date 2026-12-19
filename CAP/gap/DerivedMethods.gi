@@ -4873,6 +4873,28 @@ AddDerivationToCAP( InverseAuslanderReitenTranslateOrFail,
 
 end : CategoryFilter := IsAbelianCategory );
 
+##
+AddDerivationToCAP( AuslanderReitenPredecessors,
+                    "Decompose the source of a minimal right almost split morphism",
+                    [ [ MinimalRightAlmostSplitMorphism, 1 ], [ IndecomposableSummandsOfObject, 1 ] ],
+
+  function( cat, a )
+
+    return IndecomposableSummandsOfObject( cat, Source( MinimalRightAlmostSplitMorphism( cat, a ) ) );
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( AuslanderReitenSuccessors,
+                    "Decompose the range of a minimal left almost split morphism",
+                    [ [ MinimalLeftAlmostSplitMorphism, 1 ], [ IndecomposableSummandsOfObject, 1 ] ],
+
+  function( cat, a )
+
+    return IndecomposableSummandsOfObject( cat, Range( MinimalLeftAlmostSplitMorphism( cat, a ) ) );
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

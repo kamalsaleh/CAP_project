@@ -203,6 +203,56 @@ AddDerivationToCAP( AstrictionToCoimage,
     
 end : is_with_given_derivation := true );
 
+## AuslanderReitenPredecessors
+InstallMethod( AddAuslanderReitenPredecessors,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "AuslanderReitenPredecessors", category, func, -1 );
+    
+end );
+
+InstallMethod( AddAuslanderReitenPredecessors,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "AuslanderReitenPredecessors", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## AuslanderReitenSuccessors
+InstallMethod( AddAuslanderReitenSuccessors,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "AuslanderReitenSuccessors", category, func, -1 );
+    
+end );
+
+InstallMethod( AddAuslanderReitenSuccessors,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "AuslanderReitenSuccessors", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## AuslanderReitenTranslateOrFail
 InstallMethod( AddAuslanderReitenTranslateOrFail,
                [ IsCapCategory, IsFunction ],
