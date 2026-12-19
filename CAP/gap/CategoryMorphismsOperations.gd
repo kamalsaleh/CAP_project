@@ -103,6 +103,15 @@ DeclareProperty( "IsIdempotent",
                  IsCapCategoryMorphism );
 
 #! @Description
+#! Decompose the idempotent <A>e</A> into nonzero pairwise orthogonal
+#! primitive endomorphisms of its source. Their sum is <A>e</A>.
+#! The zero idempotent has the empty decomposition.
+#! @Returns a list of morphisms
+#! @Arguments e
+DeclareAttribute( "PrimitiveIdempotentDecomposition",
+                  IsCapCategoryMorphism );
+
+#! @Description
 #! Decide whether the endomorphism <A>e</A> is a nonzero idempotent
 #! which cannot be written as a sum of two nonzero orthogonal idempotents.
 #! @Returns a boolean

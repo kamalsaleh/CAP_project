@@ -6276,6 +6276,31 @@ InstallMethod( AddPreInverseForMorphisms,
     )
 );
 
+## PrimitiveIdempotentDecomposition
+InstallMethod( AddPrimitiveIdempotentDecomposition,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "PrimitiveIdempotentDecomposition", category, func, -1 );
+    
+end );
+
+InstallMethod( AddPrimitiveIdempotentDecomposition,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "PrimitiveIdempotentDecomposition", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## PrimitiveIdempotentsOfIdentity
 InstallMethod( AddPrimitiveIdempotentsOfIdentity,
                [ IsCapCategory, IsFunction ],

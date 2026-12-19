@@ -2508,6 +2508,13 @@ IsPrimitiveIdempotentMorphism := rec(
   dual_operation := "IsPrimitiveIdempotentMorphism",
 ),
 
+PrimitiveIdempotentDecomposition := rec(
+  filter_list := [ "category", "morphism" ],
+  pre_function := "IdempotentSplitting",
+  return_type := "list_of_morphisms",
+  dual_operation := "PrimitiveIdempotentDecomposition",
+),
+
 PrimitiveIdempotentsOfIdentity := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_morphisms",
