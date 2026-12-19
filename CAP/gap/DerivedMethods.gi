@@ -4809,6 +4809,38 @@ AddDerivationToCAP( MinimalLeftAlmostSplitMorphism,
 end : CategoryFilter := cat -> HasIsKrullSchmidtCategory( cat ) and IsKrullSchmidtCategory( cat )
           and CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
+##
+AddDerivationToCAP( AlmostSplitSequenceEndingInOrFail,
+                    "Complete a minimal right almost split morphism to a short exact sequence",
+                    [ [ MinimalRightAlmostSplitMorphism, 1 ], [ IsEpimorphism, 1 ], [ KernelEmbedding, 1 ] ],
+
+  function( cat, a )
+    local f;
+
+    f := MinimalRightAlmostSplitMorphism( cat, a );
+    if not IsEpimorphism( cat, f ) then
+        return fail;
+    fi;
+    return [ KernelEmbedding( cat, f ), f ];
+
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( AlmostSplitSequenceStartingInOrFail,
+                    "Complete a minimal left almost split morphism to a short exact sequence",
+                    [ [ MinimalLeftAlmostSplitMorphism, 1 ], [ IsMonomorphism, 1 ], [ CokernelProjection, 1 ] ],
+
+  function( cat, a )
+    local f;
+
+    f := MinimalLeftAlmostSplitMorphism( cat, a );
+    if not IsMonomorphism( cat, f ) then
+        return fail;
+    fi;
+    return [ f, CokernelProjection( cat, f ) ];
+
+end : CategoryFilter := IsAbelianCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

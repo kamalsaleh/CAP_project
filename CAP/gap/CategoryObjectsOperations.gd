@@ -32,6 +32,24 @@ DeclareAttribute( "MinimalRightAlmostSplitMorphism", IsCapCategoryObject );
 #! @Returns a morphism
 DeclareAttribute( "MinimalLeftAlmostSplitMorphism", IsCapCategoryObject );
 
+#! @Description
+#! For an indecomposable <A>a</A> in an abelian category return
+#! the almost split sequence ending in <A>a</A> as the composable pair
+#! <C>[ kernel embedding, cokernel projection ]</C> in traversal order.
+#! Return <K>fail</K> for a projective object.
+#! @Arguments a
+#! @Returns a list of two morphisms or fail
+DeclareAttribute( "AlmostSplitSequenceEndingInOrFail", IsCapCategoryObject );
+
+#! @Description
+#! For an indecomposable <A>a</A> in an abelian category return
+#! the almost split sequence starting in <A>a</A> as the composable pair
+#! <C>[ kernel embedding, cokernel projection ]</C> in traversal order.
+#! Return <K>fail</K> for an injective object.
+#! @Arguments a
+#! @Returns a list of two morphisms or fail
+DeclareAttribute( "AlmostSplitSequenceStartingInOrFail", IsCapCategoryObject );
+
 #! @Section Equalities for Objects
 ##
 ###################################

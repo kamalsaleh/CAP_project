@@ -80,6 +80,56 @@ InstallMethod( AddAdditiveInverseForMorphisms,
     )
 );
 
+## AlmostSplitSequenceEndingInOrFail
+InstallMethod( AddAlmostSplitSequenceEndingInOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "AlmostSplitSequenceEndingInOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddAlmostSplitSequenceEndingInOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "AlmostSplitSequenceEndingInOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## AlmostSplitSequenceStartingInOrFail
+InstallMethod( AddAlmostSplitSequenceStartingInOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "AlmostSplitSequenceStartingInOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddAlmostSplitSequenceStartingInOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "AlmostSplitSequenceStartingInOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## AstrictionToCoimage
 InstallMethod( AddAstrictionToCoimage,
                [ IsCapCategory, IsFunction ],
