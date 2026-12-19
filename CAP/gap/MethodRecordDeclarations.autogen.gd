@@ -2160,6 +2160,25 @@ DeclareOperation( "AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3 ) \mapsto \mathtt{IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail}(arg2, arg3)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `IsCongruentForMorphisms`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).

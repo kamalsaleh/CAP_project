@@ -206,6 +206,16 @@ DeclareOperation( "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
                   [ IsCapCategoryObject, IsList ] );
 
 #! @Description
+#! Test whether <A>es</A> is a complete orthogonal family of primitive
+#! idempotents of <A>a</A>. A failed condition gives <K>false</K>,
+#! even when another corner is undecided. Return <K>fail</K> only
+#! when no condition is false and some corner is undecided.
+#! @Returns a boolean or <K>fail</K>
+#! @Arguments a, es
+DeclareOperation( "IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail",
+                  [ IsCapCategoryObject, IsList ] );
+
+#! @Description
 #! The argument is an object $a$ of a category $\mathbf{C}$.
 #! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.

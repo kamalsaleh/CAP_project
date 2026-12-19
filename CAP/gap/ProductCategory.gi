@@ -153,7 +153,9 @@ BindGlobal( "CAP_INTERNAL_INSTALL_PRODUCT_ADDS_FROM_CATEGORY",
             continue;
         fi;
         
-        if current_recname in [ "IsPrimitiveIdempotentMorphism", "IsPrimitiveIdempotentMorphismOrFail" ] and
+        if current_recname in [ "IsPrimitiveIdempotentMorphism", "IsPrimitiveIdempotentMorphismOrFail",
+                                "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
+                                "IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail" ] and
            not ForAll( components, category -> CanCompute( category, "IsZeroForMorphisms" ) ) then
             continue;
         fi;
@@ -173,6 +175,33 @@ BindGlobal( "CAP_INTERNAL_INSTALL_PRODUCT_ADDS_FROM_CATEGORY",
                         return false;
                     fi;
                     return CallFuncList( ValueGlobal( current_name ), support );
+
+                end;
+
+            elif current_name in [ "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
+                                   "IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail" ] then
+
+                return function( cat, a, es )
+                    local i, family, result, check;
+
+                    # Each projector belongs to exactly one factor. Project
+                    # away zero components before checking each family.
+                    if not ForAll( es, e -> IsEqualForObjects( cat, Source( e ), a ) and
+                        IsEqualForObjects( cat, Range( e ), a ) and
+                        Number( Components( e ), f -> not IsZeroForMorphisms( f ) ) = 1 ) then
+                        return false;
+                    fi;
+                    result := true;
+                    for i in [ 1 .. Length( cat ) ] do
+                        family := Filtered( List( es, e -> e[i] ), f -> not IsZeroForMorphisms( f ) );
+                        check := CallFuncList( ValueGlobal( current_name ), [ a[i], family ] );
+                        if check = false then
+                            return false;
+                        elif check = fail then
+                            result := fail;
+                        fi;
+                    od;
+                    return result;
 
                 end;
 

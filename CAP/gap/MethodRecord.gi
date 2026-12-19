@@ -2592,6 +2592,13 @@ IsCompleteFamilyOfPrimitiveOrthogonalIdempotents := rec(
   dual_operation := "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
 ),
 
+IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail := rec(
+  filter_list := [ "category", "object", "list_of_morphisms" ],
+  return_type := "bool",
+  may_return_fail := true,
+  dual_operation := "IsCompleteFamilyOfPrimitiveOrthogonalIdempotentsOrFail",
+),
+
 FittingIdempotent := rec(
   filter_list := [ "category", "morphism" ],
   input_arguments_names := [ "cat", "f" ],
