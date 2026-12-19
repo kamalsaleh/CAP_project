@@ -811,3 +811,47 @@ AddDerivationToCAP( IsInRadicalPower,
 
 end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
       CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat ) );
+
+##
+AddDerivationToCAP( BasisOfIrreducibleMorphisms,
+                    "Embed bases of irreducible morphisms into individual matrix entries",
+                    [ [ BasisOfIrreducibleMorphisms, 2, UnderlyingCategory ],
+                      [ ObjectDatum, 2 ], [ MorphismDatum, 1 ], [ ZeroMorphism, 1 ],
+                      [ MorphismConstructor, 2 ] ],
+
+  function( cat, a, b )
+    local underlying_cat;
+
+    underlying_cat := UnderlyingCategory( cat );
+    return ADDITIVE_CLOSURE_RADICAL_BLOCKS( ObjectDatum( cat, a ), ObjectDatum( cat, b ),
+        { x, y } -> BasisOfIrreducibleMorphisms( underlying_cat, x, y ),
+        MorphismDatum( cat, ZeroMorphism( cat, a, b ) ),
+        rows -> MorphismConstructor( cat, a, rows, b ) );
+
+end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
+      CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat ) );
+
+##
+AddDerivationToCAP( CoefficientsOfMorphismModuloRadicalSquare,
+                    "Express entrywise quotient coordinates in the chosen additive closure basis",
+                    [ [ MorphismDatum, 2 ], [ CoefficientsOfMorphismModuloRadicalSquare, 8, UnderlyingCategory ],
+                      [ BasisOfIrreducibleMorphisms, 1 ] ],
+
+  function( cat, f )
+    local underlying_cat, flatten, coordinates, basis;
+
+    underlying_cat := UnderlyingCategory( cat );
+    flatten := g -> Concatenation( List( MorphismDatum( cat, g ), row ->
+        Concatenation( List( row, entry -> CoefficientsOfMorphismModuloRadicalSquare( underlying_cat, entry ) ) ) ) );
+    coordinates := flatten( f );
+    if IsEmpty( coordinates ) then
+        return [ ];
+    fi;
+
+    # The category may supply a different basis or order of matrix entries.
+    basis := BasisOfIrreducibleMorphisms( cat, Source( f ), Range( f ) );
+    return SolutionMat( List( basis, flatten ), coordinates );
+
+end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
+      CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat )
+          and CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
