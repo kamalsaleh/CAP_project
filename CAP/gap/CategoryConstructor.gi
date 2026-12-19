@@ -253,6 +253,7 @@ InstallMethod( CategoryConstructor,
 
               underlying_result := operation_name( underlying_arguments... );
 
+              check_for_failure
               return List( underlying_result, mor -> top_morphism_getter( cat,
                   top_object_getter( cat, Source( mor ) ), mor, top_object_getter( cat, Range( mor ) ) ) );
 
@@ -264,6 +265,7 @@ InstallMethod( CategoryConstructor,
 
               underlying_result := operation_name( underlying_arguments... );
 
+              check_for_failure
               return List( underlying_result, row -> List( row, mor -> top_morphism_getter( cat,
                   top_object_getter( cat, Source( mor ) ), mor, top_object_getter( cat, Range( mor ) ) ) ) );
 
@@ -330,7 +332,13 @@ InstallMethod( CategoryConstructor,
             fi;
             
             func_string := default_func_strings.(info.return_type);
-            
+            if IsBound( info.may_return_fail ) then
+                func_string := ReplacedString( func_string, "check_for_failure",
+                    "if IsIdenticalObj( underlying_result, fail ) then return fail; fi;" );
+            else
+                func_string := ReplacedString( func_string, "check_for_failure", "" );
+            fi;
+
             # the default strings simply apply the operation in the underlying category
             weight := OperationWeight( options.underlying_category, info.function_name );
             

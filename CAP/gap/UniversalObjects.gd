@@ -2288,6 +2288,16 @@ DeclareAttribute( "IdempotentSplitting",
                   IsCapCategoryMorphism );
 
 #! @Description
+#! Try to split the idempotent <A>e</A>. A successful result has the same
+#! order and identities as <C>IdempotentSplitting</C>. The value <K>fail</K>
+#! means that the algorithm could not construct a splitting. It does not
+#! imply that the idempotent does not split.
+#! @Returns a list of two morphisms or <K>fail</K>
+#! @Arguments e
+DeclareAttribute( "IdempotentSplittingOrFail",
+                  IsCapCategoryMorphism );
+
+#! @Description
 #! Return the chosen retract of the idempotent <A>e</A>.
 #! @Returns an object
 #! @Arguments e

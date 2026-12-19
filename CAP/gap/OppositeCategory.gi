@@ -366,6 +366,10 @@ BindGlobal( "CAP_INTERNAL_INSTALL_OPPOSITE_ADDS_FROM_CATEGORY",
             
         fi;
         
+        if IsBound( current_entry.may_return_fail ) then
+            postprocessor_string := Concatenation( "if IsIdenticalObj( result, fail ) then return fail; fi; ", postprocessor_string );
+        fi;
+
         func_string := ReplacedStringViaRecord( func_string, rec(
             input_arguments := input_arguments_names,
             preprocessor_string := preprocessor_string,

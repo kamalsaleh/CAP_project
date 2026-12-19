@@ -1048,6 +1048,17 @@ AddDerivationToCAP( IsPrimitiveIdempotentMorphism,
 end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
 
 ##
+AddDerivationToCAP( IdempotentSplittingOrFail,
+                    "Use the chosen splitting of every idempotent",
+                    [ [ IdempotentSplitting, 1 ] ],
+
+  function( cat, e )
+
+    return IdempotentSplitting( cat, e );
+
+end );
+
+##
 AddDerivationToCAP( IdempotentSplitting,
                     "IdempotentSplitting by factoring an idempotent through its image",
                     [ [ ImageEmbedding, 1 ],

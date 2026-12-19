@@ -2572,6 +2572,16 @@ IdempotentSplitting := rec(
   dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
 ),
 
+IdempotentSplittingOrFail := rec(
+  filter_list := [ "category", "morphism" ],
+  input_arguments_names := [ "cat", "e" ],
+  return_type := "list_of_morphisms",
+  may_return_fail := true,
+  pre_function := "IdempotentSplitting",
+  dual_operation := "IdempotentSplittingOrFail",
+  dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
+),
+
 ImageObjectOfIdempotent := rec(
   filter_list := [ "category", "morphism" ],
   pre_function := "IdempotentSplitting",
