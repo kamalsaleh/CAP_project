@@ -68,6 +68,22 @@ DeclareAttribute( "AuslanderReitenTranslateOrFail", IsCapCategoryObject );
 #! @Returns an object or fail
 DeclareAttribute( "InverseAuslanderReitenTranslateOrFail", IsCapCategoryObject );
 
+#! @Description
+#! Return the predecessors of the indecomposable <A>a</A> with multiplicities
+#! by decomposing the source of its minimal right almost split morphism.
+#! This includes the projective boundary.
+#! @Arguments a
+#! @Returns a list of objects
+DeclareAttribute( "AuslanderReitenPredecessors", IsCapCategoryObject );
+
+#! @Description
+#! Return the successors of the indecomposable <A>a</A> with multiplicities
+#! by decomposing the range of its minimal left almost split morphism.
+#! This includes the injective boundary.
+#! @Arguments a
+#! @Returns a list of objects
+DeclareAttribute( "AuslanderReitenSuccessors", IsCapCategoryObject );
+
 #! @Section Equalities for Objects
 ##
 ###################################

@@ -2547,6 +2547,20 @@ InverseAuslanderReitenTranslateOrFail := rec(
   dual_operation := "AuslanderReitenTranslateOrFail",
 ),
 
+AuslanderReitenPredecessors := rec(
+  filter_list := [ "category", "object" ],
+  input_arguments_names := [ "cat", "a" ],
+  return_type := "list_of_objects",
+  dual_operation := "AuslanderReitenSuccessors",
+),
+
+AuslanderReitenSuccessors := rec(
+  filter_list := [ "category", "object" ],
+  input_arguments_names := [ "cat", "a" ],
+  return_type := "list_of_objects",
+  dual_operation := "AuslanderReitenPredecessors",
+),
+
 KrullSchmidtDecompositionOfObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_lists_of_morphisms",
