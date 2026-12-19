@@ -111,6 +111,14 @@ DeclareProperty( "IsInitial",
                  IsCapCategoryObject );
 
 #! @Description
+#! Decide whether the endomorphism ring of <A>a</A> is local.
+#! The zero ring is not considered local.
+#! @Returns a boolean
+#! @Arguments a
+DeclareProperty( "IsLocalEndomorphismRing",
+                 IsCapCategoryObject );
+
+#! @Description
 #! Return a list of nonzero, pairwise orthogonal primitive endomorphisms
 #! of <A>a</A> whose sum is the identity. Return the empty list for a
 #! zero object. No choice of splitting objects is required.

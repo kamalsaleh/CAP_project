@@ -908,6 +908,30 @@ AddDerivationToCAP( UniversalMorphismIntoEqualizer,
   end );
 
 ##
+AddDerivationToCAP( IsLocalEndomorphismRing,
+                    "A semiperfect ring is local precisely when its identity is primitive",
+                    [ [ PrimitiveIdempotentsOfIdentity, 1 ] ],
+
+  function( cat, a )
+
+    return Length( PrimitiveIdempotentsOfIdentity( cat, a ) ) = 1;
+
+end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
+
+##
+AddDerivationToCAP( IsPrimitiveIdempotentMorphism,
+                    "Test locality of the endomorphism ring of the chosen retract",
+                    [ [ IsIdempotent, 1 ],
+                      [ ImageObjectOfIdempotent, 1 ],
+                      [ IsLocalEndomorphismRing, 1 ] ],
+
+  function( cat, e )
+
+    return IsIdempotent( cat, e ) and IsLocalEndomorphismRing( cat, ImageObjectOfIdempotent( cat, e ) );
+
+end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
+
+##
 AddDerivationToCAP( IdempotentSplitting,
                     "IdempotentSplitting by factoring an idempotent through its image",
                     [ [ ImageEmbedding, 1 ],

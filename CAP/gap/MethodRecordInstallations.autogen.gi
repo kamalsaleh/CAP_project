@@ -3801,6 +3801,31 @@ InstallMethod( AddIsLiftableAlongMonomorphism,
     )
 );
 
+## IsLocalEndomorphismRing
+InstallMethod( AddIsLocalEndomorphismRing,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsLocalEndomorphismRing", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsLocalEndomorphismRing,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsLocalEndomorphismRing", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsMonomorphism
 InstallMethod( AddIsMonomorphism,
                [ IsCapCategory, IsFunction ],
@@ -3846,6 +3871,31 @@ InstallMethod( AddIsOne,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "IsOne", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsPrimitiveIdempotentMorphism
+InstallMethod( AddIsPrimitiveIdempotentMorphism,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsPrimitiveIdempotentMorphism", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsPrimitiveIdempotentMorphism,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsPrimitiveIdempotentMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
