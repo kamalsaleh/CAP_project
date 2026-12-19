@@ -188,6 +188,24 @@ DeclareAttribute( "NontrivialIdempotentOfObjectOrFail",
                   IsCapCategoryObject );
 
 #! @Description
+#! Test whether <A>es</A> consists of nonzero pairwise orthogonal
+#! idempotents of <A>a</A> summing to its identity.
+#! The empty family is complete precisely on a zero object.
+#! @Returns a boolean
+#! @Arguments a, es
+DeclareOperation( "IsCompleteFamilyOfOrthogonalIdempotents",
+                  [ IsCapCategoryObject, IsList ] );
+
+#! @Description
+#! Test whether <A>es</A> consists of nonzero pairwise orthogonal
+#! primitive idempotents of <A>a</A> summing to its identity.
+#! The empty family is complete precisely on a zero object.
+#! @Returns a boolean
+#! @Arguments a, es
+DeclareOperation( "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
+                  [ IsCapCategoryObject, IsList ] );
+
+#! @Description
 #! The argument is an object $a$ of a category $\mathbf{C}$.
 #! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.

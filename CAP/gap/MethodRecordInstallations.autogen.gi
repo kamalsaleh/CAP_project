@@ -3351,6 +3351,56 @@ InstallMethod( AddIsColiftableAlongEpimorphism,
     )
 );
 
+## IsCompleteFamilyOfOrthogonalIdempotents
+InstallMethod( AddIsCompleteFamilyOfOrthogonalIdempotents,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsCompleteFamilyOfOrthogonalIdempotents", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsCompleteFamilyOfOrthogonalIdempotents,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsCompleteFamilyOfOrthogonalIdempotents", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsCompleteFamilyOfPrimitiveOrthogonalIdempotents
+InstallMethod( AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotents,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsCompleteFamilyOfPrimitiveOrthogonalIdempotents,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsCongruentForMorphisms
 InstallMethod( AddIsCongruentForMorphisms,
                [ IsCapCategory, IsFunction ],

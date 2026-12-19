@@ -2572,6 +2572,18 @@ NontrivialIdempotentOfObjectOrFail := rec(
   dual_operation := "NontrivialIdempotentOfObjectOrFail",
 ),
 
+IsCompleteFamilyOfOrthogonalIdempotents := rec(
+  filter_list := [ "category", "object", "list_of_morphisms" ],
+  return_type := "bool",
+  dual_operation := "IsCompleteFamilyOfOrthogonalIdempotents",
+),
+
+IsCompleteFamilyOfPrimitiveOrthogonalIdempotents := rec(
+  filter_list := [ "category", "object", "list_of_morphisms" ],
+  return_type := "bool",
+  dual_operation := "IsCompleteFamilyOfPrimitiveOrthogonalIdempotents",
+),
+
 IdempotentSplitting := rec(
   filter_list := [ "category", "morphism" ],
   input_arguments_names := [ "cat", "e" ],
