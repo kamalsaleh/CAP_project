@@ -146,6 +146,25 @@ DeclareOperation( "AddAstrictionToCoimageWithGivenCoimageObject",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `AuslanderReitenTranslateOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( a ) \mapsto \mathtt{AuslanderReitenTranslateOrFail}(a)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddAuslanderReitenTranslateOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddAuslanderReitenTranslateOrFail",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `BasisOfExternalHom`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -2076,6 +2095,25 @@ DeclareOperation( "AddInterpretMorphismFromDistinguishedObjectToHomomorphismStru
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddInterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `InverseAuslanderReitenTranslateOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( a ) \mapsto \mathtt{InverseAuslanderReitenTranslateOrFail}(a)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddInverseAuslanderReitenTranslateOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddInverseAuslanderReitenTranslateOrFail",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 

@@ -2531,6 +2531,22 @@ AlmostSplitSequenceStartingInOrFail := rec(
   dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
 ),
 
+AuslanderReitenTranslateOrFail := rec(
+  filter_list := [ "category", "object" ],
+  input_arguments_names := [ "cat", "a" ],
+  may_return_fail := true,
+  return_type := "object",
+  dual_operation := "InverseAuslanderReitenTranslateOrFail",
+),
+
+InverseAuslanderReitenTranslateOrFail := rec(
+  filter_list := [ "category", "object" ],
+  input_arguments_names := [ "cat", "a" ],
+  may_return_fail := true,
+  return_type := "object",
+  dual_operation := "AuslanderReitenTranslateOrFail",
+),
+
 KrullSchmidtDecompositionOfObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_lists_of_morphisms",

@@ -4841,6 +4841,38 @@ AddDerivationToCAP( AlmostSplitSequenceStartingInOrFail,
 
 end : CategoryFilter := IsAbelianCategory );
 
+##
+AddDerivationToCAP( AuslanderReitenTranslateOrFail,
+                    "Take the first object of the almost split sequence ending in the given object",
+                    [ [ AlmostSplitSequenceEndingInOrFail, 1 ] ],
+
+  function( cat, a )
+    local pair;
+
+    pair := AlmostSplitSequenceEndingInOrFail( cat, a );
+    if pair = fail then
+        return fail;
+    fi;
+    return Source( pair[1] );
+
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( InverseAuslanderReitenTranslateOrFail,
+                    "Take the last object of the almost split sequence starting in the given object",
+                    [ [ AlmostSplitSequenceStartingInOrFail, 1 ] ],
+
+  function( cat, a )
+    local pair;
+
+    pair := AlmostSplitSequenceStartingInOrFail( cat, a );
+    if pair = fail then
+        return fail;
+    fi;
+    return Range( pair[2] );
+
+end : CategoryFilter := IsAbelianCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##
