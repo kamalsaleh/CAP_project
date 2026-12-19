@@ -1044,6 +1044,48 @@ AddDerivationToCAP( NontrivialIdempotentOfObjectOrFail,
 end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
 
 ##
+AddDerivationToCAP( IsCompleteFamilyOfOrthogonalIdempotents,
+                    "Check the projectors, both orders of orthogonality and the sum",
+                    [ [ IsEqualForObjects, 4 ], [ IsIdempotent, 2 ],
+                      [ IsZeroForMorphisms, 10 ], [ PreCompose, 4 ], [ PostCompose, 4 ],
+                      [ SumOfMorphisms, 1 ], [ IdentityMorphism, 1 ],
+                      [ IsCongruentForMorphisms, 1 ] ],
+
+  function( cat, a, es )
+    local i, j, e;
+
+    for i in [ 1 .. Length( es ) ] do
+        e := es[i];
+        if not IsEqualForObjects( cat, Source( e ), a ) or
+           not IsEqualForObjects( cat, Range( e ), a ) or
+           IsZeroForMorphisms( cat, e ) or not IsIdempotent( cat, e ) then
+            return false;
+        fi;
+        for j in [ 1 .. i - 1 ] do
+            if not IsZeroForMorphisms( cat, PreCompose( cat, e, es[j] ) ) or
+               not IsZeroForMorphisms( cat, PostCompose( cat, e, es[j] ) ) then
+                return false;
+            fi;
+        od;
+    od;
+    return IsCongruentForMorphisms( cat, SumOfMorphisms( cat, a, es, a ), IdentityMorphism( cat, a ) );
+
+end : CategoryFilter := IsAbCategory );
+
+##
+AddDerivationToCAP( IsCompleteFamilyOfPrimitiveOrthogonalIdempotents,
+                    "Check primitivity after verifying a complete orthogonal family",
+                    [ [ IsCompleteFamilyOfOrthogonalIdempotents, 1 ],
+                      [ IsPrimitiveIdempotentMorphism, 2 ] ],
+
+  function( cat, a, es )
+
+    return IsCompleteFamilyOfOrthogonalIdempotents( cat, a, es ) and
+           ForAll( es, e -> IsPrimitiveIdempotentMorphism( cat, e ) );
+
+end : CategoryFilter := IsAbCategory );
+
+##
 AddDerivationToCAP( PrimitiveIdempotentDecomposition,
                     "Transport the primitive projectors of the retract through the splitting",
                     [ [ IdempotentSplitting, 1 ],
