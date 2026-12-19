@@ -3990,6 +3990,17 @@ end :
   CategoryGetters := rec( range_cat := RangeCategoryOfHomomorphismStructure ),
   CategoryFilter := HasRangeCategoryOfHomomorphismStructure );
 
+##
+AddDerivationToCAP( DimensionOfExternalHom,
+                    "DimensionOfExternalHom as the length of a basis",
+                    [ [ BasisOfExternalHom, 1 ] ],
+
+  function( cat, a, b )
+
+    return Length( BasisOfExternalHom( cat, a, b ) );
+
+end : CategoryFilter := IsHomFiniteLinearCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

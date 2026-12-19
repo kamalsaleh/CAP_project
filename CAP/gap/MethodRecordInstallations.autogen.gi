@@ -1308,6 +1308,31 @@ InstallMethod( AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory,
     )
 );
 
+## DimensionOfExternalHom
+InstallMethod( AddDimensionOfExternalHom,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "DimensionOfExternalHom", category, func, -1 );
+    
+end );
+
+InstallMethod( AddDimensionOfExternalHom,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "DimensionOfExternalHom", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## DirectProduct
 InstallMethod( AddDirectProduct,
                [ IsCapCategory, IsFunction ],

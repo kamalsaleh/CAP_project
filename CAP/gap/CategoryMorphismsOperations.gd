@@ -1463,6 +1463,15 @@ DeclareOperation( "MorphismsOfExternalHom",
         [ IsCapCategoryObject, IsCapCategoryObject ] );
 
 #! @Description
+#! Return the dimension of $\mathrm{Hom}_C(a,b)$ over the chosen field
+#! of the Hom-finite linear category $C$. The dimension of a zero Hom
+#! space is zero, including when one of the arguments is a zero object.
+#! @Returns a nonnegative integer
+#! @Arguments a, b
+DeclareOperation( "DimensionOfExternalHom",
+                  [ IsCapCategoryObject, IsCapCategoryObject ] );
+
+#! @Description
 #! The arguments are objects $a,b$ in a $k$-linear category $C$.
 #! The output is a list $L$ of morphisms which is a basis of $\mathrm{Hom}_{C}(a,b)$ in
 #! the sense that any given morphism $\alpha: a \to b$ can uniquely be written as a

@@ -10,4 +10,6 @@ gap> Zrows := CategoryOfRows( HomalgRingOfIntegers( ) );;
 gap> IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms( Zrows )
 >    and not ( HasIsHomFiniteLinearCategory( Zrows ) and IsHomFiniteLinearCategory( Zrows ) );
 true
+gap> CanCompute( CategoryOfRows( HomalgRingOfIntegers( ) ), "DimensionOfExternalHom" );
+false
 gap> STOP_TEST( "HomFiniteRows", 1 );
