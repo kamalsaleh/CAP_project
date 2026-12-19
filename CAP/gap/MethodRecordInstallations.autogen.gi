@@ -478,6 +478,31 @@ InstallMethod( AddBasisOfSolutionsOfHomogeneousLinearSystemInLinearCategory,
     )
 );
 
+## CertifiedAdditiveGeneratorsOrFail
+InstallMethod( AddCertifiedAdditiveGeneratorsOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CertifiedAdditiveGeneratorsOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCertifiedAdditiveGeneratorsOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CertifiedAdditiveGeneratorsOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## CoastrictionToImage
 InstallMethod( AddCoastrictionToImage,
                [ IsCapCategory, IsFunction ],

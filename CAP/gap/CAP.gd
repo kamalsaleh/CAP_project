@@ -674,6 +674,17 @@ end );
 # =#
 
 #! @Description
+#! Search for at most <A>limit</A> indecomposable representatives in
+#! <A>C</A> and return them only after verifying a completeness certificate.
+#! The two derivations use injectives and predecessors or projectives and
+#! successors. The order and representatives may depend on the derivation.
+#! Failure does not decide representation type. A bound of <C>infinity</C>
+#! can cause nontermination. The operation does not change <A>C</A>.
+#! @Arguments C, limit
+#! @Returns a list of objects or fail
+DeclareOperation( "CertifiedAdditiveGeneratorsOrFail", [ IsCapCategory, IsObject ] );
+
+#! @Description
 #! The argument is an additive category $C$.
 #! The output is a list $L$ of objects in $C$ such that every object in $C$ is a finite direct sum of objects in $L$.
 #! @Arguments C

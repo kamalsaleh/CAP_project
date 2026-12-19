@@ -5216,6 +5216,50 @@ AddDerivationToCAP( IsValidCompletenessCertificateFromProjectives,
 
 end : CategoryFilter := IsAbelianCategoryWithEnoughProjectives and IsHomFiniteLinearCategory and IsCategoryWithLeftAlmostSplitMorphisms );
 
+##
+AddDerivationToCAP( CertifiedAdditiveGeneratorsOrFail,
+                    "Discover and certify the additive generators starting at the indecomposable injectives",
+                    [ [ IndecomposablesFromInjectivesOrFail, 1 ],
+                      [ CompletenessCertificateFromInjectivesOrFail, 1 ],
+                      [ IsValidCompletenessCertificateFromInjectives, 1 ] ],
+
+  function( cat, limit )
+    local objects, witness;
+
+    objects := IndecomposablesFromInjectivesOrFail( cat, limit );
+    if objects = fail then
+        return fail;
+    fi;
+    witness := CompletenessCertificateFromInjectivesOrFail( cat, objects );
+    if witness = fail or not IsValidCompletenessCertificateFromInjectives( cat, objects, witness ) then
+        return fail;
+    fi;
+    return objects;
+
+end : CategoryFilter := IsAbelianCategoryWithEnoughInjectives and IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( CertifiedAdditiveGeneratorsOrFail,
+                    "Discover and certify the additive generators starting at the indecomposable projectives",
+                    [ [ IndecomposablesFromProjectivesOrFail, 1 ],
+                      [ CompletenessCertificateFromProjectivesOrFail, 1 ],
+                      [ IsValidCompletenessCertificateFromProjectives, 1 ] ],
+
+  function( cat, limit )
+    local objects, witness;
+
+    objects := IndecomposablesFromProjectivesOrFail( cat, limit );
+    if objects = fail then
+        return fail;
+    fi;
+    witness := CompletenessCertificateFromProjectivesOrFail( cat, objects );
+    if witness = fail or not IsValidCompletenessCertificateFromProjectives( cat, objects, witness ) then
+        return fail;
+    fi;
+    return objects;
+
+end : CategoryFilter := IsAbelianCategoryWithEnoughProjectives and IsKrullSchmidtCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##
