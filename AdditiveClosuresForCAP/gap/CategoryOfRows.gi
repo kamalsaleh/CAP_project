@@ -323,6 +323,17 @@ InstallGlobalFunction( INSTALL_FUNCTIONS_FOR_CATEGORY_OF_ROWS,
     
     is_defined_over_field := HasIsFieldForHomalg( ring ) and IsFieldForHomalg( ring );
     
+    if is_defined_over_field then
+
+        AddDimensionOfExternalHom( category,
+          function( cat, a, b )
+
+            return RankOfObject( a ) * RankOfObject( b );
+
+          end, 1 );
+
+    fi;
+
     ## Well-defined for objects and morphisms
     ##
     AddIsWellDefinedForObjects( category,
