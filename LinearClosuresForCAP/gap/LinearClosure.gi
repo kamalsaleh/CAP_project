@@ -615,6 +615,29 @@ InstallGlobalFunction( INSTALL_FUNCTIONS_FOR_LINEAR_CLOSURE,
             return false;
         fi;
         
+        # Check the support even when linear combinations have no normal form.
+        if not ForAll( supp, f -> IsCapCategoryMorphism( f ) and
+               IsIdenticalObj( CapCategory( f ), underlying_category ) ) then
+            return false;
+        fi;
+
+        if CanCompute( underlying_category, "IsWellDefinedForMorphismsWithGivenSourceAndRange" ) then
+            if not ForAll( supp, f -> IsWellDefinedForMorphismsWithGivenSourceAndRange( underlying_category,
+                   UnderlyingOriginalObject( Source( alpha ) ), f, UnderlyingOriginalObject( Range( alpha ) ) ) ) then
+                return false;
+            fi;
+        else
+            if CanCompute( underlying_category, "IsWellDefinedForMorphisms" ) and
+               not ForAll( supp, f -> IsWellDefinedForMorphisms( underlying_category, f ) ) then
+                return false;
+            fi;
+            if CanCompute( underlying_category, "IsEqualForObjects" ) and not ForAll( supp, f ->
+               IsEqualForObjects( underlying_category, Source( f ), UnderlyingOriginalObject( Source( alpha ) ) ) and
+               IsEqualForObjects( underlying_category, Range( f ), UnderlyingOriginalObject( Range( alpha ) ) ) ) then
+                return false;
+            fi;
+        fi;
+
         if not with_nf then
             
             return true;
