@@ -4001,6 +4001,44 @@ AddDerivationToCAP( DimensionOfExternalHom,
 
 end : CategoryFilter := IsHomFiniteLinearCategory );
 
+##
+AddDerivationToCAP( DimensionOfExternalHom,
+                    "DimensionOfExternalHom using the distinguished object of a homomorphism structure",
+                    [ [ DistinguishedObjectOfHomomorphismStructure, 1 ],
+                      [ HomomorphismStructureOnObjects, 1 ],
+                      [ DimensionOfExternalHom, 1, RangeCategoryOfHomomorphismStructure ] ],
+
+  function( cat, a, b )
+    local range_cat;
+
+    range_cat := RangeCategoryOfHomomorphismStructure( cat );
+
+    return DimensionOfExternalHom( range_cat,
+                                   DistinguishedObjectOfHomomorphismStructure( cat ),
+                                   HomomorphismStructureOnObjects( cat, a, b ) );
+
+end :
+  CategoryGetters := rec( range_cat := RangeCategoryOfHomomorphismStructure ),
+  CategoryFilter := function( cat )
+    local range_cat;
+
+    if not ( HasIsHomFiniteLinearCategory( cat ) and IsHomFiniteLinearCategory( cat )
+             and HasRangeCategoryOfHomomorphismStructure( cat ) ) then
+        return false;
+    fi;
+
+    range_cat := RangeCategoryOfHomomorphismStructure( cat );
+
+    # As in the basis derivation below, use a Hom structure over the
+    # same scalars. Never request the operation being derived from cat.
+    return not IsIdenticalObj( cat, range_cat )
+       and HasIsHomFiniteLinearCategory( range_cat ) and IsHomFiniteLinearCategory( range_cat )
+       and HasCommutativeSemiringOfLinearCategory( cat )
+       and HasCommutativeSemiringOfLinearCategory( range_cat )
+       and IsIdenticalObj( CommutativeSemiringOfLinearCategory( cat ), CommutativeSemiringOfLinearCategory( range_cat ) );
+
+  end );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##
