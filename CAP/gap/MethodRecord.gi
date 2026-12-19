@@ -3899,6 +3899,13 @@ MorphismsOfExternalHom := rec(
   dual_arguments_reversed := true
 ),
 
+DimensionOfExternalHom := rec(
+  filter_list := [ "category", "object", "object" ],
+  return_type := "nonneg_integer_or_infinity",
+  dual_operation := "DimensionOfExternalHom",
+  dual_arguments_reversed := true
+),
+
 BasisOfExternalHom := rec(
   filter_list := [ "category", "object", "object" ],
   return_type := "list_of_morphisms",
