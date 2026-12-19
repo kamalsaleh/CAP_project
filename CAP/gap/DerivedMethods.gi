@@ -968,6 +968,21 @@ end : CategoryFilter := IsKrullSchmidtCategory );
 
 ##
 AddDerivationToCAP( PrimitiveIdempotentsOfIdentity,
+                    "Compose the matching projections and embeddings of a Krull-Schmidt decomposition",
+                    [ [ KrullSchmidtDecompositionOfObject, 1 ],
+                      [ PreCompose, 2 ] ],
+
+  function( cat, a )
+    local d;
+
+    d := KrullSchmidtDecompositionOfObject( cat, a );
+
+    return List( [ 1 .. Length( d[1] ) ], j -> PreCompose( cat, d[2][j], d[1][j] ) );
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( PrimitiveIdempotentsOfIdentity,
                     "Decompose the identity as an idempotent",
                     [ [ IdentityMorphism, 1 ],
                       [ PrimitiveIdempotentDecomposition, 1 ] ],
