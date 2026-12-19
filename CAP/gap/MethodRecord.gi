@@ -2495,6 +2495,24 @@ UniversalMorphismFromPushoutWithGivenPushout := rec(
   compatible_with_congruence_of_morphisms := false,
 ),
 
+MinimalRightAlmostSplitMorphism := rec(
+  filter_list := [ "category", "object" ],
+  input_arguments_names := [ "cat", "a" ],
+  output_range_getter_string := "a",
+  output_range_getter_preconditions := [ ],
+  return_type := "morphism",
+  dual_operation := "MinimalLeftAlmostSplitMorphism",
+),
+
+MinimalLeftAlmostSplitMorphism := rec(
+  filter_list := [ "category", "object" ],
+  input_arguments_names := [ "cat", "a" ],
+  output_source_getter_string := "a",
+  output_source_getter_preconditions := [ ],
+  return_type := "morphism",
+  dual_operation := "MinimalRightAlmostSplitMorphism",
+),
+
 KrullSchmidtDecompositionOfObject := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_lists_of_morphisms",

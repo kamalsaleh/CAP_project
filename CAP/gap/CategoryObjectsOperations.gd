@@ -10,6 +10,28 @@
 
 ###################################
 ##
+#! @Section Almost split morphisms and Auslander-Reiten translation
+
+#! @Description
+#! Return a minimal right almost split morphism ending in the
+#! indecomposable <A>a</A>. The map is not a split epimorphism.
+#! Every non-retraction into <A>a</A> factors through it.
+#! The finite-type derivation uses additive generators and bases of
+#! irreducible morphisms over the residue division rings.
+#! @Arguments a
+#! @Returns a morphism
+DeclareAttribute( "MinimalRightAlmostSplitMorphism", IsCapCategoryObject );
+
+#! @Description
+#! Return a minimal left almost split morphism starting in the
+#! indecomposable <A>a</A>. The map is not a split monomorphism.
+#! Every non-section out of <A>a</A> factors through it.
+#! The finite-type derivation uses additive generators and bases of
+#! irreducible morphisms over the residue division rings.
+#! @Arguments a
+#! @Returns a morphism
+DeclareAttribute( "MinimalLeftAlmostSplitMorphism", IsCapCategoryObject );
+
 #! @Section Equalities for Objects
 ##
 ###################################

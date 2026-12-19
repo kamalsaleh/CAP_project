@@ -42,6 +42,15 @@ InstallMethod( Finalize,
         
     fi;
     
+    # Finite additive type over a field guarantees almost split maps
+    # on both sides, independently of the algorithms installed for them.
+    if HasIsKrullSchmidtCategory( category ) and IsKrullSchmidtCategory( category ) and
+       HasIsHomFiniteLinearCategory( category ) and IsHomFiniteLinearCategory( category ) and
+       CanCompute( category, "AdditiveGenerators" ) then
+        SetIsCategoryWithRightAlmostSplitMorphisms( category, true );
+        SetIsCategoryWithLeftAlmostSplitMorphisms( category, true );
+    fi;
+
     installed_operations_of_homomorphism_structure :=
       Intersection( ListInstalledOperationsOfCategory( category ),
               [ "DistinguishedObjectOfHomomorphismStructure",

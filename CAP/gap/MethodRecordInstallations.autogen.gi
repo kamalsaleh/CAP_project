@@ -5745,6 +5745,56 @@ InstallMethod( AddMereExistenceOfUniqueSolutionOfLinearSystemInAbCategory,
     )
 );
 
+## MinimalLeftAlmostSplitMorphism
+InstallMethod( AddMinimalLeftAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "MinimalLeftAlmostSplitMorphism", category, func, -1 );
+    
+end );
+
+InstallMethod( AddMinimalLeftAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "MinimalLeftAlmostSplitMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## MinimalRightAlmostSplitMorphism
+InstallMethod( AddMinimalRightAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "MinimalRightAlmostSplitMorphism", category, func, -1 );
+    
+end );
+
+InstallMethod( AddMinimalRightAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "MinimalRightAlmostSplitMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## MonomorphismIntoInjectiveEnvelopeObject
 InstallMethod( AddMonomorphismIntoInjectiveEnvelopeObject,
                [ IsCapCategory, IsFunction ],

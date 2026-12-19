@@ -98,6 +98,10 @@ InstallTrueMethod( IsIdempotentCompleteCategory, IsKrullSchmidtCategory );
 
 InstallTrueMethod( IsCategoryWithSemiperfectEndomorphismRings, IsKrullSchmidtCategory );
 
+InstallTrueMethod( IsKrullSchmidtCategory, IsCategoryWithRightAlmostSplitMorphisms );
+
+InstallTrueMethod( IsKrullSchmidtCategory, IsCategoryWithLeftAlmostSplitMorphisms );
+
 InstallTrueMethod( IsPreAbelianCategory, IsAdditiveCategory and IsCategoryWithKernels and IsCategoryWithCokernels );
 # =#
 
