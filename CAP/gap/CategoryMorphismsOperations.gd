@@ -1466,6 +1466,9 @@ DeclareOperation( "MorphismsOfExternalHom",
 #! Return the dimension of $\mathrm{Hom}_C(a,b)$ over the chosen field
 #! of the Hom-finite linear category $C$. The dimension of a zero Hom
 #! space is zero, including when one of the arguments is a zero object.
+#! For a homomorphism structure over the same field, the derivation
+#! uses $\dim_k \mathrm{Hom}_D(1,H(a,b))$. As for the basis derivation,
+#! the identification of external Hom spaces is assumed to be $k$-linear.
 #! @Returns a nonnegative integer
 #! @Arguments a, b
 DeclareOperation( "DimensionOfExternalHom",
