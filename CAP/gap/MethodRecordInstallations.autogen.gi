@@ -5095,6 +5095,31 @@ AddDerivationToCAP( KernelObjectFunctorial,
     
 end : is_with_given_derivation := true );
 
+## KrullSchmidtDecompositionOfObject
+InstallMethod( AddKrullSchmidtDecompositionOfObject,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "KrullSchmidtDecompositionOfObject", category, func, -1 );
+    
+end );
+
+InstallMethod( AddKrullSchmidtDecompositionOfObject,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "KrullSchmidtDecompositionOfObject", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## Lift
 InstallMethod( AddLift,
                [ IsCapCategory, IsFunction ],
