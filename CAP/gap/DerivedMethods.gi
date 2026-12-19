@@ -1115,6 +1115,71 @@ AddDerivationToCAP( FittingIdempotent,
 end : CategoryFilter := IsHomFiniteLinearCategory );
 
 ##
+AddDerivationToCAP( NilpotencyIndexOfEndomorphismOrFail,
+                    "Find the last nonzero power by repeated squaring and binary search",
+                    [ [ DimensionOfExternalHom, 1 ], [ PreCompose, 2 ],
+                      [ PostCompose, 2 ], [ IsZeroForMorphisms, 5 ] ],
+
+  function( cat, f )
+    local d, n, g, powers, j, h;
+
+    if IsZeroForMorphisms( cat, f ) then
+        return 1;
+    fi;
+    # A nilpotent of index r has r independent powers starting with 1.
+    d := DimensionOfExternalHom( cat, Source( f ), Source( f ) );
+    powers := [ ];
+    n := 1;
+    g := f;
+    while n < d do
+        h := PreCompose( cat, g, g );
+        if IsZeroForMorphisms( cat, h ) then
+            break;
+        fi;
+        Add( powers, g );
+        g := h;
+        n := 2 * n;
+    od;
+    if n >= d then
+        return fail;
+    fi;
+
+    # g = f^n is nonzero and f^(2n) is zero. Append smaller powers
+    # in descending order whenever the resulting product is nonzero.
+    for j in Reversed( [ 1 .. Length( powers ) ] ) do
+        h := PostCompose( cat, g, powers[j] );
+        if not IsZeroForMorphisms( cat, h ) then
+            g := h;
+            n := n + 2^(j-1);
+        fi;
+    od;
+    return n + 1;
+
+end : CategoryFilter := IsHomFiniteLinearCategory );
+
+##
+AddDerivationToCAP( IsNilpotentEndomorphism,
+                    "Test whether the nilpotency index exists",
+                    [ [ NilpotencyIndexOfEndomorphismOrFail, 1 ] ],
+
+  function( cat, f )
+
+    return NilpotencyIndexOfEndomorphismOrFail( cat, f ) <> fail;
+
+end );
+
+##
+AddDerivationToCAP( IsNilpotentEndomorphism,
+                    "Test whether the Fitting idempotent vanishes",
+                    [ [ FittingIdempotent, 1 ], [ IsZeroForMorphisms, 1 ] ],
+
+  function( cat, f )
+
+    return IsZeroForMorphisms( cat, FittingIdempotent( cat, f ) );
+
+end );
+
+##
 AddDerivationToCAP( PrimitiveIdempotentDecomposition,
                     "Transport the primitive projectors of the retract through the splitting",
                     [ [ IdempotentSplitting, 1 ],

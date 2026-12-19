@@ -4026,6 +4026,31 @@ InstallMethod( AddIsMonomorphism,
     )
 );
 
+## IsNilpotentEndomorphism
+InstallMethod( AddIsNilpotentEndomorphism,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsNilpotentEndomorphism", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsNilpotentEndomorphism,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsNilpotentEndomorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IsOne
 InstallMethod( AddIsOne,
                [ IsCapCategory, IsFunction ],
@@ -6296,6 +6321,31 @@ InstallMethod( AddMultiplyWithElementOfCommutativeSemiringForMorphisms,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "MultiplyWithElementOfCommutativeSemiringForMorphisms", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## NilpotencyIndexOfEndomorphismOrFail
+InstallMethod( AddNilpotencyIndexOfEndomorphismOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "NilpotencyIndexOfEndomorphismOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddNilpotencyIndexOfEndomorphismOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "NilpotencyIndexOfEndomorphismOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

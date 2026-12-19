@@ -113,6 +113,22 @@ DeclareAttribute( "FittingIdempotent",
                   IsCapCategoryMorphism );
 
 #! @Description
+#! Return the least positive integer $n$ such that $f^n=0$, or
+#! <K>fail</K> if <A>f</A> is not nilpotent. In particular, the
+#! nilpotency index of every zero endomorphism is one.
+#! @Returns a positive integer or fail
+#! @Arguments f
+DeclareAttribute( "NilpotencyIndexOfEndomorphismOrFail",
+                  IsCapCategoryMorphism );
+
+#! @Description
+#! Decide whether a positive power of <A>f</A> is zero.
+#! @Returns a boolean
+#! @Arguments f
+DeclareProperty( "IsNilpotentEndomorphism",
+                 IsCapCategoryMorphism );
+
+#! @Description
 #! Decompose the idempotent <A>e</A> into nonzero pairwise orthogonal
 #! primitive endomorphisms of its source. Their sum is <A>e</A>.
 #! The zero idempotent has the empty decomposition.

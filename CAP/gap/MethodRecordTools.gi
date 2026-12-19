@@ -939,8 +939,8 @@ InstallGlobalFunction( CAP_INTERNAL_ENHANCE_NAME_RECORD,
         
         if IsBound( current_rec.may_return_fail ) and
            ( current_rec.may_return_fail <> true or
-             not current_rec.return_type in [ "morphism", "list_of_morphisms", "list_of_lists_of_morphisms" ] ) then
-            Error( "may_return_fail must be true and requires a morphism, a morphism list or a list of morphism lists" );
+             not current_rec.return_type in [ "morphism", "list_of_morphisms", "list_of_lists_of_morphisms", "nonneg_integer_or_infinity" ] ) then
+            Error( "may_return_fail must be true and requires a morphism, a morphism list, a list of morphism lists or a nonnegative integer or infinity" );
         fi;
 
         if current_rec.return_type in [ "other_object", "other_morphism" ] then
