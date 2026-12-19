@@ -1994,6 +1994,56 @@ AddDerivationToCAP( FiberProductFunctorial,
     
 end : is_with_given_derivation := true );
 
+## FittingDecomposition
+InstallMethod( AddFittingDecomposition,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "FittingDecomposition", category, func, -1 );
+    
+end );
+
+InstallMethod( AddFittingDecomposition,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "FittingDecomposition", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## FittingDecompositionOrFail
+InstallMethod( AddFittingDecompositionOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "FittingDecompositionOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddFittingDecompositionOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "FittingDecompositionOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## FittingIdempotent
 InstallMethod( AddFittingIdempotent,
                [ IsCapCategory, IsFunction ],
