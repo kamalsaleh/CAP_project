@@ -1894,6 +1894,44 @@ DeclareOperation( "AddIndecomposableSummandsOfObject",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `IndecomposablesFromInjectivesOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( limit ) \mapsto \mathtt{IndecomposablesFromInjectivesOrFail}(limit)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIndecomposablesFromInjectivesOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIndecomposablesFromInjectivesOrFail",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `IndecomposablesFromProjectivesOrFail`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( limit ) \mapsto \mathtt{IndecomposablesFromProjectivesOrFail}(limit)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIndecomposablesFromProjectivesOrFail",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIndecomposablesFromProjectivesOrFail",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `InitialObject`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).

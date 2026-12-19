@@ -2986,6 +2986,56 @@ InstallMethod( AddIndecomposableSummandsOfObject,
     )
 );
 
+## IndecomposablesFromInjectivesOrFail
+InstallMethod( AddIndecomposablesFromInjectivesOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IndecomposablesFromInjectivesOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIndecomposablesFromInjectivesOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IndecomposablesFromInjectivesOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IndecomposablesFromProjectivesOrFail
+InstallMethod( AddIndecomposablesFromProjectivesOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IndecomposablesFromProjectivesOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIndecomposablesFromProjectivesOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IndecomposablesFromProjectivesOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## InitialObject
 InstallMethod( AddInitialObject,
                [ IsCapCategory, IsFunction ],
