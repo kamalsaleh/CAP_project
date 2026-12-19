@@ -366,6 +366,13 @@ DeclareProperty( "IsCategoryWithCokernels", IsCapCategory );
 AddCategoricalProperty( [ "IsCategoryWithCokernels", "IsCategoryWithKernels" ] );
 
 #! @Description
+#!  Every idempotent in <A>C</A> splits.
+#! @Arguments C
+DeclareProperty( "IsIdempotentCompleteCategory", IsCapCategory );
+
+AddCategoricalProperty( [ "IsIdempotentCompleteCategory", "IsIdempotentCompleteCategory" ] );
+
+#! @Description
 #!  The property of the category <A>C</A> being additive.
 #! @Arguments C
 DeclareProperty( "IsAdditiveCategory", IsCapCategory );
