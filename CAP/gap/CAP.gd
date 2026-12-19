@@ -686,7 +686,10 @@ end );
 
 #! @Description
 #! Return a complete list of pairwise nonisomorphic indecomposables of <A>C</A>
-#! after verifying a completeness certificate. The finite-type derivations
+#! with completeness justified by the chosen derivation. In a Krull-Schmidt
+#! category, decompose the given additive generators and retain the first
+#! summand in each isomorphism class. Krull-Schmidt uniqueness guarantees
+#! completeness. The finite-type Auslander-Reiten derivations instead
 #! traverse successors of projectives or predecessors of injectives.
 #! @Arguments C
 #! @Returns a list of objects

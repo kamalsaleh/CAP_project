@@ -5261,6 +5261,52 @@ AddDerivationToCAP( CertifiedAdditiveGeneratorsOrFail,
 end : CategoryFilter := IsAbelianCategoryWithEnoughProjectives and IsKrullSchmidtCategory );
 
 ##
+# By Krull-Schmidt uniqueness every indecomposable occurs up to isomorphism
+# among the summands of the generators. Retain the first representative.
+BindGlobal( "CAP_INTERNAL_GENERATOR_REPRESENTATIVES", function( generators, summands, isomorphic )
+    local representatives, g, x;
+
+    representatives := [ ];
+    for g in generators do
+        for x in summands( g ) do
+            if not ForAny( representatives, y -> IsIdenticalObj( x, y ) or isomorphic( x, y ) ) then
+                Add( representatives, x );
+            fi;
+        od;
+    od;
+    return representatives;
+end );
+
+##
+AddDerivationToCAP( CertifiedAdditiveGenerators,
+                    "Decompose additive generators and remove isomorphic duplicates",
+                    [ [ AdditiveGenerators, 1 ], [ IndecomposableSummandsOfObject, 2 ],
+                      [ IsIsomorphicForObjects, 2 ] ],
+
+  function( cat )
+
+    return CAP_INTERNAL_GENERATOR_REPRESENTATIVES( AdditiveGenerators( cat ),
+        x -> IndecomposableSummandsOfObject( cat, x ),
+        { x, y } -> IsIsomorphicForObjects( cat, x, y ) );
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+# For indecomposables the non-isomorphisms form the radical subspace.
+# If an isomorphism exists, some element of any Hom basis is invertible.
+##
+AddDerivationToCAP( CertifiedAdditiveGenerators,
+                    "Compare indecomposable summands of additive generators using Hom bases",
+                    [ [ AdditiveGenerators, 1 ], [ IndecomposableSummandsOfObject, 2 ],
+                      [ BasisOfExternalHom, 2 ], [ IsIsomorphism, 4 ] ],
+
+  function( cat )
+
+    return CAP_INTERNAL_GENERATOR_REPRESENTATIVES( AdditiveGenerators( cat ),
+        x -> IndecomposableSummandsOfObject( cat, x ),
+        { x, y } -> ForAny( BasisOfExternalHom( cat, x, y ), f -> IsIsomorphism( cat, f ) ) );
+
+end : CategoryFilter := IsKrullSchmidtCategory and IsHomFiniteLinearCategory );
+
 # Finite type bounds the number of insertions in the closure. Every
 # required object therefore has a representative. Between indecomposables
 # an isomorphism exists iff a Hom basis contains one. In the full finite
