@@ -2560,6 +2560,18 @@ PrimitiveIdempotentsOfIdentity := rec(
   dual_operation := "PrimitiveIdempotentsOfIdentity",
 ),
 
+NontrivialIdempotentOfObjectOrFail := rec(
+  filter_list := [ "category", "object" ],
+  input_arguments_names := [ "cat", "a" ],
+  output_source_getter_string := "a",
+  output_source_getter_preconditions := [ ],
+  output_range_getter_string := "a",
+  output_range_getter_preconditions := [ ],
+  return_type := "morphism",
+  may_return_fail := true,
+  dual_operation := "NontrivialIdempotentOfObjectOrFail",
+),
+
 IdempotentSplitting := rec(
   filter_list := [ "category", "morphism" ],
   input_arguments_names := [ "cat", "e" ],

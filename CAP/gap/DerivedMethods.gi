@@ -1028,6 +1028,22 @@ AddDerivationToCAP( PrimitiveIdempotentsOfIdentity,
 end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
 
 ##
+AddDerivationToCAP( NontrivialIdempotentOfObjectOrFail,
+                    "Choose a proper primitive summand of the identity",
+                    [ [ PrimitiveIdempotentsOfIdentity, 1 ] ],
+
+  function( cat, a )
+    local es;
+
+    es := PrimitiveIdempotentsOfIdentity( cat, a );
+    if Length( es ) < 2 then
+        return fail;
+    fi;
+    return es[1];
+
+end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
+
+##
 AddDerivationToCAP( PrimitiveIdempotentDecomposition,
                     "Transport the primitive projectors of the retract through the splitting",
                     [ [ IdempotentSplitting, 1 ],

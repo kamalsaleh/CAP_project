@@ -115,7 +115,7 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
         
         info := CAP_INTERNAL_METHOD_NAME_RECORD.(gvar);
 
-        # A partial operation may return fail instead of the declared list.
+        # A partial operation may return fail instead of the declared value.
         if IsBound( info.may_return_fail ) then
             return fail;
         fi;

@@ -243,6 +243,7 @@ InstallMethod( CategoryConstructor,
                 
                 underlying_result := operation_name( underlying_arguments... );
                 
+                check_for_failure
                 return top_morphism_getter( cat, top_source, underlying_result, top_range );
                 
             end

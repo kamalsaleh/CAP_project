@@ -180,6 +180,14 @@ DeclareAttribute( "PrimitiveIdempotentsOfIdentity",
                   IsCapCategoryObject );
 
 #! @Description
+#! Try to find an idempotent of <A>a</A> distinct from zero and the identity.
+#! Return <K>fail</K> if none is found. Failure alone does not certify locality.
+#! @Returns an endomorphism or fail
+#! @Arguments a
+DeclareAttribute( "NontrivialIdempotentOfObjectOrFail",
+                  IsCapCategoryObject );
+
+#! @Description
 #! The argument is an object $a$ of a category $\mathbf{C}$.
 #! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.
