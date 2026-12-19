@@ -313,3 +313,49 @@ InstallMethod( DisplayString,
     return Concatenation( DisplayString( MorphismDatum( phi ) ), "\nA morphism in ", Name( CapCategory( phi ) ), " given by the above data\n" );
     
 end );
+
+# Finalization computes the derivation graph. Install the verified list
+# on a fresh category so the underlying operations cannot depend on it.
+BindGlobal( "CAP_INTERNAL_WRAPPER_WITH_GENERATORS", function( C, objects )
+    local W, generators;
+
+    W := WrapperCategory( C, rec( ) : FinalizeCategory := false );
+    generators := List( objects, x -> AsObjectInWrapperCategory( W, x ) );
+    AddAdditiveGenerators( W, cat -> ShallowCopy( generators ) );
+    Finalize( W );
+    return W;
+end );
+
+##
+InstallMethod( CategoryWithCertifiedAdditiveGeneratorsOrFail, [ IsCapCategory, IsObject ],
+  function( C, limit )
+    local objects;
+
+    if not IsFinalized( C ) or not CanCompute( C, "CertifiedAdditiveGeneratorsOrFail" ) then
+        return fail;
+    fi;
+    objects := CertifiedAdditiveGeneratorsOrFail( C, limit );
+    if objects = fail then
+        return fail;
+    fi;
+    return CAP_INTERNAL_WRAPPER_WITH_GENERATORS( C, objects );
+end );
+
+##
+InstallMethod( CategoryWithCertifiedAdditiveGeneratorsOrFail, [ IsCapCategory, IsList, IsList ],
+  function( C, objects, witness )
+
+    if not IsFinalized( C ) or not ForAll( objects, x ->
+          IsCapCategoryObject( x ) and IsIdenticalObj( CapCategory( x ), C ) ) or
+       not ForAll( witness, row -> IsList( row ) and ForAll( row, f ->
+          IsCapCategoryMorphism( f ) and IsIdenticalObj( CapCategory( f ), C ) ) ) then
+        return fail;
+    fi;
+    if ( CanCompute( C, "IsValidCompletenessCertificateFromInjectives" ) and
+         IsValidCompletenessCertificateFromInjectives( C, objects, witness ) ) or
+       ( CanCompute( C, "IsValidCompletenessCertificateFromProjectives" ) and
+         IsValidCompletenessCertificateFromProjectives( C, objects, witness ) ) then
+        return CAP_INTERNAL_WRAPPER_WITH_GENERATORS( C, objects );
+    fi;
+    return fail;
+end );

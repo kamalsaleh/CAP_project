@@ -139,3 +139,23 @@ DeclareOperation( "WrapperCategory",
 #! @Returns a functor
 DeclareAttribute( "WrappingFunctor",
                   IsWrapperCapCategory );
+
+#! @Description
+#! Return a wrapper of the finalized category <A>C</A> with
+#! <C>AdditiveGenerators</C> installed before finalization. Use bounded
+#! discovery and verification via <C>CertifiedAdditiveGeneratorsOrFail</C>.
+#! Return fail when certification is unavailable or unsuccessful.
+#! The original category is unchanged. Use <C>WrappingFunctor</C> to
+#! transport cells and <C>ObjectDatum</C> to recover the original objects.
+#! @Arguments C, limit
+#! @Returns a wrapper category or fail
+DeclareOperation( "CategoryWithCertifiedAdditiveGeneratorsOrFail", [ IsCapCategory, IsObject ] );
+
+#! @Description
+#! Verify the supplied injective or projective completeness certificate
+#! for <A>objects</A> in <A>C</A> without running discovery. Return a
+#! wrapper whose additive generators are the wrapped objects in that order.
+#! Return fail if neither verification succeeds.
+#! @Arguments C, objects, witness
+#! @Returns a wrapper category or fail
+DeclareOperation( "CategoryWithCertifiedAdditiveGeneratorsOrFail", [ IsCapCategory, IsList, IsList ] );
