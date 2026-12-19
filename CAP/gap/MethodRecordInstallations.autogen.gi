@@ -2069,6 +2069,31 @@ InstallMethod( AddHorizontalPreCompose,
     )
 );
 
+## IdempotentSplitting
+InstallMethod( AddIdempotentSplitting,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IdempotentSplitting", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIdempotentSplitting,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IdempotentSplitting", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## IdentityMorphism
 InstallMethod( AddIdentityMorphism,
                [ IsCapCategory, IsFunction ],

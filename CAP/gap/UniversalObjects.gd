@@ -2277,6 +2277,16 @@ DeclareOperation( "PushoutFunctorialWithGivenPushouts",
 
 ####################################
 ##
+#! @Section Splitting idempotents
+
+#! @Description
+#! Given an idempotent $e:X \to X$, return $[i,p]$ with
+#! $i:Y \to X$, $p:X \to Y$, $p \circ i = 1_Y$ and $i \circ p = e$.
+#! @Returns a list of two morphisms
+#! @Arguments e
+DeclareAttribute( "IdempotentSplitting",
+                  IsCapCategoryMorphism );
+
 #! @Section Image
 ##
 ####################################

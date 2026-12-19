@@ -49,6 +49,10 @@ InstallTrueMethod( IsCategoryWithInitialObject, IsCategoryWithZeroObject );
 
 InstallTrueMethod( IsCategoryWithTerminalObject, IsCategoryWithZeroObject );
 
+InstallTrueMethod( IsIdempotentCompleteCategory, IsCategoryWithEqualizers );
+
+InstallTrueMethod( IsIdempotentCompleteCategory, IsCategoryWithCoequalizers );
+
 InstallTrueMethod( IsCategoryWithEqualizersOfIdentityAndAutomorphisms, IsCategoryWithEqualizers );
 
 InstallTrueMethod( IsCategoryWithCoequalizersOfIdentityAndAutomorphisms, IsCategoryWithCoequalizers );

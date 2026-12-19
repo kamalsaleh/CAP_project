@@ -2495,6 +2495,26 @@ UniversalMorphismFromPushoutWithGivenPushout := rec(
   compatible_with_congruence_of_morphisms := false,
 ),
 
+IdempotentSplitting := rec(
+  filter_list := [ "category", "morphism" ],
+  input_arguments_names := [ "cat", "e" ],
+  return_type := "list_of_morphisms",
+  pre_function := function( cat, e )
+
+    if not IsEqualForObjects( cat, Source( e ), Range( e ) ) then
+        return [ false, "the given morphism has to be an endomorphism" ];
+    fi;
+
+    if CanCompute( cat, "IsIdempotent" ) and not IsIdempotent( cat, e ) then
+        return [ false, "the given endomorphism has to be idempotent" ];
+    fi;
+
+    return [ true ];
+  end,
+  dual_operation := "IdempotentSplitting",
+  dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
+),
+
 ImageObject := rec(
   filter_list := [ "category", "morphism" ],
   return_type := "object",
