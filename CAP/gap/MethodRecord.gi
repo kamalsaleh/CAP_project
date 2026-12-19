@@ -2495,6 +2495,19 @@ UniversalMorphismFromPushoutWithGivenPushout := rec(
   compatible_with_congruence_of_morphisms := false,
 ),
 
+IsLocalEndomorphismRing := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "bool",
+  dual_operation := "IsLocalEndomorphismRing",
+),
+
+IsPrimitiveIdempotentMorphism := rec(
+  filter_list := [ "category", "morphism" ],
+  pre_function := "IsIdempotent",
+  return_type := "bool",
+  dual_operation := "IsPrimitiveIdempotentMorphism",
+),
+
 PrimitiveIdempotentsOfIdentity := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_morphisms",

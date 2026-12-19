@@ -102,6 +102,14 @@ DeclareProperty( "IsOne",
 DeclareProperty( "IsIdempotent",
                  IsCapCategoryMorphism );
 
+#! @Description
+#! Decide whether the endomorphism <A>e</A> is a nonzero idempotent
+#! which cannot be written as a sum of two nonzero orthogonal idempotents.
+#! @Returns a boolean
+#! @Arguments e
+DeclareProperty( "IsPrimitiveIdempotentMorphism",
+                 IsCapCategoryMorphism );
+
 ###################################
 ##
 #! @Section Random Morphisms
