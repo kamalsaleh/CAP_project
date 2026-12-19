@@ -4684,6 +4684,35 @@ AddDerivationToCAP( BasisOfIrreducibleMorphisms,
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
+##
+AddDerivationToCAP( CoefficientsOfMorphismModuloRadicalSquare,
+                    "Express a radical morphism in the selected basis modulo the radical square",
+                    [ [ BasisOfIrreducibleMorphisms, 1 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
+                      [ CoefficientsOfMorphism, 3 ], [ IsZeroForMorphisms, 1 ] ],
+
+  function( cat, f )
+    local a, b, representatives, square, rows, coeffs;
+
+    a := Source( f );
+    b := Range( f );
+    representatives := BasisOfIrreducibleMorphisms( cat, a, b );
+    square := BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 );
+    rows := List( Concatenation( representatives, square ), g -> CoefficientsOfMorphism( cat, g ) );
+    if IsEmpty( rows ) then
+        if IsZeroForMorphisms( cat, f ) then
+            return [ ];
+        fi;
+        Error( "expected a radical morphism" );
+    fi;
+
+    coeffs := SolutionMat( rows, CoefficientsOfMorphism( cat, f ) );
+    if coeffs = fail then
+        Error( "expected a radical morphism" );
+    fi;
+    return coeffs{[ 1 .. Length( representatives ) ]};
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

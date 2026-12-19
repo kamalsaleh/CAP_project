@@ -1598,6 +1598,17 @@ DeclareOperation( "BasisOfIrreducibleMorphisms",
                   [ IsCapCategoryObject, IsCapCategoryObject ] );
 
 #! @Description
+#! For a radical morphism <A>f</A> return its coordinates modulo the
+#! radical square in the ordered basis given by <C>BasisOfIrreducibleMorphisms</C>.
+#! Subtracting the indicated linear combination from <A>f</A> leaves
+#! a morphism in the radical square. The empty list represents the
+#! unique class when the quotient has dimension zero.
+#! @Arguments f
+#! @Returns a list of scalars
+DeclareAttribute( "CoefficientsOfMorphismModuloRadicalSquare",
+                  IsCapCategoryMorphism );
+
+#! @Description
 #! This is a convenience method.
 #! The argument is a morphism  $\alpha: a \to b$ in a $k$-linear category $C$.
 #! The output is a list of coefficients of $\alpha$ with respect to the list
