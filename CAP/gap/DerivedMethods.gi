@@ -908,6 +908,21 @@ AddDerivationToCAP( UniversalMorphismIntoEqualizer,
   end );
 
 ##
+AddDerivationToCAP( KrullSchmidtDecompositionOfObject,
+                    "Split the primitive idempotents of the identity",
+                    [ [ PrimitiveIdempotentsOfIdentity, 1 ],
+                      [ IdempotentSplitting, 2 ] ],
+
+  function( cat, a )
+    local splittings;
+
+    splittings := List( PrimitiveIdempotentsOfIdentity( cat, a ), e -> IdempotentSplitting( cat, e ) );
+
+    return [ List( splittings, s -> s[1] ), List( splittings, s -> s[2] ) ];
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
 AddDerivationToCAP( PrimitiveIdempotentsOfIdentity,
                     "Decompose the identity as an idempotent",
                     [ [ IdentityMorphism, 1 ],

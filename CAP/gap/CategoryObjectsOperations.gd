@@ -111,6 +111,18 @@ DeclareProperty( "IsInitial",
                  IsCapCategoryObject );
 
 #! @Description
+#! Return the two lists $[[i_1,\ldots,i_n],[p_1,\ldots,p_n]]$ of
+#! embeddings $i_j:a_j \to a$ and projections $p_j:a \to a_j$ of a
+#! Krull-Schmidt decomposition of <A>a</A>. The summands have local
+#! endomorphism rings, $p_j i_j=1_{a_j}$, $p_j i_k=0$ for $j \ne k$,
+#! and $\sum_j i_j p_j=1_a$. Keep repeated summands. For a zero object
+#! return <C>[ [ ], [ ] ]</C>.
+#! @Returns a list of two lists of morphisms
+#! @Arguments a
+DeclareAttribute( "KrullSchmidtDecompositionOfObject",
+                  IsCapCategoryObject );
+
+#! @Description
 #! Decide whether the endomorphism ring of <A>a</A> is local.
 #! The zero ring is not considered local.
 #! @Returns a boolean
