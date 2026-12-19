@@ -184,6 +184,13 @@ CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsLinearCategoryOverCommutativeRingW
                   ListOfDefiningOperations( "IsLinearCategoryOverCommutativeRing" ),
                   ListOfDefiningOperations( "IsLinearCategoryOverCommutativeSemiringWithFinitelyGeneratedFreeExternalHoms" ) ) );
 
+CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsCategoryWithSemiperfectEndomorphismRings := Concatenation(
+    ListOfDefiningOperations( "IsAbCategory" ),
+    [
+        "PrimitiveIdempotentsOfIdentity",
+    ]
+);
+
 CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsHomFiniteLinearCategory :=
     ListOfDefiningOperations( "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms" );
 

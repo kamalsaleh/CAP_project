@@ -352,6 +352,16 @@ DeclareProperty( "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeEx
 AddCategoricalProperty( [ "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms", "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms" ] );
 
 #! @Description
+#!  The category <A>C</A> is Ab-enriched and each endomorphism ring
+#!  is semiperfect. Equivalently, every identity is a finite sum of
+#!  pairwise orthogonal idempotents with local corner rings. The zero
+#!  identity is the empty sum. The idempotents need not split in <A>C</A>.
+#! @Arguments C
+DeclareProperty( "IsCategoryWithSemiperfectEndomorphismRings", IsCapCategory );
+
+AddCategoricalProperty( [ "IsCategoryWithSemiperfectEndomorphismRings", "IsCategoryWithSemiperfectEndomorphismRings" ] );
+
+#! @Description
 #!  The chosen scalars of <A>C</A> form a field and every external Hom
 #!  is a finite-dimensional vector space over this field. This requires
 #!  neither finite Hom sets nor the existence of direct sums.

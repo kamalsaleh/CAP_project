@@ -2495,6 +2495,12 @@ UniversalMorphismFromPushoutWithGivenPushout := rec(
   compatible_with_congruence_of_morphisms := false,
 ),
 
+PrimitiveIdempotentsOfIdentity := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "PrimitiveIdempotentsOfIdentity",
+),
+
 IdempotentSplitting := rec(
   filter_list := [ "category", "morphism" ],
   input_arguments_names := [ "cat", "e" ],

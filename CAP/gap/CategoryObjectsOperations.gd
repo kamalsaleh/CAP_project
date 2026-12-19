@@ -111,6 +111,15 @@ DeclareProperty( "IsInitial",
                  IsCapCategoryObject );
 
 #! @Description
+#! Return a list of nonzero, pairwise orthogonal primitive endomorphisms
+#! of <A>a</A> whose sum is the identity. Return the empty list for a
+#! zero object. No choice of splitting objects is required.
+#! @Returns a list of morphisms
+#! @Arguments a
+DeclareAttribute( "PrimitiveIdempotentsOfIdentity",
+                  IsCapCategoryObject );
+
+#! @Description
 #! The argument is an object $a$ of a category $\mathbf{C}$.
 #! The output is <C>true</C> if $a$ is isomorphic to the zero object of $\mathbf{C}$, 
 #! otherwise the output is <C>false</C>.
