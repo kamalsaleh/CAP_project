@@ -2502,6 +2502,14 @@ KrullSchmidtDecompositionOfObject := rec(
   dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], maps -> List( maps, f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
 ),
 
+KrullSchmidtDecompositionOfObjectOrFail := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_lists_of_morphisms",
+  may_return_fail := true,
+  dual_operation := "KrullSchmidtDecompositionOfObjectOrFail",
+  dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], maps -> List( maps, f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
+),
+
 EmbeddingsOfIndecomposableSummands := rec(
   filter_list := [ "category", "object" ],
   return_type := "list_of_morphisms",

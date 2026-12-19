@@ -123,6 +123,18 @@ DeclareAttribute( "KrullSchmidtDecompositionOfObject",
                   IsCapCategoryObject );
 
 #! @Description
+#! Try to construct the embeddings and projections of a Krull-Schmidt
+#! decomposition of <A>a</A>. A successful result has the format of
+#! <C>KrullSchmidtDecompositionOfObject</C>, including <C>[ [ ], [ ] ]</C>
+#! for zero. The partial splitting derivation requires a complete family
+#! of primitive projectors. If any splitting returns <K>fail</K>, the
+#! entire operation returns <K>fail</K> without deciding nonexistence.
+#! @Returns a list of two lists of morphisms or <K>fail</K>
+#! @Arguments a
+DeclareAttribute( "KrullSchmidtDecompositionOfObjectOrFail",
+                  IsCapCategoryObject );
+
+#! @Description
 #! Return the embeddings of the chosen indecomposable summands of <A>a</A>.
 #! @Returns a list of morphisms
 #! @Arguments a

@@ -5220,6 +5220,31 @@ InstallMethod( AddKrullSchmidtDecompositionOfObject,
     )
 );
 
+## KrullSchmidtDecompositionOfObjectOrFail
+InstallMethod( AddKrullSchmidtDecompositionOfObjectOrFail,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "KrullSchmidtDecompositionOfObjectOrFail", category, func, -1 );
+    
+end );
+
+InstallMethod( AddKrullSchmidtDecompositionOfObjectOrFail,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "KrullSchmidtDecompositionOfObjectOrFail", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## Lift
 InstallMethod( AddLift,
                [ IsCapCategory, IsFunction ],

@@ -923,6 +923,40 @@ AddDerivationToCAP( KrullSchmidtDecompositionOfObject,
 end : CategoryFilter := IsKrullSchmidtCategory );
 
 ##
+AddDerivationToCAP( KrullSchmidtDecompositionOfObjectOrFail,
+                    "Use the chosen Krull-Schmidt decomposition",
+                    [ [ KrullSchmidtDecompositionOfObject, 1 ] ],
+
+  function( cat, a )
+
+    return KrullSchmidtDecompositionOfObject( cat, a );
+
+end );
+
+##
+AddDerivationToCAP( KrullSchmidtDecompositionOfObjectOrFail,
+                    "Try to split every primitive projector of the identity",
+                    [ [ PrimitiveIdempotentsOfIdentity, 1 ],
+                      [ IdempotentSplittingOrFail, 2 ] ],
+
+  function( cat, a )
+    local projectors, splittings, e, pair;
+
+    splittings := [ ];
+    projectors := PrimitiveIdempotentsOfIdentity( cat, a );
+    for e in projectors do
+        pair := IdempotentSplittingOrFail( cat, e );
+        if IsIdenticalObj( pair, fail ) then
+            return fail;
+        fi;
+        Add( splittings, pair );
+    od;
+
+    return [ List( splittings, s -> s[1] ), List( splittings, s -> s[2] ) ];
+
+end : CategoryFilter := IsAdditiveCategory and IsCategoryWithSemiperfectEndomorphismRings );
+
+##
 AddDerivationToCAP( EmbeddingsOfIndecomposableSummands,
                     "Read the embeddings from the chosen decomposition",
                     [ [ KrullSchmidtDecompositionOfObject, 1 ] ],
