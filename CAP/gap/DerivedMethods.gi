@@ -4895,6 +4895,58 @@ AddDerivationToCAP( AuslanderReitenSuccessors,
 
 end : CategoryFilter := IsKrullSchmidtCategory );
 
+# Between indecomposables the non-isomorphisms form the radical subspace.
+# Hence some basis vector is invertible exactly when the objects are isomorphic.
+BindGlobal( "CAP_INTERNAL_AR_CLOSURE", function( seeds, limit, neighbours, isomorphic )
+    local known, cursor, pending, x;
+
+    if limit <> infinity and not ( IsInt( limit ) and limit >= 0 ) then
+        Error( "the bound must be a nonnegative integer or infinity" );
+    fi;
+    known := [ ];
+    cursor := 1;
+    pending := seeds;
+    while true do
+        for x in pending do
+            if ForAll( known, y -> not IsIdenticalObj( x, y ) and not isomorphic( x, y ) ) then
+                if Length( known ) = limit then
+                    return fail;
+                fi;
+                Add( known, x );
+            fi;
+        od;
+        if cursor > Length( known ) then
+            return known;
+        fi;
+        pending := neighbours( known[cursor] );
+        cursor := cursor + 1;
+    od;
+end );
+
+##
+AddDerivationToCAP( AuslanderReitenPredecessorClosureOrFail,
+                    "Traverse predecessors up to isomorphism",
+                    [ [ AuslanderReitenPredecessors, 2 ], [ BasisOfExternalHom, 2 ], [ IsIsomorphism, 4 ] ],
+
+  function( cat, seeds, limit )
+
+    return CAP_INTERNAL_AR_CLOSURE( seeds, limit, x -> AuslanderReitenPredecessors( cat, x ),
+        { x, y } -> ForAny( BasisOfExternalHom( cat, x, y ), f -> IsIsomorphism( cat, f ) ) );
+
+end : CategoryFilter := IsHomFiniteLinearCategory and IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( AuslanderReitenSuccessorClosureOrFail,
+                    "Traverse successors up to isomorphism",
+                    [ [ AuslanderReitenSuccessors, 2 ], [ BasisOfExternalHom, 2 ], [ IsIsomorphism, 4 ] ],
+
+  function( cat, seeds, limit )
+
+    return CAP_INTERNAL_AR_CLOSURE( seeds, limit, x -> AuslanderReitenSuccessors( cat, x ),
+        { x, y } -> ForAny( BasisOfExternalHom( cat, x, y ), f -> IsIsomorphism( cat, f ) ) );
+
+end : CategoryFilter := IsHomFiniteLinearCategory and IsKrullSchmidtCategory );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##

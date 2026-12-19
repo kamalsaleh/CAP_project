@@ -279,6 +279,7 @@ InstallMethod( CategoryConstructor,
               
               underlying_result := operation_name( underlying_arguments... );
               
+              check_for_failure
               return List( underlying_result, object -> top_object_getter( cat, object ) );
               
             end
