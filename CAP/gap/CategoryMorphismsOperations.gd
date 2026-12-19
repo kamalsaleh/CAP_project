@@ -1588,6 +1588,16 @@ DeclareOperation( "BasisOfRadicalPowerOfExternalHom",
 DeclareOperation( "IsInRadicalPower", [ IsCapCategoryMorphism, IsInt ] );
 
 #! @Description
+#! Return representatives in the radical from <A>a</A> to <A>b</A> whose
+#! classes form an ordered basis of $\mathrm{rad}(a,b)/\mathrm{rad}^2(a,b)$.
+#! For decomposable objects this describes the quotient space and does
+#! not assert that every representative is an irreducible map.
+#! @Arguments a, b
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfIrreducibleMorphisms",
+                  [ IsCapCategoryObject, IsCapCategoryObject ] );
+
+#! @Description
 #! This is a convenience method.
 #! The argument is a morphism  $\alpha: a \to b$ in a $k$-linear category $C$.
 #! The output is a list of coefficients of $\alpha$ with respect to the list

@@ -178,6 +178,31 @@ InstallMethod( AddBasisOfExternalHom,
     )
 );
 
+## BasisOfIrreducibleMorphisms
+InstallMethod( AddBasisOfIrreducibleMorphisms,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfIrreducibleMorphisms", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfIrreducibleMorphisms,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfIrreducibleMorphisms", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfRadicalOfExternalHom
 InstallMethod( AddBasisOfRadicalOfExternalHom,
                [ IsCapCategory, IsFunction ],
