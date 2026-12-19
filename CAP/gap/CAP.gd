@@ -352,6 +352,15 @@ DeclareProperty( "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeEx
 AddCategoricalProperty( [ "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms", "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms" ] );
 
 #! @Description
+#!  The chosen scalars of <A>C</A> form a field and every external Hom
+#!  is a finite-dimensional vector space over this field. This requires
+#!  neither finite Hom sets nor the existence of direct sums.
+#! @Arguments C
+DeclareProperty( "IsHomFiniteLinearCategory", IsCapCategory );
+
+AddCategoricalProperty( [ "IsHomFiniteLinearCategory", "IsHomFiniteLinearCategory" ] );
+
+#! @Description
 #!  The property of the category <A>C</A> having all kernels.
 #! @Arguments C
 DeclareProperty( "IsCategoryWithKernels", IsCapCategory );

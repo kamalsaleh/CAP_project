@@ -72,6 +72,9 @@ InstallGlobalFunction( CAP_INTERNAL_CONSTRUCTOR_FOR_TERMINAL_CATEGORY,
     
     properties := Set( List( CAP_INTERNAL_CATEGORICAL_PROPERTIES_LIST, a -> a[1] ) );
     
+    # Let Finalize decide this from the chosen scalars (by default Integers).
+    RemoveSet( properties, "IsHomFiniteLinearCategory" );
+
     if IsBound( completed_record.excluded_properties ) then
         excluded_properties := completed_record.excluded_properties;
         Unbind( completed_record.excluded_properties );
