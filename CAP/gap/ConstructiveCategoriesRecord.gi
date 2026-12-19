@@ -238,6 +238,16 @@ CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsKrullSchmidtCategory :=
                   ListOfDefiningOperations( "IsIdempotentCompleteCategory" ),
                   ListOfDefiningOperations( "IsCategoryWithSemiperfectEndomorphismRings" ) ) );
 
+CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsCategoryWithRightAlmostSplitMorphisms := Concatenation(
+    ListOfDefiningOperations( "IsKrullSchmidtCategory" ),
+    [ "MinimalRightAlmostSplitMorphism" ]
+);
+
+CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsCategoryWithLeftAlmostSplitMorphisms := Concatenation(
+    ListOfDefiningOperations( "IsKrullSchmidtCategory" ),
+    [ "MinimalLeftAlmostSplitMorphism" ]
+);
+
 CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsPreAbelianCategory := Concatenation(
     ListOfDefiningOperations( "IsAdditiveCategory" ),
     ListOfDefiningOperations( "IsCategoryWithKernels" ),

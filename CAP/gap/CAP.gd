@@ -408,6 +408,22 @@ DeclareProperty( "IsKrullSchmidtCategory", IsCapCategory );
 AddCategoricalProperty( [ "IsKrullSchmidtCategory", "IsKrullSchmidtCategory" ] );
 
 #! @Description
+#! Every indecomposable in the Krull-Schmidt category <A>C</A> admits
+#! a minimal right almost split morphism ending in it.
+#! @Arguments C
+DeclareProperty( "IsCategoryWithRightAlmostSplitMorphisms", IsCapCategory );
+
+AddCategoricalProperty( [ "IsCategoryWithRightAlmostSplitMorphisms", "IsCategoryWithLeftAlmostSplitMorphisms" ] );
+
+#! @Description
+#! Every indecomposable in the Krull-Schmidt category <A>C</A> admits
+#! a minimal left almost split morphism starting in it.
+#! @Arguments C
+DeclareProperty( "IsCategoryWithLeftAlmostSplitMorphisms", IsCapCategory );
+
+AddCategoricalProperty( [ "IsCategoryWithLeftAlmostSplitMorphisms", "IsCategoryWithRightAlmostSplitMorphisms" ] );
+
+#! @Description
 #!  The property of the category <A>C</A> being preabelian.
 #! @Arguments C
 DeclareProperty( "IsPreAbelianCategory", IsCapCategory );
