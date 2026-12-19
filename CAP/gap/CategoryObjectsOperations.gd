@@ -123,6 +123,34 @@ DeclareAttribute( "KrullSchmidtDecompositionOfObject",
                   IsCapCategoryObject );
 
 #! @Description
+#! Return the embeddings of the chosen indecomposable summands of <A>a</A>.
+#! @Returns a list of morphisms
+#! @Arguments a
+DeclareAttribute( "EmbeddingsOfIndecomposableSummands",
+                  IsCapCategoryObject );
+
+#! @Description
+#! Return the projections onto the chosen indecomposable summands of <A>a</A>.
+#! @Returns a list of morphisms
+#! @Arguments a
+DeclareAttribute( "ProjectionsOntoIndecomposableSummands",
+                  IsCapCategoryObject );
+
+#! @Description
+#! Return the chosen indecomposable summands of <A>a</A> in order, with multiplicities.
+#! @Returns a list of objects
+#! @Arguments a
+DeclareAttribute( "IndecomposableSummandsOfObject",
+                  IsCapCategoryObject );
+
+#! @Description
+#! Decide whether <A>a</A> is indecomposable. The zero object is excluded.
+#! @Returns a boolean
+#! @Arguments a
+DeclareProperty( "IsIndecomposableObject",
+                  IsCapCategoryObject );
+
+#! @Description
 #! Decide whether the endomorphism ring of <A>a</A> is local.
 #! The zero ring is not considered local.
 #! @Returns a boolean

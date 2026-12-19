@@ -2502,6 +2502,30 @@ KrullSchmidtDecompositionOfObject := rec(
   dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], maps -> List( maps, f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
 ),
 
+EmbeddingsOfIndecomposableSummands := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "ProjectionsOntoIndecomposableSummands",
+),
+
+ProjectionsOntoIndecomposableSummands := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "EmbeddingsOfIndecomposableSummands",
+),
+
+IndecomposableSummandsOfObject := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_objects",
+  dual_operation := "IndecomposableSummandsOfObject",
+),
+
+IsIndecomposableObject := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "bool",
+  dual_operation := "IsIndecomposableObject",
+),
+
 IsLocalEndomorphismRing := rec(
   filter_list := [ "category", "object" ],
   return_type := "bool",

@@ -1001,6 +1001,25 @@ DeclareOperation( "AddEmbeddingOfEqualizerWithGivenEqualizer",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `EmbeddingsOfIndecomposableSummands`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{EmbeddingsOfIndecomposableSummands}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddEmbeddingsOfIndecomposableSummands",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddEmbeddingsOfIndecomposableSummands",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `EpimorphismFromProjectiveCoverObject`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -1563,6 +1582,25 @@ DeclareOperation( "AddIndecomposableProjectiveObjects",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddIndecomposableProjectiveObjects",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `IndecomposableSummandsOfObject`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{IndecomposableSummandsOfObject}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIndecomposableSummandsOfObject",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIndecomposableSummandsOfObject",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -2285,6 +2323,25 @@ DeclareOperation( "AddIsIdempotent",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddIsIdempotent",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `IsIndecomposableObject`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{IsIndecomposableObject}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIsIndecomposableObject",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIsIndecomposableObject",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -4299,6 +4356,25 @@ DeclareOperation( "AddProjectionOntoCoequalizerWithGivenCoequalizer",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddProjectionOntoCoequalizerWithGivenCoequalizer",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ProjectionsOntoIndecomposableSummands`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{ProjectionsOntoIndecomposableSummands}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddProjectionsOntoIndecomposableSummands",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddProjectionsOntoIndecomposableSummands",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
