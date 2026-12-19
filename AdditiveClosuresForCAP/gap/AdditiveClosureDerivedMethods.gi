@@ -709,3 +709,105 @@ AddFinalDerivation( InjectionOfBiasedWeakPushout,
     return InjectionOfFirstCofactorOfWeakBiPushout( cat, alpha, beta );
 
 end );
+
+##
+AddDerivationToCAP( AdditiveGenerators,
+                    "Use the singleton sums of the objects of the underlying finite family",
+                    [ [ SetOfObjectsOfCategory, 1, UnderlyingCategory ],
+                      [ ObjectConstructor, 2 ] ],
+
+  function( cat )
+    local underlying_cat;
+
+    underlying_cat := UnderlyingCategory( cat );
+    return List( SetOfObjectsOfCategory( underlying_cat ), a -> ObjectConstructor( cat, [ a ] ) );
+
+end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
+      CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat ) and
+          HasIsObjectFiniteCategory( UnderlyingCategory( cat ) ) and IsObjectFiniteCategory( UnderlyingCategory( cat ) ) );
+
+# The radical of the additive closure consists of matrices with radical
+# entries. This holds for every power by expanding intermediate sums.
+# Embed each basis vector in one block without changing the zero matrix.
+BindGlobal( "ADDITIVE_CLOSURE_RADICAL_BLOCKS", function( sources, targets, basis, zeros, construct )
+    local block;
+
+    block := function( i, j, f )
+        local rows;
+
+        rows := ShallowCopy( zeros );
+        rows[i] := ShallowCopy( rows[i] );
+        rows[i][j] := f;
+        return construct( rows );
+    end;
+
+    return Concatenation( List( [ 1 .. Length( sources ) ], i ->
+        Concatenation( List( [ 1 .. Length( targets ) ], j ->
+            List( basis( sources[i], targets[j] ), f -> block( i, j, f ) ) ) ) ) );
+end );
+
+##
+AddDerivationToCAP( BasisOfRadicalOfExternalHom,
+                    "Embed radical bases into individual matrix entries",
+                    [ [ BasisOfRadicalOfExternalHom, 2, UnderlyingCategory ],
+                      [ ObjectDatum, 2 ], [ MorphismDatum, 1 ], [ ZeroMorphism, 1 ],
+                      [ MorphismConstructor, 2 ] ],
+
+  function( cat, a, b )
+    local underlying_cat;
+
+    underlying_cat := UnderlyingCategory( cat );
+    return ADDITIVE_CLOSURE_RADICAL_BLOCKS( ObjectDatum( cat, a ), ObjectDatum( cat, b ),
+        { x, y } -> BasisOfRadicalOfExternalHom( underlying_cat, x, y ),
+        MorphismDatum( cat, ZeroMorphism( cat, a, b ) ),
+        rows -> MorphismConstructor( cat, a, rows, b ) );
+
+end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
+      CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat ) );
+
+##
+AddDerivationToCAP( IsInRadical,
+                    "Test radical membership entrywise",
+                    [ [ MorphismDatum, 1 ], [ IsInRadical, 4, UnderlyingCategory ] ],
+
+  function( cat, f )
+    local underlying_cat;
+
+    underlying_cat := UnderlyingCategory( cat );
+    return ForAll( MorphismDatum( cat, f ), row -> ForAll( row, g -> IsInRadical( underlying_cat, g ) ) );
+
+end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
+      CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat ) );
+
+##
+AddDerivationToCAP( BasisOfRadicalPowerOfExternalHom,
+                    "Embed radical power bases into individual matrix entries",
+                    [ [ BasisOfRadicalPowerOfExternalHom, 2, UnderlyingCategory ],
+                      [ ObjectDatum, 2 ], [ MorphismDatum, 1 ], [ ZeroMorphism, 1 ],
+                      [ MorphismConstructor, 2 ] ],
+
+  function( cat, a, b, n )
+    local underlying_cat;
+
+    underlying_cat := UnderlyingCategory( cat );
+    return ADDITIVE_CLOSURE_RADICAL_BLOCKS( ObjectDatum( cat, a ), ObjectDatum( cat, b ),
+        { x, y } -> BasisOfRadicalPowerOfExternalHom( underlying_cat, x, y, n ),
+        MorphismDatum( cat, ZeroMorphism( cat, a, b ) ),
+        rows -> MorphismConstructor( cat, a, rows, b ) );
+
+end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
+      CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat ) );
+
+##
+AddDerivationToCAP( IsInRadicalPower,
+                    "Test radical power membership entrywise",
+                    [ [ MorphismDatum, 1 ], [ IsInRadicalPower, 4, UnderlyingCategory ] ],
+
+  function( cat, f, n )
+    local underlying_cat;
+
+    underlying_cat := UnderlyingCategory( cat );
+    return ForAll( MorphismDatum( cat, f ), row -> ForAll( row, g -> IsInRadicalPower( underlying_cat, g, n ) ) );
+
+end : CategoryGetters := rec( underlying_cat := UnderlyingCategory ),
+      CategoryFilter := cat -> IsAdditiveClosureCategory( cat ) and HasUnderlyingCategory( cat ) );
