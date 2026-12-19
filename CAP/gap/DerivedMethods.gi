@@ -923,6 +923,50 @@ AddDerivationToCAP( KrullSchmidtDecompositionOfObject,
 end : CategoryFilter := IsKrullSchmidtCategory );
 
 ##
+AddDerivationToCAP( EmbeddingsOfIndecomposableSummands,
+                    "Read the embeddings from the chosen decomposition",
+                    [ [ KrullSchmidtDecompositionOfObject, 1 ] ],
+
+  function( cat, a )
+
+    return KrullSchmidtDecompositionOfObject( cat, a )[1];
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( IndecomposableSummandsOfObject,
+                    "Read the sources of the embeddings in the chosen decomposition",
+                    [ [ KrullSchmidtDecompositionOfObject, 1 ] ],
+
+  function( cat, a )
+
+    return List( KrullSchmidtDecompositionOfObject( cat, a )[1], Source );
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( IsIndecomposableObject,
+                    "Test locality of the endomorphism ring in a Krull-Schmidt category",
+                    [ [ IsLocalEndomorphismRing, 1 ] ],
+
+  function( cat, a )
+
+    return IsLocalEndomorphismRing( cat, a );
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
+AddDerivationToCAP( IsIndecomposableObject,
+                    "An indecomposable object has exactly one summand",
+                    [ [ IndecomposableSummandsOfObject, 1 ] ],
+
+  function( cat, a )
+
+    return Length( IndecomposableSummandsOfObject( cat, a ) ) = 1;
+
+end : CategoryFilter := IsKrullSchmidtCategory );
+
+##
 AddDerivationToCAP( PrimitiveIdempotentsOfIdentity,
                     "Decompose the identity as an idempotent",
                     [ [ IdentityMorphism, 1 ],

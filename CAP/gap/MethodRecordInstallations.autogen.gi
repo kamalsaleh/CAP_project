@@ -1627,6 +1627,31 @@ AddDerivationToCAP( EmbeddingOfEqualizer,
     
 end : is_with_given_derivation := true );
 
+## EmbeddingsOfIndecomposableSummands
+InstallMethod( AddEmbeddingsOfIndecomposableSummands,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "EmbeddingsOfIndecomposableSummands", category, func, -1 );
+    
+end );
+
+InstallMethod( AddEmbeddingsOfIndecomposableSummands,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "EmbeddingsOfIndecomposableSummands", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## EpimorphismFromProjectiveCoverObject
 InstallMethod( AddEpimorphismFromProjectiveCoverObject,
                [ IsCapCategory, IsFunction ],
@@ -2556,6 +2581,31 @@ InstallMethod( AddIndecomposableProjectiveObjects,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "IndecomposableProjectiveObjects", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IndecomposableSummandsOfObject
+InstallMethod( AddIndecomposableSummandsOfObject,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IndecomposableSummandsOfObject", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIndecomposableSummandsOfObject,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IndecomposableSummandsOfObject", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -3646,6 +3696,31 @@ InstallMethod( AddIsIdempotent,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "IsIdempotent", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsIndecomposableObject
+InstallMethod( AddIsIndecomposableObject,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsIndecomposableObject", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsIndecomposableObject,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsIndecomposableObject", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -6715,6 +6790,31 @@ AddDerivationToCAP( ProjectionOntoCoequalizer,
     return ProjectionOntoCoequalizerWithGivenCoequalizer( cat, Y, morphisms, Coequalizer( cat, Y, morphisms ) );
     
 end : is_with_given_derivation := true );
+
+## ProjectionsOntoIndecomposableSummands
+InstallMethod( AddProjectionsOntoIndecomposableSummands,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ProjectionsOntoIndecomposableSummands", category, func, -1 );
+    
+end );
+
+InstallMethod( AddProjectionsOntoIndecomposableSummands,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ProjectionsOntoIndecomposableSummands", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
 
 ## ProjectiveCoverObject
 InstallMethod( AddProjectiveCoverObject,

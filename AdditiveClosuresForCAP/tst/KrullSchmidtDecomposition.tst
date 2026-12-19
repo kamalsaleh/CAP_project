@@ -7,6 +7,10 @@ gap> check := function( k )
 >     Assert( 0, KrullSchmidtDecompositionOfObject( C, 0 / C ) = [ [ ], [ ] ] );
 >     x := 3 / C;
 >     d := KrullSchmidtDecompositionOfObject( x );
+>     Assert( 0, List( [ 0, 1, 3 ], n -> IsIndecomposableObject( n / C ) ) = [ false, true, false ] );
+>     Assert( 0, List( IndecomposableSummandsOfObject( x ), RankOfObject ) = [ 1, 1, 1 ] );
+>     Assert( 0, EmbeddingsOfIndecomposableSummands( x ) = d[1] );
+>     Assert( 0, ProjectionsOntoIndecomposableSummands( x ) = d[2] );
 >     Assert( 0, List( d, Length ) = [ 3, 3 ] );
 >     projectors := PrimitiveIdempotentsOfIdentity( C, x );
 >     for i in [ 1 .. 3 ] do

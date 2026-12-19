@@ -46,6 +46,7 @@ InstallMethod( CategoryConstructor,
         create_func_morphism := IsObject,
         create_func_list_of_objects := IsObject,
         create_func_list_of_morphisms := IsObject,
+        create_func_list_of_lists_of_morphisms := IsObject,
     );
     
     for option_name in RecNames( options ) do
@@ -257,6 +258,17 @@ InstallMethod( CategoryConstructor,
 
             end
         """,
+        list_of_lists_of_morphisms := """
+            function( input_arguments... )
+              local underlying_result;
+
+              underlying_result := operation_name( underlying_arguments... );
+
+              return List( underlying_result, row -> List( row, mor -> top_morphism_getter( cat,
+                  top_object_getter( cat, Source( mor ) ), mor, top_object_getter( cat, Range( mor ) ) ) ) );
+
+            end
+        """,
         list_of_objects := """
             function( input_arguments... )
               local underlying_result;
@@ -295,7 +307,7 @@ InstallMethod( CategoryConstructor,
         create_func_name := Concatenation( "create_func_", info.return_type );
         
         # Older constructors do not supply a handler for morphism lists.
-        if info.return_type = "list_of_morphisms" and not IsBound( options.(create_func_name) ) then
+        if info.return_type in [ "list_of_morphisms", "list_of_lists_of_morphisms" ] and not IsBound( options.(create_func_name) ) then
             continue;
         fi;
 
@@ -424,7 +436,7 @@ InstallMethod( CategoryConstructor,
             
         fi;
         
-        if PositionSublist( info.return_type, "object" ) <> fail or info.return_type = "list_of_morphisms" then
+        if PositionSublist( info.return_type, "object" ) <> fail or info.return_type in [ "list_of_morphisms", "list_of_lists_of_morphisms" ] then
             
             if PositionSublist( func_string, "top_object_getter" ) <> fail then
             
@@ -506,7 +518,7 @@ InstallMethod( CategoryConstructor,
             
         fi;
 
-        if StartsWith( info.return_type, "morphism" ) or info.return_type = "list_of_morphisms" then
+        if StartsWith( info.return_type, "morphism" ) or info.return_type in [ "list_of_morphisms", "list_of_lists_of_morphisms" ] then
 
             if PositionSublist( func_string, "top_morphism_getter" ) <> fail then
             
