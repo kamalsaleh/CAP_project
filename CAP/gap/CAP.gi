@@ -90,6 +90,14 @@ InstallTrueMethod( IsCategoryWithCoequalizers, IsAdditiveCategory and IsCategory
 
 InstallTrueMethod( IsCategoryWithCokernels, IsAdditiveCategory and IsCategoryWithCoequalizers );
 
+InstallTrueMethod( IsKrullSchmidtCategory, IsAdditiveCategory and IsIdempotentCompleteCategory and IsCategoryWithSemiperfectEndomorphismRings );
+
+InstallTrueMethod( IsAdditiveCategory, IsKrullSchmidtCategory );
+
+InstallTrueMethod( IsIdempotentCompleteCategory, IsKrullSchmidtCategory );
+
+InstallTrueMethod( IsCategoryWithSemiperfectEndomorphismRings, IsKrullSchmidtCategory );
+
 InstallTrueMethod( IsPreAbelianCategory, IsAdditiveCategory and IsCategoryWithKernels and IsCategoryWithCokernels );
 # =#
 

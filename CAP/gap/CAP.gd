@@ -399,6 +399,15 @@ DeclareProperty( "IsAdditiveCategory", IsCapCategory );
 AddCategoricalProperty( [ "IsAdditiveCategory", "IsAdditiveCategory" ] );
 
 #! @Description
+#!  The category <A>C</A> is additive and every object is a finite direct
+#!  sum of objects with local endomorphism rings. Equivalently, <A>C</A>
+#!  is additive, idempotent complete and has semiperfect endomorphism rings.
+#! @Arguments C
+DeclareProperty( "IsKrullSchmidtCategory", IsCapCategory );
+
+AddCategoricalProperty( [ "IsKrullSchmidtCategory", "IsKrullSchmidtCategory" ] );
+
+#! @Description
 #!  The property of the category <A>C</A> being preabelian.
 #! @Arguments C
 DeclareProperty( "IsPreAbelianCategory", IsCapCategory );

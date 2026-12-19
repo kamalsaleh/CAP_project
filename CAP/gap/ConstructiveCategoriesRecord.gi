@@ -231,6 +231,13 @@ CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsAdditiveCategory := Concatenation(
     ]
 );
 
+CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsKrullSchmidtCategory :=
+  DuplicateFreeList(
+          Concatenation(
+                  ListOfDefiningOperations( "IsAdditiveCategory" ),
+                  ListOfDefiningOperations( "IsIdempotentCompleteCategory" ),
+                  ListOfDefiningOperations( "IsCategoryWithSemiperfectEndomorphismRings" ) ) );
+
 CAP_INTERNAL_CONSTRUCTIVE_CATEGORIES_RECORD.IsPreAbelianCategory := Concatenation(
     ListOfDefiningOperations( "IsAdditiveCategory" ),
     ListOfDefiningOperations( "IsCategoryWithKernels" ),
