@@ -5083,6 +5083,79 @@ AddDerivationToCAP( IsValidRadicalNilpotencyCertificate,
     return true;
 end : CategoryFilter := IsHomFiniteLinearCategory );
 
+# For indecomposables the non-isomorphisms form a linear subspace.
+# Search a Hom basis and retain an actual isomorphism as witness.
+BindGlobal( "CAP_INTERNAL_AR_MATCH", function( objects, x, find )
+    local y, f;
+    for y in objects do
+        f := find( x, y );
+        if f <> fail then
+            return f;
+        fi;
+    od;
+    return fail;
+end );
+
+BindGlobal( "CAP_INTERNAL_AR_TRANSVERSAL", function( objects, indecomposable, match )
+    return ForAll( objects, indecomposable ) and
+        ForAll( [ 1 .. Length( objects ) ], i ->
+            match( objects{[ 1 .. i - 1 ]}, objects[i] ) = fail );
+end );
+
+##
+AddDerivationToCAP( CompletenessCertificateFromInjectivesOrFail,
+                    "Match injectives and predecessors and witness radical nilpotency",
+                    [ [ IndecomposableInjectiveObjects, 1 ], [ AuslanderReitenPredecessors, 2 ],
+                      [ IsIndecomposableObject, 2 ], [ BasisOfExternalHom, 4 ], [ IsIsomorphism, 8 ],
+                      [ RadicalNilpotencyCertificate, 1 ] ],
+
+  function( cat, objects )
+    local match, seeds, neighbours;
+
+    match := { candidates, x } -> CAP_INTERNAL_AR_MATCH( candidates, x, { a, b } ->
+        First( BasisOfExternalHom( cat, a, b ), f -> IsIsomorphism( cat, f ) ) );
+    if not CAP_INTERNAL_AR_TRANSVERSAL( objects, x -> IsIndecomposableObject( cat, x ), match ) then
+        return fail;
+    fi;
+    seeds := List( IndecomposableInjectiveObjects( cat ), x -> match( objects, x ) );
+    if fail in seeds then
+        return fail;
+    fi;
+    neighbours := List( Concatenation( List( objects, x -> AuslanderReitenPredecessors( cat, x ) ) ), x -> match( objects, x ) );
+    if fail in neighbours then
+        return fail;
+    fi;
+    return Concatenation( [ seeds, neighbours ], RadicalNilpotencyCertificate( cat, objects ) );
+
+end : CategoryFilter := IsAbelianCategoryWithEnoughInjectives and IsHomFiniteLinearCategory and IsCategoryWithRightAlmostSplitMorphisms );
+
+##
+AddDerivationToCAP( CompletenessCertificateFromProjectivesOrFail,
+                    "Match projectives and successors and witness radical nilpotency",
+                    [ [ IndecomposableProjectiveObjects, 1 ], [ AuslanderReitenSuccessors, 2 ],
+                      [ IsIndecomposableObject, 2 ], [ BasisOfExternalHom, 4 ], [ IsIsomorphism, 8 ],
+                      [ RadicalNilpotencyCertificate, 1 ] ],
+
+  function( cat, objects )
+    local match, seeds, neighbours;
+
+    match := { candidates, x } -> CAP_INTERNAL_AR_MATCH( candidates, x, { a, b } ->
+        First( BasisOfExternalHom( cat, b, a ), f -> IsIsomorphism( cat, f ) ) );
+    if not CAP_INTERNAL_AR_TRANSVERSAL( objects, x -> IsIndecomposableObject( cat, x ), match ) then
+        return fail;
+    fi;
+    seeds := List( IndecomposableProjectiveObjects( cat ), x -> match( objects, x ) );
+    if fail in seeds then
+        return fail;
+    fi;
+    neighbours := List( Concatenation( List( objects, x -> AuslanderReitenSuccessors( cat, x ) ) ), x -> match( objects, x ) );
+    if fail in neighbours then
+        return fail;
+    fi;
+    return Concatenation( [ seeds, neighbours ], RadicalNilpotencyCertificate( cat, objects ) );
+
+end : CategoryFilter := IsAbelianCategoryWithEnoughProjectives and IsHomFiniteLinearCategory and IsCategoryWithLeftAlmostSplitMorphisms );
+
 ## Final methods for BasisOfExternalHom & CoefficientsOfMorphism
 
 ##
