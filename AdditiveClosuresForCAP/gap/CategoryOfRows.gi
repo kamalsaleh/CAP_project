@@ -325,6 +325,25 @@ InstallGlobalFunction( INSTALL_FUNCTIONS_FOR_CATEGORY_OF_ROWS,
     
     if is_defined_over_field then
 
+        AddIsLocalEndomorphismRing( category,
+          function( cat, a )
+
+            return RankOfObject( a ) = 1;
+
+          end, 1 );
+
+        AddPrimitiveIdempotentsOfIdentity( category,
+          function( cat, a )
+            local n, identity;
+
+            n := RankOfObject( a );
+            identity := HomalgIdentityMatrix( n, UnderlyingRing( cat ) );
+
+            return List( [ 1 .. n ], i -> CategoryOfRowsMorphism( cat, a,
+                         CertainColumns( identity, [ i ] ) * CertainRows( identity, [ i ] ), a ) );
+
+          end );
+
         AddDimensionOfExternalHom( category,
           function( cat, a, b )
 
