@@ -4723,6 +4723,14 @@ InjectiveDimension := rec(
   dual_operation := "ProjectiveDimension",
   ),
 
+CertifiedAdditiveGeneratorsOrFail := rec(
+  filter_list := [ "category", "nonneg_integer_or_infinity" ],
+  input_arguments_names := [ "cat", "limit" ],
+  return_type := "list_of_objects",
+  may_return_fail := true,
+  dual_operation := "CertifiedAdditiveGeneratorsOrFail",
+),
+
 AdditiveGenerators := rec(
   filter_list := [ "category" ],
   return_type := "list_of_objects",
