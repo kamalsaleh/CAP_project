@@ -3091,6 +3091,25 @@ DeclareOperation( "AddIsTerminal",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `IsValidRadicalNilpotencyCertificate`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( objects, witness ) \mapsto \mathtt{IsValidRadicalNilpotencyCertificate}(objects, witness)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddIsValidRadicalNilpotencyCertificate",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddIsValidRadicalNilpotencyCertificate",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `IsWeakInitial`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -5059,6 +5078,25 @@ DeclareOperation( "AddPushoutFunctorialWithGivenPushouts",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddPushoutFunctorialWithGivenPushouts",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `RadicalNilpotencyCertificate`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( objects ) \mapsto \mathtt{RadicalNilpotencyCertificate}(objects)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddRadicalNilpotencyCertificate",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddRadicalNilpotencyCertificate",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
