@@ -908,6 +908,48 @@ AddDerivationToCAP( UniversalMorphismIntoEqualizer,
   end );
 
 ##
+AddDerivationToCAP( PrimitiveIdempotentsOfIdentity,
+                    "Decompose the identity as an idempotent",
+                    [ [ IdentityMorphism, 1 ],
+                      [ PrimitiveIdempotentDecomposition, 1 ] ],
+
+  function( cat, a )
+
+    return PrimitiveIdempotentDecomposition( cat, IdentityMorphism( cat, a ) );
+
+end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
+
+##
+AddDerivationToCAP( PrimitiveIdempotentDecomposition,
+                    "Transport the primitive projectors of the retract through the splitting",
+                    [ [ IdempotentSplitting, 1 ],
+                      [ PrimitiveIdempotentsOfIdentity, 1 ],
+                      [ PreCompose, 2 ],
+                      [ PostCompose, 2 ] ],
+
+  function( cat, e )
+    local s, projectors;
+
+    s := IdempotentSplitting( cat, e );
+    projectors := PrimitiveIdempotentsOfIdentity( cat, Source( s[1] ) );
+
+    return List( projectors, q -> PreCompose( cat, s[2], PostCompose( cat, s[1], q ) ) );
+
+end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
+
+##
+AddDerivationToCAP( IsPrimitiveIdempotentMorphism,
+                    "An idempotent is primitive if its primitive decomposition has length one",
+                    [ [ IsIdempotent, 1 ],
+                      [ PrimitiveIdempotentDecomposition, 1 ] ],
+
+  function( cat, e )
+
+    return IsIdempotent( cat, e ) and Length( PrimitiveIdempotentDecomposition( cat, e ) ) = 1;
+
+end : CategoryFilter := IsCategoryWithSemiperfectEndomorphismRings );
+
+##
 AddDerivationToCAP( IsLocalEndomorphismRing,
                     "A semiperfect ring is local precisely when its identity is primitive",
                     [ [ PrimitiveIdempotentsOfIdentity, 1 ] ],
