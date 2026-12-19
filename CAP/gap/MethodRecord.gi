@@ -4118,6 +4118,13 @@ BasisOfIrreducibleMorphisms := rec(
   dual_arguments_reversed := true,
 ),
 
+CoefficientsOfMorphismModuloRadicalSquare := rec(
+  filter_list := [ "category", "morphism" ],
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_operation := "CoefficientsOfMorphismModuloRadicalSquare",
+  dual_postprocessor_func := IdFunc
+),
+
 CoefficientsOfMorphism := rec(
   filter_list := [ "category", "morphism" ],
   return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",

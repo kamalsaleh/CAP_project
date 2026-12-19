@@ -474,6 +474,31 @@ InstallMethod( AddCoefficientsOfMorphism,
     )
 );
 
+## CoefficientsOfMorphismModuloRadicalSquare
+InstallMethod( AddCoefficientsOfMorphismModuloRadicalSquare,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CoefficientsOfMorphismModuloRadicalSquare", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCoefficientsOfMorphismModuloRadicalSquare,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CoefficientsOfMorphismModuloRadicalSquare", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## Coequalizer
 InstallMethod( AddCoequalizer,
                [ IsCapCategory, IsFunction ],
