@@ -1572,6 +1572,22 @@ DeclareOperation( "BasisOfRadicalOfExternalHom",
 DeclareProperty( "IsInRadical", IsCapCategoryMorphism );
 
 #! @Description
+#! Return a basis of the <A>n</A>-th power of the categorical radical
+#! from <A>a</A> to <A>b</A>. The zeroth power is the full external Hom.
+#! For positive powers the generic construction uses all intermediate
+#! objects or a finite family of additive generators.
+#! @Arguments a, b, n
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfRadicalPowerOfExternalHom",
+                  [ IsCapCategoryObject, IsCapCategoryObject, IsInt ] );
+
+#! @Description
+#! Test membership of <A>f</A> in radical power <A>n</A> for nonnegative <A>n</A>.
+#! @Arguments f, n
+#! @Returns a boolean
+DeclareOperation( "IsInRadicalPower", [ IsCapCategoryMorphism, IsInt ] );
+
+#! @Description
 #! This is a convenience method.
 #! The argument is a morphism  $\alpha: a \to b$ in a $k$-linear category $C$.
 #! The output is a list of coefficients of $\alpha$ with respect to the list

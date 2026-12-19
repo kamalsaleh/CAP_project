@@ -203,6 +203,31 @@ InstallMethod( AddBasisOfRadicalOfExternalHom,
     )
 );
 
+## BasisOfRadicalPowerOfExternalHom
+InstallMethod( AddBasisOfRadicalPowerOfExternalHom,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfRadicalPowerOfExternalHom", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfRadicalPowerOfExternalHom,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfRadicalPowerOfExternalHom", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfSolutionsOfHomogeneousDoubleLinearSystemInLinearCategory
 InstallMethod( AddBasisOfSolutionsOfHomogeneousDoubleLinearSystemInLinearCategory,
                [ IsCapCategory, IsFunction ],
@@ -3921,6 +3946,31 @@ InstallMethod( AddIsInRadical,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "IsInRadical", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## IsInRadicalPower
+InstallMethod( AddIsInRadicalPower,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "IsInRadicalPower", category, func, -1 );
+    
+end );
+
+InstallMethod( AddIsInRadicalPower,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "IsInRadicalPower", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
