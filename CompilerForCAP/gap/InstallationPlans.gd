@@ -47,3 +47,14 @@ DeclareGlobalFunction( "CapJitMathematicalPlan" );
 #! @Arguments path
 #! @Returns a list of records or fail
 DeclareGlobalFunction( "CapJitPropertyPlan" );
+
+#! @Description
+#! Inventory top-level local factory assignments in function bodies. Accept
+#! a source path or list of paths including installer definitions. Records
+#! separate inherited positive properties (model or option) from explicit
+#! assignments. Argument positions count named option records and varargs.
+#! A model reference requires an independently supplied modeling category.
+#! This is a partial source analysis, not a certificate of completeness.
+#! @Arguments paths
+#! @Returns a list of candidate plans or fail
+DeclareGlobalFunction( "CapJitConstructorPlans" );

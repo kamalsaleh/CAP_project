@@ -63,4 +63,13 @@ gap> assignments113[2].value = rec( kind := "query", query := "IsAbelianCategory
 true
 gap> assignments113[3].guard.args[1] = rec( kind := "not", arg := assignments113[2].guard.args[1] ) and not assignments113[3].value;
 true
+gap> path114 := Filename( DirectoryTemporary(), "factories.gi" );;
+gap> PrintTo( path114, "BindGlobal(\"ExampleOne\", function(m) local c; c:=CreateCapCategory(\"x\":overhead:=false); SetIsAdditiveCategory(c,true); return c; end ); BindGlobal(\"ExampleTwo\", function(m) local c; c:=ReinterpretationOfCategory(m,rec()); return c; end );" );;
+gap> plans114 := CapJitConstructorPlans( path114 );;
+gap> List( plans114, p -> p.constructor ) = [ "ExampleOne", "ExampleTwo" ];
+true
+gap> List( plans114, p -> p.factory ) = [ "CreateCapCategory", "ReinterpretationOfCategory" ];
+true
+gap> plans114[1].assignments[1].property = "IsAdditiveCategory" and plans114[2].inherit = rec( kind := "argument", index := 1 );
+true
 gap> STOP_TEST( "InstallationPlans" );

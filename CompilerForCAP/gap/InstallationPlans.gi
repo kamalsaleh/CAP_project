@@ -62,6 +62,8 @@ InstallGlobalFunction( CAP_JIT_INTERNAL_PLAN_EXPRESSION, function ( x, env )
     elif x.type = "EXPR_FALSE" then return false;
     elif x.type in [ "EXPR_INT", "EXPR_STRING" ] then return x.value;
     elif x.type = "EXPR_REF_LVAR" and IsBound( env[x.lvar] ) then return env[x.lvar];
+    elif x.type = "EXPR_ELM_LIST" and x.pos.type = "EXPR_INT" then
+        return rec( kind := "element", target := expr( x.list ), index := x.pos.value );
     elif IsBound( binary.(x.type) ) then
         return rec( kind := binary.(x.type), args := [ expr( x.left ), expr( x.right ) ] );
     elif x.type = "EXPR_NOT" then return rec( kind := "not", arg := expr( x.op ) );
@@ -69,6 +71,13 @@ InstallGlobalFunction( CAP_JIT_INTERNAL_PLAN_EXPRESSION, function ( x, env )
         return rec( kind := "field", target := expr( x.comobj ), field := x.name, presence := x.type = "EXPR_ISB_COMOBJ_NAME" );
     fi;
     name := call( x );
+    if x.type = "EXPR_REF_GVAR" and x.gvar = "fail" then return rec( kind := "failure" ); fi;
+    if name = "IsPackageMarkedForLoading" and Length( x.args ) = 2 and ForAll( x.args, a -> a.type = "EXPR_STRING" ) then
+        return rec( kind := "feature", package := x.args[1].value, version := x.args[2].value );
+    fi;
+    if name = "Length" and Length( x.args ) = 1 then
+        return rec( kind := "length", arg := expr( x.args[1] ) );
+    fi;
     if name = "IsBoundGlobal" and Length( x.args ) = 1 and x.args[1].type = "EXPR_STRING" then
         return rec( kind := "symbol", symbol := x.args[1].value );
     elif IsBound( x.funcref ) and call( x.funcref ) = "ValueGlobal" and Length( x.funcref.args ) = 1
@@ -111,39 +120,97 @@ InstallGlobalFunction( CAP_JIT_INTERNAL_PLAN_EXPRESSION, function ( x, env )
 end );
 
 BindGlobal( "CAP_JIT_INTERNAL_READ_PLAN", function ( path, properties )
-    local call, seq, expr, top, defs, roots, scan, rows, valid, self, install, block, item, vocabulary, initial;
+    local call, seq, expr, top, defs, roots, scan, rows, valid, self, install, block, item, vocabulary, initial, catalog, root, plans, unwrap, factories, inputs, source, plan, index, mode;
     vocabulary := Set( Filtered( Concatenation( CAP_INTERNAL_CATEGORICAL_PROPERTIES_LIST ), x -> x <> fail ) );
     call := CAP_JIT_INTERNAL_PLAN_CALL;
     seq := CAP_JIT_INTERNAL_PLAN_SEQUENCE;
     expr := CAP_JIT_INTERNAL_PLAN_EXPRESSION;
-    top := SYNTAX_TREE( ReadAsFunction( path ) );
+    catalog := properties = "catalog";
+    if catalog then properties := true; fi;
+    unwrap := function ( x )
+        if x.type = "EXPR_FUNCCALL_OPTS" then return x.call; fi;
+        return x;
+    end;
+    factories := [ "CreateCapCategory", "CreateCapCategoryWithDataTypes", "CategoryConstructor", "WrapperCategory", "ReinterpretationOfCategory" ];
     defs := rec();
     roots := [];
     self := rec( kind := "self" );
-    scan := function ( x )
-        local k, body, slot;
+    scan := function ( x, owner, named )
+        local k, body, slot, rhs, calls;
         if IsRecord( x ) then
-            if call( x ) = "InstallGlobalFunction" and IsBound( x.args[1].gvar ) then
-                defs.(x.args[1].gvar) := x.args[2];
-            elif call( x ) = "FunctionWithNamedArguments" and Last( x.args ).type = "EXPR_FUNC" then
-                body := seq( Last( x.args ).stats );
+            if catalog and IsBound( x.type ) and x.type = "STAT_ASS_GVAR" and x.rhs.type = "EXPR_FUNC" then
+                defs.(x.gvar) := x.rhs;
+                owner := x.gvar;
+            elif catalog and call( x ) = "BindGlobal" and Length( x.args ) = 2 and x.args[1].type = "EXPR_STRING" then
+                owner := x.args[1].value;
+            fi;
+            if StartsWith( call( x ), "Install" ) and Length( x.args ) > 0 and IsBound( x.args[1].gvar ) then
+                owner := x.args[1].gvar;
+                if call( x ) = "InstallGlobalFunction" and x.args[2].type = "EXPR_FUNC" then
+                    defs.(owner) := x.args[2];
+                fi;
+            fi;
+            if IsBound( x.type ) and x.type = "EXPR_FUNC" and ( catalog or named ) then
+                body := seq( x.stats );
                 for k in body do
-                    if k.type = "STAT_ASS_LVAR" and call( k.rhs ) = "CreateCapCategory" then
-                        slot := rec( type := "EXPR_REF_LVAR", lvar := k.lvar );
-                        if ForAny( body, s -> call( s ) = "SetUnderlyingCategory" and s.args[1] = slot ) then
-                            Add( roots, rec( fn := Last( x.args ), slot := slot,
-                                calls := Filtered( body, s -> call( s ) <> "" and s.args = [ slot ] ) ) );
-                        fi;
+                    if k.type <> "STAT_ASS_LVAR" then continue; fi;
+                    rhs := unwrap( k.rhs );
+                    if not call( rhs ) in factories then continue; fi;
+                    slot := rec( type := "EXPR_REF_LVAR", lvar := k.lvar );
+                    if catalog or ( call( rhs ) = "CreateCapCategory" and
+                       ForAny( body, s -> call( s ) = "SetUnderlyingCategory" and s.args[1] = slot ) ) then
+                        calls := Filtered( body, s -> call( s ) <> "" and s.args = [ slot ] );
+                        Add( roots, rec( fn := x, slot := slot, calls := calls, owner := owner, rhs := rhs ) );
                     fi;
                 od;
             fi;
-            for k in RecNames( x ) do scan( x.(k) ); od;
+            for k in RecNames( x ) do
+                scan( x.(k), owner, call( x ) = "FunctionWithNamedArguments" and k = "args" );
+            od;
         elif IsList( x ) and not IsString( x ) then
-            for k in x do scan( k ); od;
+            for k in x do scan( k, owner, named ); od;
         fi;
     end;
-    scan( top );
-    if Length( roots ) <> 1 then return fail; fi;
+    if IsString( path ) then path := [ path ]; fi;
+    for source in path do
+        top := ReadAsFunction( source );
+        if top = fail then return fail; fi;
+        scan( SYNTAX_TREE( top ), "", false );
+    od;
+    if not catalog and Length( roots ) <> 1 then return fail; fi;
+    # Inline simple source helpers once. Function-valued results remain
+    # opaque and only their success versus failure may be tested.
+    if catalog then
+        expr := function ( x, env )
+            local name, fn, st, args, arms, value;
+            name := call( x );
+            if IsBound( defs.(name) ) then
+                fn := defs.(name);
+                st := Filtered( seq( fn.stats ), a -> a.type <> "STAT_RETURN_VOID" );
+                if Length( st ) = 1 and not fn.variadic and fn.narg = Length( x.args ) then
+                    args := List( x.args, a -> CAP_JIT_INTERNAL_PLAN_EXPRESSION( a, env ) );
+                    if st[1].type = "STAT_RETURN_OBJ" then
+                        return CAP_JIT_INTERNAL_PLAN_EXPRESSION( st[1].obj, args );
+                    elif st[1].type = "STAT_IF_ELSE" and Length( st[1].branches ) = 2 then
+                        arms := st[1].branches;
+                        if ForAll( arms, b -> b.body.type = "STAT_RETURN_OBJ" ) then
+                            value := function ( a )
+                                if a.type = "EXPR_FUNC" then return rec( kind := "opaqueFunction" ); fi;
+                                return CAP_JIT_INTERNAL_PLAN_EXPRESSION( a, args );
+                            end;
+                            return rec( kind := "choose", args := [
+                                CAP_JIT_INTERNAL_PLAN_EXPRESSION( arms[1].condition, args ),
+                                value( arms[1].body.obj ), value( arms[2].body.obj ) ] );
+                        fi;
+                    fi;
+                fi;
+            fi;
+            if x.type = "EXPR_NE" and x.right = rec( type := "EXPR_REF_GVAR", gvar := "fail" ) then
+                return rec( kind := "succeeded", arg := CAP_JIT_INTERNAL_PLAN_EXPRESSION( x.left, env ) );
+            fi;
+            return CAP_JIT_INTERNAL_PLAN_EXPRESSION( x, env );
+        end;
+    fi;
     rows := [];
     valid := true;
     block := function ( body, env, guards, route )
@@ -151,7 +218,7 @@ BindGlobal( "CAP_JIT_INTERNAL_READ_PLAN", function ( path, properties )
         for s in seq( body ) do
             name := call( s );
             if s.type = "STAT_ASS_LVAR" then
-                if properties and call( s.rhs ) = "CreateCapCategory" and IsEmpty( route ) and s.lvar = roots[1].slot.lvar then
+                if properties and IsEmpty( route ) and s.lvar = root.slot.lvar and unwrap( s.rhs ) = root.rhs then
                     env[s.lvar] := self;
                 elif s.rhs.type = "EXPR_FUNC" then
                     env[s.lvar] := rec( helper := s.rhs );
@@ -181,15 +248,16 @@ BindGlobal( "CAP_JIT_INTERNAL_READ_PLAN", function ( path, properties )
                     od;
                     env[k] := v;
                 od;
-            elif name = "SetRangeCategoryOfHomomorphismStructure" and expr( s.args[1], env ) = self
+            elif not catalog and name = "SetRangeCategoryOfHomomorphismStructure" and expr( s.args[1], env ) = self
                  and s.args[2].type = "EXPR_REF_LVAR" then
                 # Use the range already configured by the constructor, never
                 # instantiate the category expression assigned to this slot.
                 env[s.args[2].lvar] := rec( kind := "query", query := "RangeCategoryOfHomomorphismStructure", target := self );
             elif name <> "" and Length( s.args ) > 0 and expr( s.args[1], env ) = self then
-                if IsBound( defs.(name) ) and Length( s.args ) = 1 then
+                if IsBound( defs.(name) ) and ( Length( s.args ) = 1 or
+                   ( catalog and not defs.(name).variadic and Length( s.args ) = defs.(name).narg ) ) then
                     if name in route then valid := false; return; fi;
-                    block( defs.(name).stats, [ self ], guards, Concatenation( route, [ name ] ) );
+                    block( defs.(name).stats, List( s.args, a -> expr( a, env ) ), guards, Concatenation( route, [ name ] ) );
                 elif properties and StartsWith( name, "SetIs" ) and Length( s.args ) = 2 then
                     op := name{[ 4 .. Length( name ) ]};
                     if op in vocabulary then
@@ -212,17 +280,50 @@ BindGlobal( "CAP_JIT_INTERNAL_READ_PLAN", function ( path, properties )
         od;
     end;
     if properties then
-        initial := [];
-        for item in seq( roots[1].fn.stats ) do
-            if call( item ) = "SetUnderlyingCategory" and item.args[1] = roots[1].slot
-               and item.args[2].type = "EXPR_REF_LVAR" and item.args[2].lvar <= roots[1].fn.narg then
-                initial[item.args[2].lvar] := rec( kind := "base" );
+        plans := [];
+        for root in roots do
+            rows := [];
+            valid := true;
+            initial := [];
+            inputs := [];
+            for item in seq( root.fn.stats ) do
+                if call( item ) = "SetUnderlyingCategory" and item.args[1] = root.slot
+                   and item.args[2].type = "EXPR_REF_LVAR" and item.args[2].lvar <= root.fn.narg then
+                    AddSet( inputs, item.args[2].lvar );
+                fi;
+            od;
+            if not catalog and Length( inputs ) <> 1 then return fail; fi;
+            if catalog then
+                initial := List( [ 1 .. root.fn.narg ], i -> rec( kind := "argument", index := i ) );
             fi;
+            if Length( inputs ) = 1 then initial[inputs[1]] := rec( kind := "base" ); fi;
+            mode := call( root.rhs );
+            plan := rec( constructor := root.owner, factory := mode, baseArguments := inputs,
+                         variadic := root.fn.variadic, arity := root.fn.narg );
+            if mode in [ "WrapperCategory", "ReinterpretationOfCategory" ] then
+                # These factories copy known positive properties of their first
+                # argument. The modeling category can differ from the base.
+                plan.inherit := rec( kind := "model" );
+                source := root.rhs.args[1];
+                if source.type = "EXPR_REF_LVAR" then
+                    index := source.lvar;
+                    if IsBound( initial[index] ) then plan.inherit := initial[index]; fi;
+                    for item in seq( root.fn.stats ) do
+                        if item.type = "STAT_ASS_LVAR" and item.lvar = index then
+                            plan.modelFactory := call( unwrap( item.rhs ) );
+                        fi;
+                    od;
+                fi;
+            elif mode = "CategoryConstructor" then
+                plan.inherit := rec( kind := "option", field := "properties" );
+            fi;
+            block( root.fn.stats, initial, [], [] );
+            if not valid then return fail; fi;
+            if not catalog then return rows; fi;
+            plan.assignments := rows;
+            Add( plans, plan );
         od;
-        if Length( PositionsBound( initial ) ) <> 1 then return fail; fi;
-        block( roots[1].fn.stats, initial, [], [] );
-        if not valid then return fail; fi;
-        return rows;
+        return plans;
     fi;
     for item in roots[1].calls do
         install := call( item );
@@ -233,6 +334,8 @@ BindGlobal( "CAP_JIT_INTERNAL_READ_PLAN", function ( path, properties )
 end );
 
 InstallGlobalFunction( CapJitInstallationPlan, path -> CAP_JIT_INTERNAL_READ_PLAN( path, false ) );
+
+InstallGlobalFunction( CapJitConstructorPlans, paths -> CAP_JIT_INTERNAL_READ_PLAN( paths, "catalog" ) );
 
 InstallGlobalFunction( CapJitPropertyPlan, path -> CAP_JIT_INTERNAL_READ_PLAN( path, true ) );
 
