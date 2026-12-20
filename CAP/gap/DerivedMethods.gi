@@ -4970,6 +4970,20 @@ AddDerivationToCAP( RadicalDegreeOfMorphism,
 end );
 
 
+# Rows are images of the chosen irreducible basis. In diagram order
+# an endomorphism at the source acts before f and one at the range after f.
+BindGlobal( "CAP_INTERNAL_IRREDUCIBLE_ACTION_MATRICES", function( cat, basis, ends, at_source, coordinates )
+    local action;
+
+    if at_source then
+        action := { e, f } -> PreCompose( cat, e, f );
+    else
+        action := { e, f } -> PreCompose( cat, f, e );
+    fi;
+    return List( ends, e -> List( basis, f ->
+        coordinates( action( e, f ) ) ) );
+end );
+
 # In a Krull-Schmidt category every indecomposable occurs among additive
 # generators up to isomorphism. Two indecomposables are isomorphic exactly
 # when their Hom space is strictly larger than its radical.
@@ -4988,7 +5002,7 @@ BindGlobal( "CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS", function( cat, a, right )
     od;
 
     components := function( x )
-        local basis, ends, selected, rows, f, orbit, new;
+        local basis, ends, selected, rows, matrices, i, new;
 
         if right then
             basis := BasisOfIrreducibleMorphisms( cat, x, a );
@@ -5005,18 +5019,18 @@ BindGlobal( "CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS", function( cat, a, right )
         if Length( ends ) - Length( BasisOfRadicalOfExternalHom( cat, x, x ) ) = 1 then
             return basis;
         fi;
+        matrices := CAP_INTERNAL_IRREDUCIBLE_ACTION_MATRICES( cat, basis, ends, right,
+            f -> CoefficientsOfMorphismModuloRadicalSquare( cat, f ) );
         selected := [ ];
         rows := [ ];
-        for f in basis do
-            if right then
-                orbit := List( ends, e -> PreCompose( cat, e, f ) );
-            else
-                orbit := List( ends, e -> PreCompose( cat, f, e ) );
-            fi;
-            new := Concatenation( rows, List( orbit, g -> CoefficientsOfMorphismModuloRadicalSquare( cat, g ) ) );
-            if IsEmpty( rows ) or RankMat( new ) > RankMat( rows ) then
-                Add( selected, f );
+        for i in [ 1 .. Length( basis ) ] do
+            new := BaseMat( Concatenation( rows, List( matrices, M -> M[i] ) ) );
+            if Length( new ) > Length( rows ) then
+                Add( selected, basis[i] );
                 rows := new;
+                if Length( rows ) = Length( basis ) then
+                    break;
+                fi;
             fi;
         od;
         return selected;
