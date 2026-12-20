@@ -78,7 +78,7 @@ end );
 #####################################
 
 InstallGlobalFunction( "CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING", function ( string, args... )
-    local category, is_ring_element, ring, n, integer, list_of_integers;
+    local category, is_ring_element, ring, n, integer, list_of_integers, datum;
     
     integer := rec( filter := IsInt );
     
@@ -212,7 +212,11 @@ InstallGlobalFunction( "CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING", function ( stri
         if not IsIdenticalObj( category, false ) then
             
             # might be `fail`
-            return ObjectDatumType( category );
+            datum := ObjectDatumType( category );
+            if datum = fail and IsFunction( ValueOption( "CAPDatumFallback" ) ) then
+                return ValueOption( "CAPDatumFallback" )( category, "ObjectDatum" );
+            fi;
+            return datum;
             
         else
             
@@ -225,7 +229,11 @@ InstallGlobalFunction( "CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING", function ( stri
         if not IsIdenticalObj( category, false ) then
             
             # might be `fail`
-            return MorphismDatumType( category );
+            datum := MorphismDatumType( category );
+            if datum = fail and IsFunction( ValueOption( "CAPDatumFallback" ) ) then
+                return ValueOption( "CAPDatumFallback" )( category, "MorphismDatum" );
+            fi;
+            return datum;
             
         else
             
