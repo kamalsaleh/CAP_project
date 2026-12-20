@@ -52,4 +52,16 @@ gap> infer17( "CapJitExamplePair", [ role17( "category", a17 ), o17, role17( "ob
 true
 gap> infer17( "MorphismConstructor", [ role17( "category", f17 ), role17( "object", f17 ), m17, role17( "object", f17 ) ] ) = fail;
 true
+gap> receiver18 := CreateCapCategory( "receiver" );;
+gap> make18 := c -> function( cat, f, g ) return PreCompose( c, f, g ); end;;
+gap> AddPreCompose( receiver18, make18( receiver18 ) );;
+gap> abstract18 := CapJitAbstractCategoryOperation( receiver18, "PreCompose" );;
+gap> abstract18.captures;
+[ 0 ]
+gap> abstract18.tree.data_type.signature[2] = role17( "morphism", abstract18.parameters[1] );
+true
+gap> outside18 := CreateCapCategory( "outside" );;
+gap> AddPreCompose( outside18, make18( receiver18 ) );;
+gap> CapJitAbstractCategoryOperation( outside18, "PreCompose" ) = fail;
+true
 gap> STOP_TEST( "CategoryParameters" );

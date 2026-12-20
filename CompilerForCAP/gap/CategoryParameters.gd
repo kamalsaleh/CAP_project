@@ -25,3 +25,13 @@ DeclareGlobalFunction( "CAP_JIT_INTERNAL_SYMBOLIC_RESULT" );
 #! @Arguments object_datum, morphism_datum
 #! @Returns a record
 DeclareGlobalFunction( "CapJitCategoryParameterWithDataTypes" );
+
+#! @Description
+#! Normalize an installed operation for type analysis. Direct category captures
+#! become extra formal arguments in first-use order. The returned paths are
+#! depths in the UnderlyingCategory chain, starting at zero. Unknown category
+#! captures reject the analysis. Captured non-category values may remain.
+#! @Arguments cat, operation_name
+#! @Returns a record or fail
+DeclareGlobalFunction( "CapJitAbstractCategoryOperation" );
+DeclareGlobalFunction( "CAP_JIT_INTERNAL_ABSTRACT_TYPE" );
