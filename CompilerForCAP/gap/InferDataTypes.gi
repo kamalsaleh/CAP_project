@@ -98,7 +98,7 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_DATA_TYPE_OF_VALUE", function ( val
 end );
 
 InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_INPUT_TYPES", function ( gvar, input_types )
-  local input_filters, info, pos, category, type_signatures, output_type;
+  local input_filters, info, pos, category, type_signatures, output_type, symbolic;
     
     # normalize to the "official" name
     gvar := NameFunction( ValueGlobal( gvar ) );
@@ -107,6 +107,13 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
     fi;
 
     
+    symbolic := First( input_types, t -> CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( t ) <> fail );
+    # The existing list mapper infers its function with the actual element type.
+    if symbolic <> fail and not ( gvar = "List" and Length( input_types ) = 2
+        and input_types[1].filter = IsList and input_types[2].filter = IsFunction ) then
+        return CAP_JIT_INTERNAL_SYMBOLIC_RESULT( gvar, input_types, CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( symbolic ) );
+    fi;
+
     input_filters := List( input_types, type -> type.filter );
     
     if IsCategory( ValueGlobal( gvar ) ) and Length( input_filters ) = 1 then

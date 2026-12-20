@@ -1,0 +1,55 @@
+gap> START_TEST( "CategoryParameters" );
+gap> LoadPackage( "CompilerForCAP", false );;
+gap> role17 := CapJitTypeOverCategoryParameter;;
+gap> a17 := CapJitCategoryParameter();;
+gap> other17 := CapJitCategoryParameter();;
+gap> b17 := CapJitCategoryParameterWithDataTypes(
+> role17( "list_of_objects", a17 ), role17( "list_of_lists_of_morphisms", a17 ) );;
+gap> f17 := CapJitCategoryParameterWithDataTypes(
+> role17( "morphism", b17 ), role17( "morphism", b17 ) );;
+gap> infer17 := CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_INPUT_TYPES;;
+gap> m17 := role17( "morphism", a17 );;
+gap> infer17( "PreCompose", [ m17, role17( "morphism", other17 ) ] ) = fail;
+true
+gap> infer17( "PreCompose", [ role17( "category", other17 ), m17, m17 ] ) = fail;
+true
+gap> infer17( "PreCompose", [ m17, rec( filter := IsCapCategoryMorphism, category := false ) ] ) = fail;
+true
+gap> infer17( "PreCompose", [ m17, m17 ] ) = m17;
+true
+gap> infer17( "DirectSum", [ role17( "list_of_objects", a17 ) ] ) = role17( "object", a17 );
+true
+gap> infer17( "Source", [ m17 ] ) = role17( "object", a17 );
+true
+gap> infer17( "ObjectDatum", [ role17( "object", a17 ) ] ) = fail;
+true
+gap> infer17( "ObjectDatum", [ role17( "category", f17 ), role17( "object", f17 ) ] ) = role17( "morphism", b17 );
+true
+gap> mat17 := infer17( "MorphismDatum", [ role17( "category", b17 ), role17( "morphism", b17 ) ] );;
+gap> idx17 := rec( filter := IsInt );;
+gap> infer17( "[]", [ infer17( "[]", [ mat17, idx17 ] ), idx17 ] ) = m17;
+true
+gap> compose17 := function( cat, inner, x, y )
+> return MorphismConstructor( cat, Source( x ),
+>     PreCompose( inner, MorphismDatum( cat, x ), MorphismDatum( cat, y ) ), Range( y ) );
+> end;;
+gap> tree17 := ENHANCED_SYNTAX_TREE( compose17 );;
+gap> tree17.data_type := rec( filter := IsFunction, signature := [
+> [ role17( "category", f17 ), role17( "category", b17 ),
+> role17( "morphism", f17 ), role17( "morphism", f17 ) ], fail ] );;
+gap> typed17 := CapJitInferredDataTypes( tree17 );;
+gap> typed17.data_type.signature[2] = role17( "morphism", f17 );
+true
+gap> CapJitResolvedOperations( typed17 ).data_type.signature[2] = role17( "morphism", f17 );
+true
+gap> DeclareOperation( "CapJitExamplePair", [ IsCapCategory, IsCapCategoryObject, IsCapCategoryObject ] );;
+gap> CapJitAddTypeSignature( "CapJitExamplePair", [ IsCapCategory, IsCapCategoryObject, IsCapCategoryObject ],
+> function( inputs ) return CapJitDataTypeOfObjectOfCategory( inputs[1].category ); end );
+gap> o17 := role17( "object", a17 );;
+gap> infer17( "CapJitExamplePair", [ role17( "category", a17 ), o17, o17 ] ) = o17;
+true
+gap> infer17( "CapJitExamplePair", [ role17( "category", a17 ), o17, role17( "object", other17 ) ] ) = fail;
+true
+gap> infer17( "MorphismConstructor", [ role17( "category", f17 ), role17( "object", f17 ), m17, role17( "object", f17 ) ] ) = fail;
+true
+gap> STOP_TEST( "CategoryParameters" );

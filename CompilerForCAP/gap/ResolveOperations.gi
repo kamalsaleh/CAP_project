@@ -61,6 +61,9 @@ InstallGlobalFunction( CapJitResolvedOperations, function ( tree )
         
         if tree.type = "EXPR_FUNCCALL" and tree.funcref.type = "EXPR_REF_GVAR" then
             
+            if ForAny( tree.args, a -> IsBound( a.data_type ) and CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( a.data_type ) <> fail ) then
+                return tree;
+            fi;
             operation := ValueGlobal( tree.funcref.gvar );
             
             operation_name := NameFunction( operation );
