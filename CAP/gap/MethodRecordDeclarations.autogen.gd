@@ -279,6 +279,25 @@ DeclareOperation( "AddBasisOfIrreducibleMorphisms",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `BasisOfJacobsonRadicalOfEndomorphismAlgebra`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{BasisOfJacobsonRadicalOfEndomorphismAlgebra}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddBasisOfJacobsonRadicalOfEndomorphismAlgebra",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddBasisOfJacobsonRadicalOfEndomorphismAlgebra",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `BasisOfRadicalLayerOfExternalHom`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -499,6 +518,25 @@ DeclareOperation( "AddCoefficientsOfMorphism",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddCoefficientsOfMorphism",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `CoefficientsOfMorphismInRadicalAdaptedBasis`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{CoefficientsOfMorphismInRadicalAdaptedBasis}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddCoefficientsOfMorphismInRadicalAdaptedBasis",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddCoefficientsOfMorphismInRadicalAdaptedBasis",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -5287,6 +5325,63 @@ DeclareOperation( "AddPushoutFunctorialWithGivenPushouts",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddPushoutFunctorialWithGivenPushouts",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `RadicalAdaptedBasisOfExternalHom`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3 ) \mapsto \mathtt{RadicalAdaptedBasisOfExternalHom}(arg2, arg3)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddRadicalAdaptedBasisOfExternalHom",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddRadicalAdaptedBasisOfExternalHom",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `RadicalDegreeOfMorphism`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{RadicalDegreeOfMorphism}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddRadicalDegreeOfMorphism",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddRadicalDegreeOfMorphism",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `RadicalLayersOfExternalHom`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3 ) \mapsto \mathtt{RadicalLayersOfExternalHom}(arg2, arg3)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddRadicalLayersOfExternalHom",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddRadicalLayersOfExternalHom",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 

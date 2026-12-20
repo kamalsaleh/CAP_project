@@ -1572,6 +1572,43 @@ DeclareOperation( "BasisOfRadicalOfExternalHom",
 DeclareProperty( "IsInRadical", IsCapCategoryMorphism );
 
 #! @Description
+#! Return a basis of the Jacobson radical of the endomorphism algebra of <A>a</A>.
+#! @Arguments a
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfJacobsonRadicalOfEndomorphismAlgebra",
+                  [ IsCapCategoryObject ] );
+
+#! @Description
+#! Return ordered bases of successive radical layers, starting at degree zero.
+#! Retain empty intermediate layers and omit trailing empty layers.
+#! @Arguments a, b
+#! @Returns a list of lists of morphisms
+DeclareOperation( "RadicalLayersOfExternalHom",
+                  [ IsCapCategoryObject, IsCapCategoryObject ] );
+
+#! @Description
+#! Concatenate the chosen radical layers in increasing degree.
+#! @Arguments a, b
+#! @Returns a list of morphisms
+DeclareOperation( "RadicalAdaptedBasisOfExternalHom",
+                  [ IsCapCategoryObject, IsCapCategoryObject ] );
+
+#! @Description
+#! Return coordinates in <C>RadicalAdaptedBasisOfExternalHom</C>.
+#! @Arguments f
+#! @Returns a list of scalars
+DeclareOperation( "CoefficientsOfMorphismInRadicalAdaptedBasis",
+                  [ IsCapCategoryMorphism ] );
+
+#! @Description
+#! Return the largest exponent $n$ such that <A>f</A> belongs to $J^n$,
+#! or infinity for the zero morphism.
+#! @Arguments f
+#! @Returns a nonnegative integer or infinity
+DeclareOperation( "RadicalDegreeOfMorphism",
+                  [ IsCapCategoryMorphism ] );
+
+#! @Description
 #! Return ordered representatives of a basis of $J^n(a,b)/J^{n+1}(a,b)$
 #! for nonnegative <A>n</A>. Here $J^0$ is the full external Hom.
 #! The generic derivation puts the identity first for a nonzero object in

@@ -378,6 +378,31 @@ InstallMethod( AddBasisOfIrreducibleMorphisms,
     )
 );
 
+## BasisOfJacobsonRadicalOfEndomorphismAlgebra
+InstallMethod( AddBasisOfJacobsonRadicalOfEndomorphismAlgebra,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfJacobsonRadicalOfEndomorphismAlgebra", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfJacobsonRadicalOfEndomorphismAlgebra,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfJacobsonRadicalOfEndomorphismAlgebra", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfRadicalLayerOfExternalHom
 InstallMethod( AddBasisOfRadicalLayerOfExternalHom,
                [ IsCapCategory, IsFunction ],
@@ -719,6 +744,31 @@ InstallMethod( AddCoefficientsOfMorphism,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "CoefficientsOfMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## CoefficientsOfMorphismInRadicalAdaptedBasis
+InstallMethod( AddCoefficientsOfMorphismInRadicalAdaptedBasis,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CoefficientsOfMorphismInRadicalAdaptedBasis", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCoefficientsOfMorphismInRadicalAdaptedBasis,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CoefficientsOfMorphismInRadicalAdaptedBasis", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -8038,6 +8088,81 @@ AddDerivationToCAP( PushoutFunctorial,
     return PushoutFunctorialWithGivenPushouts( cat, Pushout( cat, morphisms ), morphisms, L, morphismsp, Pushout( cat, morphismsp ) );
     
 end : is_with_given_derivation := true );
+
+## RadicalAdaptedBasisOfExternalHom
+InstallMethod( AddRadicalAdaptedBasisOfExternalHom,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "RadicalAdaptedBasisOfExternalHom", category, func, -1 );
+    
+end );
+
+InstallMethod( AddRadicalAdaptedBasisOfExternalHom,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "RadicalAdaptedBasisOfExternalHom", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## RadicalDegreeOfMorphism
+InstallMethod( AddRadicalDegreeOfMorphism,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "RadicalDegreeOfMorphism", category, func, -1 );
+    
+end );
+
+InstallMethod( AddRadicalDegreeOfMorphism,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "RadicalDegreeOfMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## RadicalLayersOfExternalHom
+InstallMethod( AddRadicalLayersOfExternalHom,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "RadicalLayersOfExternalHom", category, func, -1 );
+    
+end );
+
+InstallMethod( AddRadicalLayersOfExternalHom,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "RadicalLayersOfExternalHom", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
 
 ## RadicalNilpotencyCertificate
 InstallMethod( AddRadicalNilpotencyCertificate,

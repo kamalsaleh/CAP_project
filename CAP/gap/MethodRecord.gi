@@ -4250,6 +4250,40 @@ IsInRadical := rec(
   dual_operation := "IsInRadical",
 ),
 
+BasisOfJacobsonRadicalOfEndomorphismAlgebra := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "BasisOfJacobsonRadicalOfEndomorphismAlgebra",
+),
+
+RadicalLayersOfExternalHom := rec(
+  filter_list := [ "category", "object", "object" ],
+  return_type := "list_of_lists_of_morphisms",
+  dual_arguments_reversed := true,
+  dual_postprocessor_func_string := "rows -> List( rows, row -> List( row, f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
+  dual_operation := "RadicalLayersOfExternalHom",
+),
+
+RadicalAdaptedBasisOfExternalHom := rec(
+  filter_list := [ "category", "object", "object" ],
+  return_type := "list_of_morphisms",
+  dual_arguments_reversed := true,
+  dual_operation := "RadicalAdaptedBasisOfExternalHom",
+),
+
+CoefficientsOfMorphismInRadicalAdaptedBasis := rec(
+  filter_list := [ "category", "morphism" ],
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_postprocessor_func := IdFunc,
+  dual_operation := "CoefficientsOfMorphismInRadicalAdaptedBasis",
+),
+
+RadicalDegreeOfMorphism := rec(
+  filter_list := [ "category", "morphism" ],
+  return_type := "nonneg_integer_or_infinity",
+  dual_operation := "RadicalDegreeOfMorphism",
+),
+
 BasisOfRadicalLayerOfExternalHom := rec(
   filter_list := [ "category", "object", "object", "integer" ],
   pre_function := function( cat, a, b, n )

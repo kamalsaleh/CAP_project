@@ -4528,15 +4528,39 @@ BindGlobal( "CAP_INTERNAL_RADICAL_FIELD", function( cat )
 end );
 
 ##
+AddDerivationToCAP( BasisOfJacobsonRadicalOfEndomorphismAlgebra,
+                    "Evaluate the radical of the regular representation at the identity",
+                    [ [ BasisOfExternalHom, 1 ], [ PreCompose, 4 ], [ CoefficientsOfMorphism, 2 ],
+                      [ IdentityMorphism, 1 ], [ LinearCombinationOfMorphisms, 2 ] ],
+  function( cat, a )
+    local basis, field, coords, matrices, algebra, unit;
+
+    basis := BasisOfExternalHom( cat, a, a );
+    if Length( basis ) <= 1 then
+        return [ ];
+    fi;
+    field := CAP_INTERNAL_RADICAL_FIELD( cat );
+    coords := f -> List( CoefficientsOfMorphism( cat, f ), c -> One( field ) * c );
+    matrices := List( basis, f -> List( basis, g -> coords( PreCompose( cat, g, f ) ) ) );
+    algebra := AlgebraWithOne( field, matrices, "basis" );
+    unit := coords( IdentityMorphism( cat, a ) );
+    return List( Basis( RadicalOfAlgebra( algebra ) ),
+        m -> LinearCombinationOfMorphisms( cat, a, unit * m, basis, a ) );
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+##
 AddDerivationToCAP( BasisOfRadicalOfExternalHom,
                     "Pull back the Jacobson radical along composition with reverse morphisms",
-                    [ [ BasisOfExternalHom, 3 ], [ CoefficientsOfMorphism, 2 ],
-                      [ PreCompose, 8 ], [ IdentityMorphism, 1 ], [ IsEqualForObjects, 1 ],
-                      [ LinearCombinationOfMorphisms, 2 ] ],
-
+                    [ [ BasisOfJacobsonRadicalOfEndomorphismAlgebra, 2 ],
+                      [ BasisOfExternalHom, 3 ], [ CoefficientsOfMorphism, 2 ],
+                      [ PreCompose, 4 ], [ IsEqualForObjects, 1 ], [ LinearCombinationOfMorphisms, 2 ] ],
   function( cat, a, b )
-    local basis, reverse, field, coords, endos, matrices, algebra, unit, rows, tests, constraints;
+    local basis, reverse, field, coords, rows, tests, constraints;
 
+    if IsEqualForObjects( cat, a, b ) then
+        return BasisOfJacobsonRadicalOfEndomorphismAlgebra( cat, a );
+    fi;
     basis := BasisOfExternalHom( cat, a, b );
     if IsEmpty( basis ) then
         return [ ];
@@ -4548,28 +4572,15 @@ AddDerivationToCAP( BasisOfRadicalOfExternalHom,
 
     field := CAP_INTERNAL_RADICAL_FIELD( cat );
     coords := f -> List( CoefficientsOfMorphism( cat, f ), c -> One( field ) * c );
-    endos := BasisOfExternalHom( cat, a, a );
-    rows := [ ];
-    if Length( endos ) > 1 then
-        matrices := List( endos, f -> List( endos, g -> coords( PreCompose( cat, g, f ) ) ) );
-        algebra := AlgebraWithOne( field, matrices, "basis" );
-        unit := coords( IdentityMorphism( cat, a ) );
-        rows := List( Basis( RadicalOfAlgebra( algebra ) ), m -> unit * m );
+    rows := List( BasisOfJacobsonRadicalOfEndomorphismAlgebra( cat, a ), coords );
+    if IsEmpty( rows ) then
+        tests := IdentityMat( Length( BasisOfExternalHom( cat, a, a ) ), field );
+    else
+        tests := NullspaceMat( TransposedMat( rows ) );
     fi;
-
-    if not IsEqualForObjects( cat, a, b ) then
-        # The annihilator tests membership in the radical of End(a).
-        if IsEmpty( rows ) then
-            tests := IdentityMat( Length( endos ), field );
-        else
-            tests := NullspaceMat( TransposedMat( rows ) );
-        fi;
-        constraints := List( basis, f -> Concatenation( List( reverse,
-            g -> tests * coords( PreCompose( cat, f, g ) ) ) ) );
-        rows := NullspaceMat( constraints );
-    fi;
-
-    return List( rows, row -> LinearCombinationOfMorphisms( cat, a, row, basis, b ) );
+    constraints := List( basis, f -> Concatenation( List( reverse,
+        g -> tests * coords( PreCompose( cat, f, g ) ) ) ) );
+    return List( NullspaceMat( constraints ), row -> LinearCombinationOfMorphisms( cat, a, row, basis, b ) );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
@@ -4741,6 +4752,43 @@ CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
     CAP_INTERNAL_RADICAL_COORDINATES := [ [ "CoefficientsOfMorphism", 3 ], [ "IsZeroForMorphisms", 1 ] ],
 ) );
 
+# Restrict the radical of End(a + b) to the (a,b) corner. This also
+# works with a supplied endomorphism radical and no linear combinations.
+# Weight the larger endomorphism algebra cubically in the two summands.
+BindGlobal( "CAP_INTERNAL_RADICAL_CORNER", function( cat, a, b )
+    local pair, sum, inc, proj, radical;
+
+    pair := [ a, b ];
+    sum := DirectSum( cat, pair );
+    radical := BasisOfJacobsonRadicalOfEndomorphismAlgebra( cat, sum );
+    if IsEmpty( radical ) then
+        return [ ];
+    fi;
+    inc := InjectionOfCofactorOfDirectSumWithGivenDirectSum( cat, pair, 1, sum );
+    proj := ProjectionInFactorOfDirectSumWithGivenDirectSum( cat, pair, 2, sum );
+    return CAP_INTERNAL_RADICAL_COMPLEMENT( cat, [ ], List( radical,
+        f -> PreCompose( cat, PreCompose( cat, inc, f ), proj ) ) );
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_RADICAL_CORNER := [
+        [ "DirectSum", 1 ], [ "BasisOfJacobsonRadicalOfEndomorphismAlgebra", 8 ],
+        [ "InjectionOfCofactorOfDirectSumWithGivenDirectSum", 1 ],
+        [ "ProjectionInFactorOfDirectSumWithGivenDirectSum", 1 ],
+        [ "CoefficientsOfMorphism", 2 ], [ "PreCompose", 2 ] ],
+) );
+
+##
+AddDerivationToCAP( BasisOfRadicalOfExternalHom,
+                    "Project the Jacobson radical of the direct sum onto a corner",
+                    [ [ DirectSum, 1 ], [ BasisOfJacobsonRadicalOfEndomorphismAlgebra, 8 ],
+                      [ InjectionOfCofactorOfDirectSumWithGivenDirectSum, 1 ],
+                      [ ProjectionInFactorOfDirectSumWithGivenDirectSum, 1 ],
+                      [ CoefficientsOfMorphism, 2 ], [ PreCompose, 2 ] ],
+  function( cat, a, b )
+    return CAP_INTERNAL_RADICAL_CORNER( cat, a, b );
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
 ##
 AddDerivationToCAP( BasisOfIrreducibleMorphisms,
                     "Extend a basis of the radical square by radical morphisms",
@@ -4814,6 +4862,113 @@ AddDerivationToCAP( CoefficientsOfMorphismModuloNextRadicalPower,
         BasisOfRadicalPowerOfExternalHom( cat, a, b, n + 1 ), "expected a morphism in the given radical power" );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+# A finite generating family ensures nilpotence. A single Hom can have
+# equal consecutive powers even while the global radical strictly descends.
+BindGlobal( "CAP_INTERNAL_ADAPTED_LAYERS", function( cat, a, b, generators )
+    local layers, n, bound;
+
+    # The radical filtration of Hom(a, generators) strictly descends until zero.
+    bound := Sum( generators, g -> Length( BasisOfExternalHom( cat, a, g ) ) );
+
+    layers := [ ];
+    n := 0;
+    while not IsEmpty( BasisOfRadicalPowerOfExternalHom( cat, a, b, n ) ) do
+        if n > bound then
+            Error( "radical powers exceed the dimension bound for the generating family" );
+        fi;
+        Add( layers, BasisOfRadicalLayerOfExternalHom( cat, a, b, n ) );
+        n := n + 1;
+    od;
+    return layers;
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_ADAPTED_LAYERS := [ [ "BasisOfExternalHom", 2 ],
+        [ "BasisOfRadicalPowerOfExternalHom", 1 ], [ "BasisOfRadicalLayerOfExternalHom", 1 ] ],
+) );
+
+##
+AddDerivationToCAP( RadicalLayersOfExternalHom,
+                    "Collect the radical layers in a Hom-finite category with finite additive generators",
+                    [ [ AdditiveGenerators, 1 ], [ BasisOfExternalHom, 2 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
+                      [ BasisOfRadicalLayerOfExternalHom, 1 ] ],
+  function( cat, a, b )
+    return CAP_INTERNAL_ADAPTED_LAYERS( cat, a, b, AdditiveGenerators( cat ) );
+end : CategoryFilter := IsHomFiniteLinearCategory );
+
+##
+AddDerivationToCAP( RadicalLayersOfExternalHom,
+                    "Collect the radical layers in a Hom-finite category with finitely many objects",
+                    [ [ SetOfObjectsOfCategory, 1 ], [ BasisOfExternalHom, 2 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
+                      [ BasisOfRadicalLayerOfExternalHom, 1 ] ],
+  function( cat, a, b )
+    return CAP_INTERNAL_ADAPTED_LAYERS( cat, a, b, SetOfObjectsOfCategory( cat ) );
+end : CategoryFilter := IsHomFiniteLinearCategory );
+
+##
+AddDerivationToCAP( RadicalAdaptedBasisOfExternalHom,
+                    "Concatenate radical layers in increasing degree",
+                    [ [ RadicalLayersOfExternalHom, 1 ] ],
+  function( cat, a, b )
+    return Concatenation( RadicalLayersOfExternalHom( cat, a, b ) );
+end );
+
+# Bulk clients can retain this converter for the lifetime of a table,
+# even when the category deliberately disables operation caching.
+BindGlobal( "CAP_INTERNAL_RADICAL_BASIS_CONVERTER", function( cat, basis )
+    local inverse;
+
+    if IsEmpty( basis ) then
+        return f -> [ ];
+    fi;
+    inverse := List( basis, g -> CoefficientsOfMorphism( cat, g ) )^-1;
+    return f -> CoefficientsOfMorphism( cat, f ) * inverse;
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_RADICAL_BASIS_CONVERTER := [ [ "CoefficientsOfMorphism", 3 ] ],
+) );
+
+##
+AddDerivationToCAP( CoefficientsOfMorphismInRadicalAdaptedBasis,
+                    "Invert the radical-adapted change of basis once per Hom",
+                    [ [ RadicalAdaptedBasisOfExternalHom, 1 ], [ CoefficientsOfMorphism, 3 ] ],
+  function( cat, f )
+    local a, b, cache, hit, convert;
+
+    a := Source( f );
+    b := Range( f );
+    cache := GET_METHOD_CACHE( cat, "RadicalAdaptedBasisInverse", 2 );
+    hit := CacheValue( cache, [ a, b ] );
+    if not IsEmpty( hit ) then
+        return hit[1]( f );
+    fi;
+    convert := CAP_INTERNAL_RADICAL_BASIS_CONVERTER( cat, RadicalAdaptedBasisOfExternalHom( cat, a, b ) );
+    SetCacheValue( cache, [ a, b ], convert );
+    return convert( f );
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+##
+AddDerivationToCAP( RadicalDegreeOfMorphism,
+                    "Find the first nonzero block of radical-adapted coordinates",
+                    [ [ CoefficientsOfMorphismInRadicalAdaptedBasis, 1 ], [ RadicalLayersOfExternalHom, 1 ] ],
+  function( cat, f )
+    local pos, layers, i;
+
+    pos := PositionProperty( CoefficientsOfMorphismInRadicalAdaptedBasis( cat, f ), c -> not IsZero( c ) );
+    if pos = fail then
+        return infinity;
+    fi;
+    layers := RadicalLayersOfExternalHom( cat, Source( f ), Range( f ) );
+    for i in [ 1 .. Length( layers ) ] do
+        if pos <= Length( layers[i] ) then
+            return i - 1;
+        fi;
+        pos := pos - Length( layers[i] );
+    od;
+    Error( "inconsistent radical layer dimensions" );
+end );
+
 
 # In a Krull-Schmidt category every indecomposable occurs among additive
 # generators up to isomorphism. Two indecomposables are isomorphic exactly
