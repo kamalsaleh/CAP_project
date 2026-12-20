@@ -49,4 +49,18 @@ gap> ForAny( math112.implications, r -> Length( r.premises ) > 1 and "IsPreAbeli
 true
 gap> math112.testers[Position( math112.properties, "IsAbelianCategory" )];
 "HasIsAbelianCategory"
+gap> path113 := Filename( DirectoryTemporary(), "constructor.gi" );;
+gap> PrintTo( path113, "FunctionWithNamedArguments( rec(), function(opts,base) local c; c:=CreateCapCategory(\"test\"); SetUnderlyingCategory(c,base); SetIsAdditiveCategory(c,true); if HasIsAbelianCategory(base) then SetIsAbelianCategory(c,IsAbelianCategory(base)); else SetIsFiniteCategory(c,false); fi; return c; end );" );;
+gap> missing113 := not IsBoundGlobal( "SetUnderlyingCategory" );;
+gap> if missing113 then BindGlobal( "SetUnderlyingCategory", ReturnFail ); fi;
+gap> assignments113 := CapJitPropertyPlan( path113 );;
+gap> if missing113 then MakeReadWriteGlobal( "SetUnderlyingCategory" ); UnbindGlobal( "SetUnderlyingCategory" ); fi;
+gap> List( assignments113, a -> a.property ) = [ "IsAdditiveCategory", "IsAbelianCategory", "IsFiniteCategory" ];
+true
+gap> assignments113[1].value and IsEmpty( assignments113[1].guard.args );
+true
+gap> assignments113[2].value = rec( kind := "query", query := "IsAbelianCategory", target := rec( kind := "base" ) );
+true
+gap> assignments113[3].guard.args[1] = rec( kind := "not", arg := assignments113[2].guard.args[1] ) and not assignments113[3].value;
+true
 gap> STOP_TEST( "InstallationPlans" );

@@ -110,8 +110,9 @@ InstallGlobalFunction( CAP_JIT_INTERNAL_PLAN_EXPRESSION, function ( x, env )
     return rec( kind := "unknown", reason := x.type );
 end );
 
-InstallGlobalFunction( CapJitInstallationPlan, function ( path )
-    local call, seq, expr, top, defs, roots, scan, rows, valid, self, install, block, item;
+BindGlobal( "CAP_JIT_INTERNAL_READ_PLAN", function ( path, properties )
+    local call, seq, expr, top, defs, roots, scan, rows, valid, self, install, block, item, vocabulary, initial;
+    vocabulary := Set( Filtered( Concatenation( CAP_INTERNAL_CATEGORICAL_PROPERTIES_LIST ), x -> x <> fail ) );
     call := CAP_JIT_INTERNAL_PLAN_CALL;
     seq := CAP_JIT_INTERNAL_PLAN_SEQUENCE;
     expr := CAP_JIT_INTERNAL_PLAN_EXPRESSION;
@@ -130,7 +131,8 @@ InstallGlobalFunction( CapJitInstallationPlan, function ( path )
                     if k.type = "STAT_ASS_LVAR" and call( k.rhs ) = "CreateCapCategory" then
                         slot := rec( type := "EXPR_REF_LVAR", lvar := k.lvar );
                         if ForAny( body, s -> call( s ) = "SetUnderlyingCategory" and s.args[1] = slot ) then
-                            Add( roots, Filtered( body, s -> call( s ) <> "" and s.args = [ slot ] ) );
+                            Add( roots, rec( fn := Last( x.args ), slot := slot,
+                                calls := Filtered( body, s -> call( s ) <> "" and s.args = [ slot ] ) ) );
                         fi;
                     fi;
                 od;
@@ -149,7 +151,9 @@ InstallGlobalFunction( CapJitInstallationPlan, function ( path )
         for s in seq( body ) do
             name := call( s );
             if s.type = "STAT_ASS_LVAR" then
-                if s.rhs.type = "EXPR_FUNC" then
+                if properties and call( s.rhs ) = "CreateCapCategory" and IsEmpty( route ) and s.lvar = roots[1].slot.lvar then
+                    env[s.lvar] := self;
+                elif s.rhs.type = "EXPR_FUNC" then
                     env[s.lvar] := rec( helper := s.rhs );
                 else
                     env[s.lvar] := expr( s.rhs, env );
@@ -186,7 +190,13 @@ InstallGlobalFunction( CapJitInstallationPlan, function ( path )
                 if IsBound( defs.(name) ) and Length( s.args ) = 1 then
                     if name in route then valid := false; return; fi;
                     block( defs.(name).stats, [ self ], guards, Concatenation( route, [ name ] ) );
-                elif StartsWith( name, "Add" ) and Length( name ) > 3 then
+                elif properties and StartsWith( name, "SetIs" ) and Length( s.args ) = 2 then
+                    op := name{[ 4 .. Length( name ) ]};
+                    if op in vocabulary then
+                        Add( rows, rec( property := op, value := expr( s.args[2], env ),
+                            guard := rec( kind := "all", args := guards ) ) );
+                    fi;
+                elif not properties and StartsWith( name, "Add" ) and Length( name ) > 3 then
                     op := name{[ 4 .. Length( name ) ]};
                     if not IsBound( CAP_INTERNAL_METHOD_NAME_RECORD.(op) ) then continue; fi;
                     if not Length( s.args ) in [ 2, 3 ] then valid := false; return; fi;
@@ -201,13 +211,30 @@ InstallGlobalFunction( CapJitInstallationPlan, function ( path )
             fi;
         od;
     end;
-    for item in roots[1] do
+    if properties then
+        initial := [];
+        for item in seq( roots[1].fn.stats ) do
+            if call( item ) = "SetUnderlyingCategory" and item.args[1] = roots[1].slot
+               and item.args[2].type = "EXPR_REF_LVAR" and item.args[2].lvar <= roots[1].fn.narg then
+                initial[item.args[2].lvar] := rec( kind := "base" );
+            fi;
+        od;
+        if Length( PositionsBound( initial ) ) <> 1 then return fail; fi;
+        block( roots[1].fn.stats, initial, [], [] );
+        if not valid then return fail; fi;
+        return rows;
+    fi;
+    for item in roots[1].calls do
         install := call( item );
         if IsBound( defs.(install) ) then block( defs.(install).stats, [ self ], [], [ install ] ); fi;
     od;
     if not valid or IsEmpty( rows ) then return fail; fi;
     return rows;
 end );
+
+InstallGlobalFunction( CapJitInstallationPlan, path -> CAP_JIT_INTERNAL_READ_PLAN( path, false ) );
+
+InstallGlobalFunction( CapJitPropertyPlan, path -> CAP_JIT_INTERNAL_READ_PLAN( path, true ) );
 
 InstallGlobalFunction( CapJitEvaluateInstallationGuard, function ( condition, receiver, base )
     local evaluate, answer;

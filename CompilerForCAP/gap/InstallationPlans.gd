@@ -38,3 +38,12 @@ DeclareGlobalFunction( "CapJitDerivationPlan" );
 #! It does not cover arbitrary conditional methods or negative implications.
 #! @Returns a record
 DeclareGlobalFunction( "CapJitMathematicalPlan" );
+
+#! @Description
+#! Extract ordered, guarded assignments to registered categorical properties
+#! from a single named-argument constructor and its local installer functions.
+#! Assumes valid constructor inputs. Only direct setters and one-argument
+#! installer calls on the receiver are tracked. Reject unknown expressions.
+#! @Arguments path
+#! @Returns a list of records or fail
+DeclareGlobalFunction( "CapJitPropertyPlan" );
