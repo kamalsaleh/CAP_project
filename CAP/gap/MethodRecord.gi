@@ -4934,6 +4934,146 @@ BasisOfExt := rec(
   dual_postprocessor_func_string := "rows -> List( rows, row -> List( Reversed( row ), f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
 ),
 
+ProjectiveRepresentativeOfExtension := rec(
+  filter_list := [ "category", "object", "object", "integer", "list_of_morphisms" ],
+  return_type := "morphism",
+  dual_operation := "InjectiveRepresentativeOfExtension",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, List( Reversed( v ), f -> MorphismDatum( cat, f ) ) );
+  end,
+),
+
+ProjectiveRepresentativeFromExtCoefficients := rec(
+  filter_list := [ "category", "object", "object", "integer", "list_of_elements_of_commutative_semiring_of_linear_structure" ],
+  return_type := "morphism",
+  dual_operation := "InjectiveRepresentativeFromExtCoefficients",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, v );
+  end,
+),
+
+ExtCoefficientsOfProjectiveRepresentative := rec(
+  filter_list := [ "category", "object", "object", "integer", "morphism" ],
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_operation := "ExtCoefficientsOfInjectiveRepresentative",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, MorphismDatum( cat, v ) );
+  end,
+  dual_postprocessor_func := IdFunc,
+),
+
+InjectiveRepresentativeOfExtension := rec(
+  filter_list := [ "category", "object", "object", "integer", "list_of_morphisms" ],
+  return_type := "morphism",
+  dual_operation := "ProjectiveRepresentativeOfExtension",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, List( Reversed( v ), f -> MorphismDatum( cat, f ) ) );
+  end,
+),
+
+InjectiveRepresentativeFromExtCoefficients := rec(
+  filter_list := [ "category", "object", "object", "integer", "list_of_elements_of_commutative_semiring_of_linear_structure" ],
+  return_type := "morphism",
+  dual_operation := "ProjectiveRepresentativeFromExtCoefficients",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, v );
+  end,
+),
+
+ExtCoefficientsOfInjectiveRepresentative := rec(
+  filter_list := [ "category", "object", "object", "integer", "morphism" ],
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_operation := "ExtCoefficientsOfProjectiveRepresentative",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, MorphismDatum( cat, v ) );
+  end,
+  dual_postprocessor_func := IdFunc,
+),
+
+CoefficientsOfExtension := rec(
+  filter_list := [ "category", "object", "object", "integer", "list_of_morphisms" ],
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_operation := "CoefficientsOfExtension",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, List( Reversed( v ), f -> MorphismDatum( cat, f ) ) );
+  end,
+  dual_postprocessor_func := IdFunc,
+),
+
+ExtensionFromCoefficients := rec(
+  filter_list := [ "category", "object", "object", "integer", "list_of_elements_of_commutative_semiring_of_linear_structure" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "ExtensionFromCoefficients",
+  pre_function := function( cat, a, b, n, v )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n, v )
+      return NTuple( 5, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n, v );
+  end,
+  dual_postprocessor_func_string := "seq -> List( Reversed( seq ), f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
+),
+
+YonedaProduct := rec(
+  filter_list := [ "category", "list_of_objects", "integer", "integer", "list_of_elements_of_commutative_semiring_of_linear_structure", "list_of_elements_of_commutative_semiring_of_linear_structure" ],
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_operation := "YonedaProduct",
+  pre_function := function( cat, objects, m, n, alpha, beta )
+      if Length( objects ) <> 3 or m < 0 or n < 0 then
+          return [ false, "expected three objects and nonnegative extension degrees" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, objects, m, n, alpha, beta )
+      return NTuple( 6, OppositeCategory( cat ), List( Reversed( objects ), x -> ObjectDatum( cat, x ) ), n, m, beta, alpha );
+  end,
+  dual_postprocessor_func := IdFunc,
+),
+
 BasisOfExtOne := rec(
   filter_list := [ "category", "object", "object" ],
   return_type := "list_of_lists_of_morphisms",

@@ -3231,19 +3231,9 @@ AddDerivationToCAP( DimensionOfExt,
     return Length( BasisOfExtByProjectives( cat, M, N, n ) );
 end : CategoryFilter := IsAbelianCategory );
 
-##
-AddDerivationToCAP( BasisOfExt,
-    "Splice a pushout into the projective resolution",
-    [ [ BasisOfExtByProjectives, 1 ],
-      [ ProjectiveResolutionStep, 2 ],
-      [ InjectionOfCofactorOfPushout, 2 ],
-      [ UniversalMorphismFromPushout, 2 ],
-      [ ZeroMorphism, 2 ],
-      [ PreCompose, 4 ] ],
-  function( cat, M, N, n )
-    local reps, steps, i, d, extension;
+BindGlobal( "CAP_INTERNAL_PROJECTIVE_EXTENSIONS", function( cat, M, N, n, reps )
+    local steps, i, d, extension;
 
-    reps := BasisOfExtByProjectives( cat, M, N, n );
     if n = 0 or IsEmpty( reps ) then
         return List( reps, f -> [ f ] );
     fi;
@@ -3267,6 +3257,28 @@ AddDerivationToCAP( BasisOfExt,
         return Concatenation( maps, [ b ] );
     end;
     return List( reps, extension );
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_PROJECTIVE_EXTENSIONS := [
+        [ "ProjectiveResolutionStep", 2 ],
+        [ "InjectionOfCofactorOfPushout", 2 ],
+        [ "UniversalMorphismFromPushout", 2 ],
+        [ "ZeroMorphism", 2 ],
+        [ "PreCompose", 4 ] ],
+) );
+
+##
+AddDerivationToCAP( BasisOfExt,
+    "Splice a pushout into the projective resolution",
+    [ [ BasisOfExtByProjectives, 1 ],
+      [ ProjectiveResolutionStep, 2 ],
+      [ InjectionOfCofactorOfPushout, 2 ],
+      [ UniversalMorphismFromPushout, 2 ],
+      [ ZeroMorphism, 2 ],
+      [ PreCompose, 4 ] ],
+  function( cat, M, N, n )
+    return CAP_INTERNAL_PROJECTIVE_EXTENSIONS( cat, M, N, n, BasisOfExtByProjectives( cat, M, N, n ) );
 end : CategoryFilter := IsAbelianCategory );
 
 ##
@@ -3343,19 +3355,9 @@ AddDerivationToCAP( DimensionOfExt,
     return Length( BasisOfExtByInjectives( cat, M, N, n ) );
 end : CategoryFilter := IsAbelianCategory );
 
-##
-AddDerivationToCAP( BasisOfExt,
-    "Splice a pullback into the injective resolution",
-    [ [ BasisOfExtByInjectives, 1 ],
-      [ InjectiveResolutionStep, 2 ],
-      [ UniversalMorphismIntoFiberProduct, 2 ],
-      [ ZeroMorphism, 2 ],
-      [ ProjectionInFactorOfFiberProduct, 2 ],
-      [ PreCompose, 4 ] ],
-  function( cat, M, N, n )
-    local reps, steps, i, d, extension;
+BindGlobal( "CAP_INTERNAL_INJECTIVE_EXTENSIONS", function( cat, M, N, n, reps )
+    local steps, i, d, extension;
 
-    reps := BasisOfExtByInjectives( cat, M, N, n );
     if n = 0 or IsEmpty( reps ) then
         return List( reps, f -> [ f ] );
     fi;
@@ -3379,6 +3381,28 @@ AddDerivationToCAP( BasisOfExt,
         return Reversed( Concatenation( maps, [ a ] ) );
     end;
     return List( reps, extension );
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_INJECTIVE_EXTENSIONS := [
+        [ "InjectiveResolutionStep", 2 ],
+        [ "UniversalMorphismIntoFiberProduct", 2 ],
+        [ "ZeroMorphism", 2 ],
+        [ "ProjectionInFactorOfFiberProduct", 2 ],
+        [ "PreCompose", 4 ] ],
+) );
+
+##
+AddDerivationToCAP( BasisOfExt,
+    "Splice a pullback into the injective resolution",
+    [ [ BasisOfExtByInjectives, 1 ],
+      [ InjectiveResolutionStep, 2 ],
+      [ UniversalMorphismIntoFiberProduct, 2 ],
+      [ ZeroMorphism, 2 ],
+      [ ProjectionInFactorOfFiberProduct, 2 ],
+      [ PreCompose, 4 ] ],
+  function( cat, M, N, n )
+    return CAP_INTERNAL_INJECTIVE_EXTENSIONS( cat, M, N, n, BasisOfExtByInjectives( cat, M, N, n ) );
 end : CategoryFilter := IsAbelianCategory );
 
 ##
@@ -3387,6 +3411,308 @@ AddDerivationToCAP( BasisOfExtOne,
     [ [ BasisOfExt, 1 ] ],
   function( cat, M, N )
     return BasisOfExt( cat, M, N, 1 );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( ProjectiveRepresentativeOfExtension,
+    "Compare an exact sequence with a projective resolution",
+    [ [ IsEqualForObjects, 4 ],
+      [ IdentityMorphism, 1 ],
+      [ ProjectiveResolutionStep, 2 ],
+      [ PreCompose, 6 ],
+      [ IsZeroForMorphisms, 2 ],
+      [ IsEpimorphism, 4 ],
+      [ IsMonomorphism, 1 ],
+      [ ProjectiveLift, 2 ],
+      [ KernelEmbedding, 2 ],
+      [ LiftAlongMonomorphism, 8 ] ],
+  function( cat, X, Y, n, seq )
+    local f, q, i, d, lift, h, u;
+
+    if Length( seq ) <> n+1 then
+        Error( "expected n+1 maps" );
+    fi;
+    if n = 0 then
+        if not IsEqualForObjects( cat, Source( seq[1] ), X ) or not IsEqualForObjects( cat, Range( seq[1] ), Y ) then
+            Error( "expected a map from X to Y" );
+        fi;
+        return seq[1];
+    fi;
+    if not IsEqualForObjects( cat, Source( seq[1] ), Y ) or not IsEqualForObjects( cat, Range( Last( seq ) ), X ) then
+        Error( "expected an extension of X by Y" );
+    fi;
+    f := IdentityMorphism( cat, X );
+    q := Last( seq );
+    if not IsMonomorphism( cat, seq[1] ) then
+        Error( "the first map must be monic" );
+    fi;
+    for i in [ n, n-1 .. 1 ] do
+        if not IsEpimorphism( cat, q ) or not IsZeroForMorphisms( cat, PreCompose( cat, seq[i], q ) ) then
+            Error( "expected an exact extension" );
+        fi;
+        d := ProjectiveResolutionStep( cat, Source( f ) );
+        lift := ProjectiveLift( cat, PreCompose( cat, d[2], f ), q );
+        h := PreCompose( cat, d[1], lift );
+        u := KernelEmbedding( cat, q );
+        if i = 1 then
+            if not IsEpimorphism( cat, LiftAlongMonomorphism( cat, u, seq[1] ) ) then
+                Error( "expected exactness at the first middle object" );
+            fi;
+            return LiftAlongMonomorphism( cat, seq[1], h );
+        fi;
+        f := LiftAlongMonomorphism( cat, u, h );
+        q := LiftAlongMonomorphism( cat, u, seq[i] );
+    od;
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( ProjectiveRepresentativeFromExtCoefficients,
+    "Combine representatives of the common extension basis",
+    [ [ BasisOfExt, 1 ],
+      [ ProjectiveRepresentativeOfExtension, 2 ],
+      [ SyzygyObject, 2 ],
+      [ ZeroMorphism, 1 ],
+      [ LinearCombinationOfMorphisms, 1 ] ],
+  function( cat, X, Y, n, row )
+    local basis, maps, i;
+
+    basis := BasisOfExt( cat, X, Y, n );
+    if Length( row ) <> Length( basis ) then
+        Error( "wrong number of extension coefficients" );
+    fi;
+    maps := List( basis, seq -> ProjectiveRepresentativeOfExtension( cat, X, Y, n, seq ) );
+    for i in [ 1 .. n ] do
+        X := SyzygyObject( cat, X );
+    od;
+    if IsEmpty( maps ) then
+        return ZeroMorphism( cat, X, Y );
+    fi;
+    return LinearCombinationOfMorphisms( cat, X, row, maps, Y );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( ExtCoefficientsOfProjectiveRepresentative,
+    "Reduce a representative modulo coboundaries in the common extension basis",
+    [ [ BasisOfExt, 1 ],
+      [ ProjectiveRepresentativeOfExtension, 2 ],
+      [ SyzygyEmbedding, 2 ],
+      [ BasisOfExternalHom, 1 ],
+      [ PreCompose, 2 ],
+      [ IsEqualForObjects, 2 ],
+      [ CoefficientsOfMorphismModuloSubspace, 1 ] ],
+  function( cat, X, Y, n, f )
+    local maps, boundaries, i, u;
+
+    maps := List( BasisOfExt( cat, X, Y, n ), seq -> ProjectiveRepresentativeOfExtension( cat, X, Y, n, seq ) );
+    boundaries := [ ];
+    for i in [ 1 .. n ] do
+        u := SyzygyEmbedding( cat, X );
+        X := Source( u );
+    od;
+    if n > 0 then
+        boundaries := List( BasisOfExternalHom( cat, Range( u ), Y ), g -> PreCompose( cat, u, g ) );
+    fi;
+    if not IsEqualForObjects( cat, Source( f ), X ) or not IsEqualForObjects( cat, Range( f ), Y ) then
+        Error( "incorrect shifted representative endpoints" );
+    fi;
+    return CoefficientsOfMorphismModuloSubspace( cat, f, boundaries, maps );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( CoefficientsOfExtension,
+    "Evaluate on the projective resolution",
+    [ [ ProjectiveRepresentativeOfExtension, 1 ],
+      [ ExtCoefficientsOfProjectiveRepresentative, 1 ] ],
+  function( cat, X, Y, n, seq )
+    return ExtCoefficientsOfProjectiveRepresentative( cat, X, Y, n, ProjectiveRepresentativeOfExtension( cat, X, Y, n, seq ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( ExtensionFromCoefficients,
+    "Realize coordinates using the projective resolution",
+    [ [ ProjectiveRepresentativeFromExtCoefficients, 1 ],
+      [ ProjectiveResolutionStep, 2 ],
+      [ InjectionOfCofactorOfPushout, 2 ],
+      [ UniversalMorphismFromPushout, 2 ],
+      [ ZeroMorphism, 2 ],
+      [ PreCompose, 4 ] ],
+  function( cat, X, Y, n, row )
+    return CAP_INTERNAL_PROJECTIVE_EXTENSIONS( cat, X, Y, n, [ ProjectiveRepresentativeFromExtCoefficients( cat, X, Y, n, row ) ] )[1];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( YonedaProduct,
+    "Compose classes by shifting along the projective resolution",
+    [ [ ProjectiveRepresentativeFromExtCoefficients, 2 ],
+      [ ProjectiveResolutionStep, 4 ],
+      [ PreCompose, 5 ],
+      [ ProjectiveLift, 2 ],
+      [ LiftAlongMonomorphism, 2 ],
+      [ ExtCoefficientsOfProjectiveRepresentative, 1 ] ],
+  function( cat, objects, m, n, alpha, beta )
+    local f, g, i, d, e, lift;
+
+    f := ProjectiveRepresentativeFromExtCoefficients( cat, objects[1], objects[2], m, alpha );
+    g := ProjectiveRepresentativeFromExtCoefficients( cat, objects[2], objects[3], n, beta );
+    # Lift alpha n times to a map Omega^(m+n) X -> Omega^n Y.
+    for i in [ 1 .. n ] do
+        d := ProjectiveResolutionStep( cat, Source( f ) );
+        e := ProjectiveResolutionStep( cat, Range( f ) );
+        lift := ProjectiveLift( cat, PreCompose( cat, d[2], f ), e[2] );
+        f := LiftAlongMonomorphism( cat, e[1], PreCompose( cat, d[1], lift ) );
+    od;
+    return ExtCoefficientsOfProjectiveRepresentative( cat, objects[1], objects[3], m+n, PreCompose( cat, f, g ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( InjectiveRepresentativeOfExtension,
+    "Compare an exact sequence with an injective resolution",
+    [ [ IsEqualForObjects, 4 ],
+      [ IdentityMorphism, 1 ],
+      [ InjectiveResolutionStep, 2 ],
+      [ PreCompose, 6 ],
+      [ IsZeroForMorphisms, 2 ],
+      [ IsEpimorphism, 1 ],
+      [ IsMonomorphism, 4 ],
+      [ InjectiveColift, 2 ],
+      [ CokernelProjection, 2 ],
+      [ ColiftAlongEpimorphism, 8 ] ],
+  function( cat, X, Y, n, seq )
+    local f, q, i, d, lift, h, u;
+
+    if Length( seq ) <> n+1 then
+        Error( "expected n+1 maps" );
+    fi;
+    if n = 0 then
+        if not IsEqualForObjects( cat, Source( seq[1] ), X ) or not IsEqualForObjects( cat, Range( seq[1] ), Y ) then
+            Error( "expected a map from X to Y" );
+        fi;
+        return seq[1];
+    fi;
+    if not IsEqualForObjects( cat, Source( seq[1] ), Y ) or not IsEqualForObjects( cat, Range( Last( seq ) ), X ) then
+        Error( "expected an extension of X by Y" );
+    fi;
+    f := IdentityMorphism( cat, Y );
+    q := seq[1];
+    if not IsEpimorphism( cat, Last( seq ) ) then
+        Error( "the last map must be epic" );
+    fi;
+    for i in [ 2 .. n+1 ] do
+        if not IsMonomorphism( cat, q ) or not IsZeroForMorphisms( cat, PreCompose( cat, q, seq[i] ) ) then
+            Error( "expected an exact extension" );
+        fi;
+        d := InjectiveResolutionStep( cat, Range( f ) );
+        lift := InjectiveColift( cat, q, PreCompose( cat, f, d[1] ) );
+        h := PreCompose( cat, lift, d[2] );
+        u := CokernelProjection( cat, q );
+        if i = n+1 then
+            if not IsMonomorphism( cat, ColiftAlongEpimorphism( cat, u, seq[i] ) ) then
+                Error( "expected exactness at the last middle object" );
+            fi;
+            return ColiftAlongEpimorphism( cat, seq[i], h );
+        fi;
+        f := ColiftAlongEpimorphism( cat, u, h );
+        q := ColiftAlongEpimorphism( cat, u, seq[i] );
+    od;
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( InjectiveRepresentativeFromExtCoefficients,
+    "Combine representatives of the common extension basis",
+    [ [ BasisOfExt, 1 ],
+      [ InjectiveRepresentativeOfExtension, 2 ],
+      [ CosyzygyObject, 2 ],
+      [ ZeroMorphism, 1 ],
+      [ LinearCombinationOfMorphisms, 1 ] ],
+  function( cat, X, Y, n, row )
+    local basis, maps, i;
+
+    basis := BasisOfExt( cat, X, Y, n );
+    if Length( row ) <> Length( basis ) then
+        Error( "wrong number of extension coefficients" );
+    fi;
+    maps := List( basis, seq -> InjectiveRepresentativeOfExtension( cat, X, Y, n, seq ) );
+    for i in [ 1 .. n ] do
+        Y := CosyzygyObject( cat, Y );
+    od;
+    if IsEmpty( maps ) then
+        return ZeroMorphism( cat, X, Y );
+    fi;
+    return LinearCombinationOfMorphisms( cat, X, row, maps, Y );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( ExtCoefficientsOfInjectiveRepresentative,
+    "Reduce a representative modulo coboundaries in the common extension basis",
+    [ [ BasisOfExt, 1 ],
+      [ InjectiveRepresentativeOfExtension, 2 ],
+      [ CosyzygyProjection, 2 ],
+      [ BasisOfExternalHom, 1 ],
+      [ PreCompose, 2 ],
+      [ IsEqualForObjects, 2 ],
+      [ CoefficientsOfMorphismModuloSubspace, 1 ] ],
+  function( cat, X, Y, n, f )
+    local maps, boundaries, i, u;
+
+    maps := List( BasisOfExt( cat, X, Y, n ), seq -> InjectiveRepresentativeOfExtension( cat, X, Y, n, seq ) );
+    boundaries := [ ];
+    for i in [ 1 .. n ] do
+        u := CosyzygyProjection( cat, Y );
+        Y := Range( u );
+    od;
+    if n > 0 then
+        boundaries := List( BasisOfExternalHom( cat, X, Source( u ) ), g -> PreCompose( cat, g, u ) );
+    fi;
+    if not IsEqualForObjects( cat, Source( f ), X ) or not IsEqualForObjects( cat, Range( f ), Y ) then
+        Error( "incorrect shifted representative endpoints" );
+    fi;
+    return CoefficientsOfMorphismModuloSubspace( cat, f, boundaries, maps );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( CoefficientsOfExtension,
+    "Evaluate on the injective resolution",
+    [ [ InjectiveRepresentativeOfExtension, 1 ],
+      [ ExtCoefficientsOfInjectiveRepresentative, 1 ] ],
+  function( cat, X, Y, n, seq )
+    return ExtCoefficientsOfInjectiveRepresentative( cat, X, Y, n, InjectiveRepresentativeOfExtension( cat, X, Y, n, seq ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( ExtensionFromCoefficients,
+    "Realize coordinates using the injective resolution",
+    [ [ InjectiveRepresentativeFromExtCoefficients, 1 ],
+      [ InjectiveResolutionStep, 2 ],
+      [ UniversalMorphismIntoFiberProduct, 2 ],
+      [ ZeroMorphism, 2 ],
+      [ ProjectionInFactorOfFiberProduct, 2 ],
+      [ PreCompose, 4 ] ],
+  function( cat, X, Y, n, row )
+    return CAP_INTERNAL_INJECTIVE_EXTENSIONS( cat, X, Y, n, [ InjectiveRepresentativeFromExtCoefficients( cat, X, Y, n, row ) ] )[1];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( YonedaProduct,
+    "Compose classes by shifting along the injective resolution",
+    [ [ InjectiveRepresentativeFromExtCoefficients, 2 ],
+      [ InjectiveResolutionStep, 4 ],
+      [ PreCompose, 5 ],
+      [ InjectiveColift, 2 ],
+      [ ColiftAlongEpimorphism, 2 ],
+      [ ExtCoefficientsOfInjectiveRepresentative, 1 ] ],
+  function( cat, objects, m, n, alpha, beta )
+    local f, g, i, d, e, lift;
+
+    f := InjectiveRepresentativeFromExtCoefficients( cat, objects[1], objects[2], m, alpha );
+    g := InjectiveRepresentativeFromExtCoefficients( cat, objects[2], objects[3], n, beta );
+    # Extend beta m times to a map Sigma^m Y -> Sigma^(m+n) Z.
+    for i in [ 1 .. m ] do
+        d := InjectiveResolutionStep( cat, Source( g ) );
+        e := InjectiveResolutionStep( cat, Range( g ) );
+        lift := InjectiveColift( cat, d[1], PreCompose( cat, g, e[1] ) );
+        g := ColiftAlongEpimorphism( cat, d[2], PreCompose( cat, lift, e[2] ) );
+    od;
+    return ExtCoefficientsOfInjectiveRepresentative( cat, objects[1], objects[3], m+n, PreCompose( cat, f, g ) );
 end : CategoryFilter := IsAbelianCategory );
 
 ##

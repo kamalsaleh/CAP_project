@@ -874,6 +874,31 @@ AddDerivationToCAP( CoastrictionToImage,
     
 end : is_with_given_derivation := true );
 
+## CoefficientsOfExtension
+InstallMethod( AddCoefficientsOfExtension,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CoefficientsOfExtension", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCoefficientsOfExtension,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CoefficientsOfExtension", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## CoefficientsOfMorphism
 InstallMethod( AddCoefficientsOfMorphism,
                [ IsCapCategory, IsFunction ],
@@ -2671,6 +2696,81 @@ AddDerivationToCAP( EqualizerFunctorial,
     
 end : is_with_given_derivation := true );
 
+## ExtCoefficientsOfInjectiveRepresentative
+InstallMethod( AddExtCoefficientsOfInjectiveRepresentative,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ExtCoefficientsOfInjectiveRepresentative", category, func, -1 );
+    
+end );
+
+InstallMethod( AddExtCoefficientsOfInjectiveRepresentative,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ExtCoefficientsOfInjectiveRepresentative", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## ExtCoefficientsOfProjectiveRepresentative
+InstallMethod( AddExtCoefficientsOfProjectiveRepresentative,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ExtCoefficientsOfProjectiveRepresentative", category, func, -1 );
+    
+end );
+
+InstallMethod( AddExtCoefficientsOfProjectiveRepresentative,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ExtCoefficientsOfProjectiveRepresentative", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## ExtensionFromCoefficients
+InstallMethod( AddExtensionFromCoefficients,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ExtensionFromCoefficients", category, func, -1 );
+    
+end );
+
+InstallMethod( AddExtensionFromCoefficients,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ExtensionFromCoefficients", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## FiberProduct
 InstallMethod( AddFiberProduct,
                [ IsCapCategory, IsFunction ],
@@ -3923,6 +4023,56 @@ InstallMethod( AddInjectiveEnvelopeObject,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "InjectiveEnvelopeObject", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## InjectiveRepresentativeFromExtCoefficients
+InstallMethod( AddInjectiveRepresentativeFromExtCoefficients,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "InjectiveRepresentativeFromExtCoefficients", category, func, -1 );
+    
+end );
+
+InstallMethod( AddInjectiveRepresentativeFromExtCoefficients,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "InjectiveRepresentativeFromExtCoefficients", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## InjectiveRepresentativeOfExtension
+InstallMethod( AddInjectiveRepresentativeOfExtension,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "InjectiveRepresentativeOfExtension", category, func, -1 );
+    
+end );
+
+InstallMethod( AddInjectiveRepresentativeOfExtension,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "InjectiveRepresentativeOfExtension", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -8316,6 +8466,56 @@ InstallMethod( AddProjectiveLift,
     )
 );
 
+## ProjectiveRepresentativeFromExtCoefficients
+InstallMethod( AddProjectiveRepresentativeFromExtCoefficients,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ProjectiveRepresentativeFromExtCoefficients", category, func, -1 );
+    
+end );
+
+InstallMethod( AddProjectiveRepresentativeFromExtCoefficients,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ProjectiveRepresentativeFromExtCoefficients", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## ProjectiveRepresentativeOfExtension
+InstallMethod( AddProjectiveRepresentativeOfExtension,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ProjectiveRepresentativeOfExtension", category, func, -1 );
+    
+end );
+
+InstallMethod( AddProjectiveRepresentativeOfExtension,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ProjectiveRepresentativeOfExtension", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## ProjectiveResolutionStep
 InstallMethod( AddProjectiveResolutionStep,
                [ IsCapCategory, IsFunction ],
@@ -10877,6 +11077,31 @@ InstallMethod( AddVerticalPreCompose,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "VerticalPreCompose", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## YonedaProduct
+InstallMethod( AddYonedaProduct,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "YonedaProduct", category, func, -1 );
+    
+end );
+
+InstallMethod( AddYonedaProduct,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "YonedaProduct", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

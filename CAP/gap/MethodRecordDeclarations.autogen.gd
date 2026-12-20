@@ -621,6 +621,25 @@ DeclareOperation( "AddCoastrictionToImageWithGivenImageObject",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `CoefficientsOfExtension`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{CoefficientsOfExtension}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddCoefficientsOfExtension",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddCoefficientsOfExtension",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `CoefficientsOfMorphism`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -1742,6 +1761,63 @@ DeclareOperation( "AddEqualizerFunctorialWithGivenEqualizers",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `ExtCoefficientsOfInjectiveRepresentative`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{ExtCoefficientsOfInjectiveRepresentative}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddExtCoefficientsOfInjectiveRepresentative",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddExtCoefficientsOfInjectiveRepresentative",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ExtCoefficientsOfProjectiveRepresentative`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{ExtCoefficientsOfProjectiveRepresentative}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddExtCoefficientsOfProjectiveRepresentative",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddExtCoefficientsOfProjectiveRepresentative",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ExtensionFromCoefficients`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{ExtensionFromCoefficients}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddExtensionFromCoefficients",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddExtensionFromCoefficients",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `FiberProduct`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -2532,6 +2608,44 @@ DeclareOperation( "AddInjectiveEnvelopeObject",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddInjectiveEnvelopeObject",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `InjectiveRepresentativeFromExtCoefficients`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{InjectiveRepresentativeFromExtCoefficients}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddInjectiveRepresentativeFromExtCoefficients",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddInjectiveRepresentativeFromExtCoefficients",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `InjectiveRepresentativeOfExtension`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{InjectiveRepresentativeOfExtension}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddInjectiveRepresentativeOfExtension",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddInjectiveRepresentativeOfExtension",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -5523,6 +5637,44 @@ DeclareOperation( "AddProjectiveLift",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `ProjectiveRepresentativeFromExtCoefficients`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{ProjectiveRepresentativeFromExtCoefficients}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddProjectiveRepresentativeFromExtCoefficients",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddProjectiveRepresentativeFromExtCoefficients",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ProjectiveRepresentativeOfExtension`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{ProjectiveRepresentativeOfExtension}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddProjectiveRepresentativeOfExtension",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddProjectiveRepresentativeOfExtension",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `ProjectiveResolutionStep`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -7168,6 +7320,25 @@ DeclareOperation( "AddVerticalPreCompose",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddVerticalPreCompose",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `YonedaProduct`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5, arg6 ) \mapsto \mathtt{YonedaProduct}(arg2, arg3, arg4, arg5, arg6)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddYonedaProduct",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddYonedaProduct",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 

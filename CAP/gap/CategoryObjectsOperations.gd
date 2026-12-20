@@ -818,3 +818,57 @@ DeclareOperation( "BasisOfExt", [ IsCapCategoryObject, IsCapCategoryObject, IsIn
 #! @Arguments M, N
 #! @Returns a list of lists of morphisms
 DeclareOperation( "BasisOfExtOne", [ IsCapCategoryObject, IsCapCategoryObject ] );
+
+#! @Description
+#! Compare a Yoneda sequence with the chosen resolution and return a representative $\Omega^n X\to Y$.
+#! @Arguments X, Y, n, sequence
+#! @Returns a morphism
+DeclareOperation( "ProjectiveRepresentativeOfExtension", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsList ] );
+
+#! @Description
+#! Return a representative $\Omega^n X\to Y$ of a vector in the ordered <C>BasisOfExt</C>.
+#! @Arguments X, Y, n, coefficients
+#! @Returns a morphism
+DeclareOperation( "ProjectiveRepresentativeFromExtCoefficients", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsList ] );
+
+#! @Description
+#! Express a representative $\Omega^n X\to Y$ in <C>BasisOfExt</C> modulo coboundaries.
+#! @Arguments X, Y, n, f
+#! @Returns a list of scalars
+DeclareOperation( "ExtCoefficientsOfProjectiveRepresentative", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsCapCategoryMorphism ] );
+
+#! @Description
+#! Compare a Yoneda sequence with the chosen resolution and return a representative $X\to\Omega^{-n} Y$.
+#! @Arguments X, Y, n, sequence
+#! @Returns a morphism
+DeclareOperation( "InjectiveRepresentativeOfExtension", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsList ] );
+
+#! @Description
+#! Return a representative $X\to\Omega^{-n} Y$ of a vector in the ordered <C>BasisOfExt</C>.
+#! @Arguments X, Y, n, coefficients
+#! @Returns a morphism
+DeclareOperation( "InjectiveRepresentativeFromExtCoefficients", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsList ] );
+
+#! @Description
+#! Express a representative $X\to\Omega^{-n} Y$ in <C>BasisOfExt</C> modulo coboundaries.
+#! @Arguments X, Y, n, f
+#! @Returns a list of scalars
+DeclareOperation( "ExtCoefficientsOfInjectiveRepresentative", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsCapCategoryMorphism ] );
+
+#! @Description
+#! Express an exact sequence from $Y$ to $X$ in <C>BasisOfExt</C>. In degree zero supply a singleton list containing a map from $X$ to $Y$.
+#! @Arguments X, Y, n, sequence
+#! @Returns a list of scalars
+DeclareOperation( "CoefficientsOfExtension", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsList ] );
+
+#! @Description
+#! Construct a sequence in the convention of <C>BasisOfExt</C> from its coordinates. This inverts <C>CoefficientsOfExtension</C> up to Yoneda equivalence.
+#! @Arguments X, Y, n, coefficients
+#! @Returns a list of morphisms
+DeclareOperation( "ExtensionFromCoefficients", [ IsCapCategoryObject, IsCapCategoryObject, IsInt, IsList ] );
+
+#! @Description
+#! For <A>objects</A> equal to $[X,Y,Z]$, compose <A>alpha</A> in $\operatorname{Ext}^m(X,Y)$ with <A>beta</A> in $\operatorname{Ext}^n(Y,Z)$ in this order. All three coordinate vectors use <C>BasisOfExt</C>. Degree zero uses ordinary composition.
+#! @Arguments objects, m, n, alpha, beta
+#! @Returns a list of scalars
+DeclareOperation( "YonedaProduct", [ IsList, IsInt, IsInt, IsList, IsList ] );
