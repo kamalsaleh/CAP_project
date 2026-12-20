@@ -102,6 +102,10 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
     
     # normalize to the "official" name
     gvar := NameFunction( ValueGlobal( gvar ) );
+    if ValueOption( "CapJitBlindAttributes" ) = true and IsAttribute( ValueGlobal( gvar ) ) then
+        return fail;
+    fi;
+
     
     input_filters := List( input_types, type -> type.filter );
     
@@ -146,6 +150,10 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
     fi;
     
     if not IsBound( CAP_JIT_INTERNAL_TYPE_SIGNATURES.(gvar) ) then
+        if IsFunction( ValueOption( "CapJitMissingType" ) ) then
+            output_type := ValueOption( "CapJitMissingType" )( gvar, input_types );
+            if output_type <> fail then return output_type; fi;
+        fi;
         
         DisplayWithCurrentlyCompiledFunctionLocation( Concatenation( "WARNING: Could not find declaration of ", gvar, " (current input: ", String( input_filters ), ")" ) );
         return fail;
@@ -155,6 +163,10 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
     type_signatures := Filtered( CAP_JIT_INTERNAL_TYPE_SIGNATURES.(gvar), s -> IsSpecializationOfFilterList( s[1], input_filters ) );
     
     if Length( type_signatures ) = 0 then
+        if IsFunction( ValueOption( "CapJitMissingType" ) ) then
+            output_type := ValueOption( "CapJitMissingType" )( gvar, input_types );
+            if output_type <> fail then return output_type; fi;
+        fi;
         
         DisplayWithCurrentlyCompiledFunctionLocation( Concatenation( "WARNING: Could not find matching declaration of ", gvar, " for input ", String( input_filters ) ) );
         return fail;
@@ -170,6 +182,10 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
     
     if IsFunction( output_type ) and NumberArgumentsFunction( output_type ) = 1 then
         
+        # A category-dependent callback cannot use a placeholder as a category.
+        if IsFunction( ValueOption( "CapJitMissingType" ) ) and IsAttribute( ValueGlobal( gvar ) ) and ForAny( input_types, t -> IsBound( t.category ) and IsIdenticalObj( t.category, false ) ) then
+            return fail;
+        fi;
         output_type := output_type( input_types );
         
         if output_type = fail then
@@ -970,6 +986,9 @@ CapJitAddTypeSignature( "Concatenation", "any", function ( input_types )
         return CapJitDataTypeOfListOf( input_types[1].element_type.element_type );
     else
         Assert( 0, input_types[1].filter = IsList );
+        if IsFunction( ValueOption( "CapJitMissingType" ) ) and not ( ForAll( [ 1 .. l - 1 ], i -> input_types[i] = input_types[i+1] ) ) then
+            return fail;
+        fi;
         Assert( 0, ForAll( [ 1 .. l - 1 ], i -> input_types[i] = input_types[i+1] ) );
         return input_types[1];
     fi;
@@ -1506,6 +1525,9 @@ end );
 
 CapJitAddTypeSignature( "Iterated", [ IsList, IsFunction, IsObject ], function ( args, func_stack )
     
+    if IsFunction( ValueOption( "CapJitMissingType" ) ) and not ( args.1.data_type.element_type = args.3.data_type ) then
+        return fail;
+    fi;
     Assert( 0, args.1.data_type.element_type = args.3.data_type );
     
     args := ShallowCopy( args );

@@ -122,6 +122,10 @@ InstallGlobalFunction( CapJitResolvedOperations, function ( tree )
                                 
                             fi;
                             
+                            if IsFunction( ValueOption( "CapJitMissingType" ) ) and not IsCapCategory( category ) then
+                                return tree;
+                            fi;
+
                             tree.args := ConcatenationForSyntaxTreeLists( AsSyntaxTreeList( [ rec( type := "EXPR_REF_GVAR", gvar := CapJitGetOrCreateGlobalVariable( category ) ) ] ), tree.args );
                             
                         fi;
@@ -132,8 +136,12 @@ InstallGlobalFunction( CapJitResolvedOperations, function ( tree )
                 
                 if category <> fail then
                     
+                    if IsFunction( ValueOption( "CapJitMissingType" ) ) and not IsCapCategory( category ) then
+                        return tree;
+                    fi;
+
                     Assert( 0, IsCapCategory( category ) );
-                    
+
                     if not IsFinalized( category ) then
                         
                         # COVERAGE_IGNORE_NEXT_LINE

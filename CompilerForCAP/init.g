@@ -51,3 +51,4 @@ ReadPackage( "CompilerForCAP", "gap/CleanUpHoistedAndDeduplicatedExpressions.gd"
 ReadPackage( "CompilerForCAP", "gap/PrecompileCategory.gd" );
 
 ReadPackage( "CompilerForCAP", "gap/ProofAssistant.gd" );
+ReadPackage( "CompilerForCAP", "gap/ConstructorAttributes.gd" );
