@@ -38,4 +38,15 @@ gap> Length( graph111.ordinary ) = Sum( graph111.operations, n -> Length( Deriva
 true
 gap> Length( graph111.final ) = Length( CAP_INTERNAL_FINAL_DERIVATION_LIST );
 true
+gap> math112 := CapJitMathematicalPlan();;
+gap> Length( math112.ordinary ) = Length( graph111.ordinary ) and Length( math112.final ) = Length( graph111.final );
+true
+gap> ForAll( math112.implications, r -> IsSubset( math112.properties, Union( r.premises, r.conclusions ) ) );
+true
+gap> ForAny( math112.implications, r -> r.premises = [ "IsAbelianCategory" ] and "IsAdditiveCategory" in r.conclusions );
+true
+gap> ForAny( math112.implications, r -> Length( r.premises ) > 1 and "IsPreAbelianCategory" in r.conclusions );
+true
+gap> math112.testers[Position( math112.properties, "IsAbelianCategory" )];
+"HasIsAbelianCategory"
 gap> STOP_TEST( "InstallationPlans" );

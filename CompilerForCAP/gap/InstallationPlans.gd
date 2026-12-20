@@ -25,3 +25,16 @@ DeclareGlobalFunction( "CAP_JIT_INTERNAL_PLAN_EXPRESSION" );
 #! Applying a rule still requires its category predicate to hold.
 #! @Returns a record
 DeclareGlobalFunction( "CapJitDerivationPlan" );
+
+#! @Description
+#! Positive Horn rules over registered categorical properties. Conditions follow
+#! CapJitDerivationPlan order in the same loaded package environment. A property
+#! query tests truth, its tester checks knowledge (including known false).
+#! Other queries require external facts. Reject unknown nodes before execution.
+#! The properties and testers lists correspond positionally. Start with true
+#! properties and add conclusions whenever all premises are present, until
+#! stable. Explicit false facts contribute only to tester knowledge. This
+#! projection considers singleton properties and registered positive conjunctions.
+#! It does not cover arbitrary conditional methods or negative implications.
+#! @Returns a record
+DeclareGlobalFunction( "CapJitMathematicalPlan" );

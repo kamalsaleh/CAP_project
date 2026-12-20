@@ -69,6 +69,12 @@ InstallGlobalFunction( CAP_JIT_INTERNAL_PLAN_EXPRESSION, function ( x, env )
         return rec( kind := "field", target := expr( x.comobj ), field := x.name, presence := x.type = "EXPR_ISB_COMOBJ_NAME" );
     fi;
     name := call( x );
+    if name = "IsBoundGlobal" and Length( x.args ) = 1 and x.args[1].type = "EXPR_STRING" then
+        return rec( kind := "symbol", symbol := x.args[1].value );
+    elif IsBound( x.funcref ) and call( x.funcref ) = "ValueGlobal" and Length( x.funcref.args ) = 1
+         and x.funcref.args[1].type = "EXPR_STRING" and Length( x.args ) = 1 then
+        return rec( kind := "query", query := x.funcref.args[1].value, target := expr( x.args[1] ) );
+    fi;
     pair := fail;
     if name = "ForAll" and Length( x.args ) = 2 and x.args[1].type = "EXPR_LIST" and x.args[2].type = "EXPR_FUNC" then
         fn := x.args[2];
@@ -98,7 +104,7 @@ InstallGlobalFunction( CAP_JIT_INTERNAL_PLAN_EXPRESSION, function ( x, env )
     elif name = "UnderlyingCategory" and Length( x.args ) = 1 and expr( x.args[1] ) = rec( kind := "self" ) then
         return rec( kind := "base" );
     elif name <> "" and Length( x.args ) = 1 and IsBoundGlobal( name ) and
-         ( IsFilter( ValueGlobal( name ) ) or name in [ "RangeCategoryOfHomomorphismStructure", "CapCategory", "DistinguishedObjectOfHomomorphismStructure" ] ) then
+         ( IsFilter( ValueGlobal( name ) ) or name in [ "CommutativeSemiringOfLinearCategory", "RangeCategoryOfHomomorphismStructure", "CapCategory", "DistinguishedObjectOfHomomorphismStructure" ] ) then
         return rec( kind := "query", query := name, target := expr( x.args[1] ) );
     fi;
     return rec( kind := "unknown", reason := x.type );
@@ -237,12 +243,13 @@ InstallGlobalFunction( CapJitEvaluateInstallationGuard, function ( condition, re
             elif k = "equal" then return a = b;
             else return a <= b;
             fi;
+        elif k = "symbol" then return IsBoundGlobal( node.symbol );
         elif IsBound( node.target ) then
             a := evaluate( node.target );
             if a = fail then return fail; fi;
             if k = "query" and IsBoundGlobal( node.query ) then
                 f := ValueGlobal( node.query );
-                if IsFilter( f ) or node.query in [ "RangeCategoryOfHomomorphismStructure", "CapCategory", "DistinguishedObjectOfHomomorphismStructure" ] then
+                if IsFilter( f ) or node.query in [ "CommutativeSemiringOfLinearCategory", "RangeCategoryOfHomomorphismStructure", "CapCategory", "DistinguishedObjectOfHomomorphismStructure" ] then
                     return f( a );
                 fi;
             elif k = "field" then
@@ -290,4 +297,75 @@ InstallGlobalFunction( CapJitDerivationPlan, function ()
     end;
     return rec( operations := operations, ordinary := List( ordinary, describe ),
                 final := List( CAP_INTERNAL_FINAL_DERIVATION_LIST, bundle ) );
+end );
+
+# Only the exporter inspects GAP filter metadata. No flag numbers, filter
+# intersections or method dispatch tables form part of the interchange data.
+BindGlobal( "CAP_JIT_INTERNAL_CATEGORY_CONDITION", function ( d )
+    local f, atom, tree, env, lower, st, expr;
+    f := CategoryFilter( d );
+    if IsFilter( f ) then
+        atom := function ( i )
+            local a, n;
+            a := FILTERS[i];
+            if IsIdenticalObj( a, IsCapCategory ) then return true; fi;
+            n := NameFunction( a );
+            if not IsBoundGlobal( n ) or not IsIdenticalObj( ValueGlobal( n ), a ) then
+                return rec( kind := "unknown", reason := n );
+            fi;
+            return rec( kind := "query", query := n, target := rec( kind := "self" ) );
+        end;
+        return rec( kind := "all", args := List( TRUES_FLAGS( FLAGS_FILTER( f ) ), atom ) );
+    fi;
+    tree := SYNTAX_TREE( f );
+    if tree.narg <> 1 or tree.variadic then return rec( kind := "unknown", reason := "arity" ); fi;
+    env := [ rec( kind := "self" ) ];
+    expr := x -> CAP_JIT_INTERNAL_PLAN_EXPRESSION( x, env );
+    st := CAP_JIT_INTERNAL_PLAN_SEQUENCE( tree.stats );
+    lower := function ( i )
+        local x, b, test, result;
+        if i > Length( st ) then return rec( kind := "unknown", reason := "missing return" ); fi;
+        x := st[i];
+        if x.type = "STAT_RETURN_OBJ" then return expr( x.obj );
+        elif x.type = "STAT_ASS_LVAR" then
+            env[x.lvar] := expr( x.rhs );
+            return lower( i + 1 );
+        elif x.type = "STAT_IF" and Length( x.branches ) = 1 then
+            b := x.branches[1];
+            if b.body.type = "STAT_RETURN_OBJ" then
+                test := expr( b.condition );
+                result := expr( b.body.obj );
+                return rec( kind := "choose", args := [ test, result, lower( i + 1 ) ] );
+            fi;
+        fi;
+        return rec( kind := "unknown", reason := x.type );
+    end;
+    return lower( 1 );
+end );
+
+InstallGlobalFunction( CapJitMathematicalPlan, function ()
+    local props, flags, combine, premises, imp, p, q, rules, graph, edges;
+    props := Set( Filtered( Concatenation( CAP_INTERNAL_CATEGORICAL_PROPERTIES_LIST ), x -> x <> fail ) );
+    flags := n -> FLAGS_FILTER( ValueGlobal( n ) );
+    combine := ns -> Iterated( Concatenation( [ FLAGS_FILTER( IsCapCategory ) ], List( ns, flags ) ), AND_FLAGS );
+    premises := Concatenation( [ [] ], List( props, n -> [ n ] ) );
+    # Keep a conjunction only when its full premise follows from those
+    # positive properties. Dropping an unrelated guard would be unsound.
+    for imp in IMPLICATIONS_COMPOSED do
+        p := Filtered( props, n -> IS_SUBSET_FLAGS( imp[2], flags( n ) ) );
+        if Length( p ) > 1 and IS_SUBSET_FLAGS( combine( p ), imp[2] ) and not p in premises then
+            Add( premises, p );
+        fi;
+    od;
+    rules := [];
+    for p in premises do
+        imp := WITH_IMPS_FLAGS( combine( p ) );
+        q := Filtered( props, n -> not n in p and IS_SUBSET_FLAGS( imp, flags( n ) ) );
+        if not IsEmpty( q ) then Add( rules, rec( premises := p, conclusions := q ) ); fi;
+    od;
+    graph := CAP_INTERNAL_DERIVATION_GRAPH;
+    edges := Concatenation( List( SortedList( Operations( graph ) ), n -> DerivationsOfOperation( graph, n ) ) );
+    return rec( properties := props, testers := List( props, n -> NameFunction( Tester( ValueGlobal( n ) ) ) ),
+                implications := rules, ordinary := List( edges, CAP_JIT_INTERNAL_CATEGORY_CONDITION ),
+                final := List( CAP_INTERNAL_FINAL_DERIVATION_LIST, b -> CAP_JIT_INTERNAL_CATEGORY_CONDITION( b.dummy_derivation ) ) );
 end );
