@@ -80,4 +80,20 @@ gap> PrintTo( path115, "InstallMethod( IdentityMorphism, [ IsAdditiveCategory ],
 gap> family115 := CapJitConstructorOverloads( path115, "IdentityMorphism", "IdFunc" );;
 gap> List( family115.methods, m -> m.dominates ) = [ [], [ 1 ] ] and IsEmpty( family115.rejected );
 true
+gap> pre116 := CapJitArgumentRequirements( [ IsCapCategory and IsAdditiveCategory, HasIsAdditiveCategory, HasName ] );;
+gap> Set( List( pre116[1], a -> a.kind ) ) = [ "mathematical", "structural" ];
+true
+gap> pre116[2] = [ rec( kind := "known", fact := "IsAdditiveCategory" ) ] and pre116[3] = [ rec( kind := "attribute", fact := "Name" ) ];
+true
+gap> guard116 := function( cat )
+>   local operations, op;
+>   operations := [ "IdentityMorphism", "PreCompose" ];
+>   for op in operations do
+>     if not CanCompute( cat, op ) then Error( "missing capability" ); fi;
+>   od;
+>   if not CanCompute( cat, "ZeroObject" ) then TryNextMethod(); fi;
+> end;;
+gap> checks116 := CapJitConstructorChecks( guard116, 0 );;
+gap> List( checks116, a -> a.fact ) = [ "IdentityMorphism", "PreCompose", "ZeroObject" ] and List( checks116, a -> a.effect ) = [ "error", "error", "next" ];
+true
 gap> STOP_TEST( "InstallationPlans" );

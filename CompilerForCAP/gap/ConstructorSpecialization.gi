@@ -157,3 +157,109 @@ InstallGlobalFunction( CapJitConstructorOverloads, function ( paths, operation, 
     return rec( operation := operation, constructor := constructor, methods := methods,
                 steps := steps, rejected := rejected );
 end );
+
+# Classify by the declared GAP object. Verify the tester identity before
+# treating a Has... name as a test of knowledge or attribute presence.
+BindGlobal( "CAP_JIT_INTERNAL_REQUIREMENT", function ( f )
+    local n, base, a;
+    n := NameFunction( f );
+    if not IsBoundGlobal( n ) or not IsIdenticalObj( f, ValueGlobal( n ) ) then
+        return rec( kind := "unknown", fact := n );
+    elif IsProperty( f ) then return rec( kind := "mathematical", fact := n );
+    elif StartsWith( n, "Has" ) and Length( n ) > 3 then
+        base := n{[ 4 .. Length( n ) ]};
+        if IsBoundGlobal( base ) then
+            a := ValueGlobal( base );
+            if ( IsAttribute( a ) or IsProperty( a ) ) and IsIdenticalObj( Tester( a ), f ) then
+                if IsProperty( a ) then return rec( kind := "known", fact := base ); fi;
+                return rec( kind := "attribute", fact := base );
+            fi;
+        fi;
+    fi;
+    if IsCategory( f ) or IsRepresentation( f ) then return rec( kind := "structural", fact := n ); fi;
+    return rec( kind := "unknown", fact := n );
+end );
+
+BindGlobal( "CAP_JIT_INTERNAL_SPLIT_FLAGS", function ( flags )
+    local atoms;
+    atoms := List( TRUES_FLAGS( flags ), i -> CAP_JIT_INTERNAL_REQUIREMENT( FILTERS[i] ) );
+    # Positive property flags include the tester. A bare tester remains.
+    return Filtered( atoms, a -> a.kind <> "known" or not ForAny( atoms,
+        b -> b.kind = "mathematical" and b.fact = a.fact ) );
+end );
+
+InstallGlobalFunction( CapJitArgumentRequirements, function ( filters )
+    return List( filters, f -> CAP_JIT_INTERNAL_SPLIT_FLAGS( FLAGS_FILTER( f ) ) );
+end );
+
+InstallGlobalFunction( CapJitMethodPrerequisites, function ( operation, arity )
+    local rows, m, row, path;
+    rows := [];
+    for m in MethodsOperation( operation, arity ) do
+        row := rec( arguments := List( m.argFilt, CAP_JIT_INTERNAL_SPLIT_FLAGS ),
+                    supportedFamily := IsIdenticalObj( m.famPred, RETURN_TRUE ) );
+        if IsBound( m.location ) and IsList( m.location ) and Length( m.location ) >= 2 and IsString( m.location[1] ) then
+            path := SplitString( m.location[1], "/" );
+            row.source := JoinStringsWithSeparator( path{[ Maximum( 1, Length( path ) - 2 ) .. Length( path ) ]}, "/" );
+            row.line := m.location[2];
+        fi;
+        Add( rows, row );
+    od;
+    return rows;
+end );
+
+InstallGlobalFunction( CapJitConstructorChecks, function ( fn, offset )
+    local call, seq, lists, checks, emit, s;
+    if IsFunction( fn ) then fn := SYNTAX_TREE( fn ); fi;
+    call := CAP_JIT_INTERNAL_PLAN_CALL;
+    seq := CAP_JIT_INTERNAL_PLAN_SEQUENCE;
+    lists := [];
+    checks := [];
+    emit := function ( st, loop )
+        local b, failure, test, x, effect, op, names, n, item, f, argIndex;
+        if st.type <> "STAT_IF" or Length( st.branches ) <> 1 then return; fi;
+        b := st.branches[1];
+        if b.condition.type <> "EXPR_NOT" then return; fi;
+        failure := First( seq( b.body ), a -> true );
+        if failure = fail then return; fi;
+        if call( failure ) = "Error" then effect := "error";
+        elif failure = rec( type := "STAT_RETURN_OBJ", obj := rec( type := "EXPR_REF_GVAR", gvar := "TRY_NEXT_METHOD" ) ) then
+            effect := "next";
+        else return; fi;
+        test := b.condition.op;
+        op := call( test );
+        if op = "" or IsEmpty( test.args ) or test.args[1].type <> "EXPR_REF_LVAR" then return; fi;
+        argIndex := test.args[1].lvar;
+        if argIndex <= offset or argIndex > fn.narg then return; fi;
+        if op = "CanCompute" and Length( test.args ) = 2 then
+            x := test.args[2];
+            if loop = fail and x.type = "EXPR_STRING" then names := [ x.value ];
+            elif loop <> fail and x = loop.variable and loop.collection.type = "EXPR_REF_LVAR"
+                 and IsBound( lists[loop.collection.lvar] ) then names := lists[loop.collection.lvar];
+            else return; fi;
+            for n in names do
+                Add( checks, rec( kind := "capability", fact := n, argument := argIndex - offset, effect := effect ) );
+            od;
+        elif loop = fail and Length( test.args ) = 1 and IsBoundGlobal( op ) then
+            f := ValueGlobal( op );
+            if IsFilter( f ) then item := CAP_JIT_INTERNAL_REQUIREMENT( f );
+            elif IsAttribute( f ) then item := rec( kind := "state", fact := op );
+            else return; fi;
+            item.argument := argIndex - offset;
+            item.effect := effect;
+            Add( checks, item );
+        fi;
+    end;
+    for s in seq( fn.stats ) do
+        if s.type = "STAT_ASS_LVAR" then
+            Unbind( lists[s.lvar] );
+            if s.rhs.type = "EXPR_LIST" and ForAll( s.rhs.list, a -> a.type = "EXPR_STRING" ) then
+                lists[s.lvar] := List( s.rhs.list, a -> a.value );
+            fi;
+        elif s.type = "STAT_FOR" and Length( s.body ) = 1 then
+            emit( s.body[1], s );
+        elif s.type = "STAT_RETURN_OBJ" or s.type = "STAT_RETURN_VOID" then break;
+        else emit( s, fail ); fi;
+    od;
+    return checks;
+end );
