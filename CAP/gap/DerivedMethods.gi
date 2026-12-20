@@ -4984,6 +4984,30 @@ BindGlobal( "CAP_INTERNAL_IRREDUCIBLE_ACTION_MATRICES", function( cat, basis, en
         coordinates( action( e, f ) ) ) );
 end );
 
+# Choose a basis over the acting division algebra from a ground-field
+# basis. The indices also identify the incoming factors of a valued mesh.
+BindGlobal( "CAP_INTERNAL_INDEPENDENT_ORBIT_INDICES", function( matrices )
+    local d, selected, rows, i, new;
+
+    d := Length( matrices[1] );
+    selected := [ ];
+    rows := [ ];
+    for i in [ 1 .. d ] do
+        new := BaseMat( Concatenation( rows, List( matrices, M -> M[i] ) ) );
+        if Length( new ) > Length( rows ) then
+            Add( selected, i );
+            rows := new;
+            if Length( rows ) = d then
+                break;
+            fi;
+        fi;
+    od;
+    if Length( rows ) <> d then
+        Error( "the action orbits do not span the irreducible space" );
+    fi;
+    return selected;
+end );
+
 # In a Krull-Schmidt category every indecomposable occurs among additive
 # generators up to isomorphism. Two indecomposables are isomorphic exactly
 # when their Hom space is strictly larger than its radical.
@@ -5002,7 +5026,7 @@ BindGlobal( "CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS", function( cat, a, right )
     od;
 
     components := function( x )
-        local basis, ends, selected, rows, matrices, i, new;
+        local basis, ends, matrices;
 
         if right then
             basis := BasisOfIrreducibleMorphisms( cat, x, a );
@@ -5021,19 +5045,7 @@ BindGlobal( "CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS", function( cat, a, right )
         fi;
         matrices := CAP_INTERNAL_IRREDUCIBLE_ACTION_MATRICES( cat, basis, ends, right,
             f -> CoefficientsOfMorphismModuloRadicalSquare( cat, f ) );
-        selected := [ ];
-        rows := [ ];
-        for i in [ 1 .. Length( basis ) ] do
-            new := BaseMat( Concatenation( rows, List( matrices, M -> M[i] ) ) );
-            if Length( new ) > Length( rows ) then
-                Add( selected, basis[i] );
-                rows := new;
-                if Length( rows ) = Length( basis ) then
-                    break;
-                fi;
-            fi;
-        od;
-        return selected;
+        return basis{CAP_INTERNAL_INDEPENDENT_ORBIT_INDICES( matrices )};
     end;
     return Concatenation( List( representatives, components ) );
 end );
