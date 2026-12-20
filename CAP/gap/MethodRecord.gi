@@ -4835,6 +4835,113 @@ SomeReductionBySplitEpiSummand_MorphismFromInputRange := rec(
   return_type := "morphism",
   ),
 
+ProjectiveResolutionStep := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "InjectiveResolutionStep",
+  dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
+),
+
+InjectiveResolutionStep := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "ProjectiveResolutionStep",
+  dual_postprocessor_func_string := "pair -> List( [ pair[2], pair[1] ], f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
+),
+
+SyzygyEmbedding := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "morphism",
+  dual_operation := "CosyzygyProjection",
+),
+
+CosyzygyProjection := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "morphism",
+  dual_operation := "SyzygyEmbedding",
+),
+
+SyzygyObject := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "object",
+  dual_operation := "CosyzygyObject",
+),
+
+CosyzygyObject := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "object",
+  dual_operation := "SyzygyObject",
+),
+
+BasisOfExtByProjectives := rec(
+  filter_list := [ "category", "object", "object", "integer" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "BasisOfExtByInjectives",
+  pre_function := function( cat, a, b, n )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n )
+      return NTuple( 4, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n );
+  end,
+),
+
+BasisOfExtByInjectives := rec(
+  filter_list := [ "category", "object", "object", "integer" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "BasisOfExtByProjectives",
+  pre_function := function( cat, a, b, n )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n )
+      return NTuple( 4, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n );
+  end,
+),
+
+DimensionOfExt := rec(
+  filter_list := [ "category", "object", "object", "integer" ],
+  return_type := "nonneg_integer_or_infinity",
+  dual_operation := "DimensionOfExt",
+  pre_function := function( cat, a, b, n )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n )
+      return NTuple( 4, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n );
+  end,
+),
+
+BasisOfExt := rec(
+  filter_list := [ "category", "object", "object", "integer" ],
+  return_type := "list_of_lists_of_morphisms",
+  dual_operation := "BasisOfExt",
+  pre_function := function( cat, a, b, n )
+      if n < 0 then
+          return [ false, "the extension degree must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, a, b, n )
+      return NTuple( 4, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n );
+  end,
+  dual_postprocessor_func_string := "rows -> List( rows, row -> List( Reversed( row ), f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
+),
+
+BasisOfExtOne := rec(
+  filter_list := [ "category", "object", "object" ],
+  return_type := "list_of_lists_of_morphisms",
+  dual_operation := "BasisOfExtOne",
+  dual_arguments_reversed := true,
+  dual_postprocessor_func_string := "rows -> List( rows, row -> List( Reversed( row ), f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) ) )",
+),
+
 ProjectiveDimension := rec(
   filter_list := [ "category", "object" ],
   return_type := "nonneg_integer_or_infinity",

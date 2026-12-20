@@ -260,6 +260,82 @@ DeclareOperation( "AddBasisOfComplementOfSubspaceOfExternalHom",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `BasisOfExt`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt{BasisOfExt}(arg2, arg3, arg4)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddBasisOfExt",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddBasisOfExt",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `BasisOfExtByInjectives`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt{BasisOfExtByInjectives}(arg2, arg3, arg4)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddBasisOfExtByInjectives",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddBasisOfExtByInjectives",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `BasisOfExtByProjectives`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt{BasisOfExtByProjectives}(arg2, arg3, arg4)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddBasisOfExtByProjectives",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddBasisOfExtByProjectives",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `BasisOfExtOne`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3 ) \mapsto \mathtt{BasisOfExtOne}(arg2, arg3)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddBasisOfExtOne",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddBasisOfExtOne",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `BasisOfExternalHom`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -1229,6 +1305,44 @@ DeclareOperation( "AddCoproductFunctorialWithGivenCoproducts",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `CosyzygyObject`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{CosyzygyObject}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddCosyzygyObject",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddCosyzygyObject",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `CosyzygyProjection`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{CosyzygyProjection}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddCosyzygyProjection",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddCosyzygyProjection",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `DecompositionOfMorphismInFinitelyGeneratedCategory`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -1259,6 +1373,25 @@ DeclareOperation( "AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `DimensionOfExt`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt{DimensionOfExt}(arg2, arg3, arg4)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddDimensionOfExt",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddDimensionOfExt",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -2399,6 +2532,25 @@ DeclareOperation( "AddInjectiveEnvelopeObject",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddInjectiveEnvelopeObject",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `InjectiveResolutionStep`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{InjectiveResolutionStep}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddInjectiveResolutionStep",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddInjectiveResolutionStep",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -5371,6 +5523,25 @@ DeclareOperation( "AddProjectiveLift",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `ProjectiveResolutionStep`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{ProjectiveResolutionStep}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddProjectiveResolutionStep",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddProjectiveResolutionStep",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `Pushout`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -6294,6 +6465,44 @@ DeclareOperation( "AddSumOfMorphisms",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddSumOfMorphisms",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `SyzygyEmbedding`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{SyzygyEmbedding}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddSyzygyEmbedding",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddSyzygyEmbedding",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `SyzygyObject`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{SyzygyObject}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddSyzygyObject",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddSyzygyObject",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 

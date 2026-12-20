@@ -752,3 +752,69 @@ DeclareAttribute( "ComponentsOfMinimalRightAlmostSplitMorphism", IsCapCategoryOb
 #! @Arguments a
 #! @Returns a list of morphisms
 DeclareAttribute( "ComponentsOfMinimalLeftAlmostSplitMorphism", IsCapCategoryObject );
+
+#! @Description
+#! Return the pair $[\Omega M\to P,P\to M]$ giving a short exact sequence with projective middle object. Minimality is not required.
+#! @Arguments M
+#! @Returns a list of morphisms
+DeclareAttribute( "ProjectiveResolutionStep", IsCapCategoryObject );
+
+#! @Description
+#! Return the pair $[M\to I,I\to\Omega^{-1}M]$ giving a short exact sequence with injective middle object.
+#! @Arguments M
+#! @Returns a list of morphisms
+DeclareAttribute( "InjectiveResolutionStep", IsCapCategoryObject );
+
+#! @Description
+#! Return the first map of the chosen projective resolution step.
+#! @Arguments M
+#! @Returns a morphism
+DeclareAttribute( "SyzygyEmbedding", IsCapCategoryObject );
+
+#! @Description
+#! Return the second map of the chosen injective resolution step.
+#! @Arguments M
+#! @Returns a morphism
+DeclareAttribute( "CosyzygyProjection", IsCapCategoryObject );
+
+#! @Description
+#! Return the kernel of the chosen projective epimorphism.
+#! @Arguments M
+#! @Returns an object
+DeclareAttribute( "SyzygyObject", IsCapCategoryObject );
+
+#! @Description
+#! Return the cokernel of the chosen injective monomorphism.
+#! @Arguments M
+#! @Returns an object
+DeclareAttribute( "CosyzygyObject", IsCapCategoryObject );
+
+#! @Description
+#! Return representatives of a basis of $\operatorname{Ext}^n(M,N)$ as maps $\Omega^n M\to N$ modulo maps extending to the preceding projective. Degree zero gives the external Hom basis.
+#! @Arguments M, N, n
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfExtByProjectives", [ IsCapCategoryObject, IsCapCategoryObject, IsInt ] );
+
+#! @Description
+#! Return representatives of a basis of $\operatorname{Ext}^n(M,N)$ as maps $M\to\Omega^{-n}N$ modulo maps lifting to the preceding injective. Degree zero gives the external Hom basis.
+#! @Arguments M, N, n
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfExtByInjectives", [ IsCapCategoryObject, IsCapCategoryObject, IsInt ] );
+
+#! @Description
+#! Return the dimension of $\operatorname{Ext}^n(M,N)$ by dimension shifting in either argument.
+#! @Arguments M, N, n
+#! @Returns a nonnegative integer
+DeclareOperation( "DimensionOfExt", [ IsCapCategoryObject, IsCapCategoryObject, IsInt ] );
+
+#! @Description
+#! Return a basis of $\operatorname{Ext}^n(M,N)$ represented by exact sequences from $N$ to $M$, omitting the outer zero maps. Each list has $n+1$ entries. In degree zero each list contains one map from $M$ to $N$.
+#! @Arguments M, N, n
+#! @Returns a list of lists of morphisms
+DeclareOperation( "BasisOfExt", [ IsCapCategoryObject, IsCapCategoryObject, IsInt ] );
+
+#! @Description
+#! Return pairs of maps representing a basis of short exact extensions of <A>M</A> by <A>N</A>.
+#! @Arguments M, N
+#! @Returns a list of lists of morphisms
+DeclareOperation( "BasisOfExtOne", [ IsCapCategoryObject, IsCapCategoryObject ] );

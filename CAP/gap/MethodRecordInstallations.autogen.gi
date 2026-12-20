@@ -353,6 +353,106 @@ InstallMethod( AddBasisOfComplementOfSubspaceOfExternalHom,
     )
 );
 
+## BasisOfExt
+InstallMethod( AddBasisOfExt,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfExt", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfExt,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfExt", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## BasisOfExtByInjectives
+InstallMethod( AddBasisOfExtByInjectives,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfExtByInjectives", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfExtByInjectives,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfExtByInjectives", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## BasisOfExtByProjectives
+InstallMethod( AddBasisOfExtByProjectives,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfExtByProjectives", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfExtByProjectives,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfExtByProjectives", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## BasisOfExtOne
+InstallMethod( AddBasisOfExtOne,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfExtOne", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfExtOne,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfExtOne", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfExternalHom
 InstallMethod( AddBasisOfExternalHom,
                [ IsCapCategory, IsFunction ],
@@ -1858,6 +1958,56 @@ AddDerivationToCAP( CoproductFunctorial,
     
 end : is_with_given_derivation := true );
 
+## CosyzygyObject
+InstallMethod( AddCosyzygyObject,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CosyzygyObject", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCosyzygyObject,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CosyzygyObject", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## CosyzygyProjection
+InstallMethod( AddCosyzygyProjection,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CosyzygyProjection", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCosyzygyProjection,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CosyzygyProjection", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## DecompositionOfMorphismInFinitelyGeneratedCategory
 InstallMethod( AddDecompositionOfMorphismInFinitelyGeneratedCategory,
                [ IsCapCategory, IsFunction ],
@@ -1903,6 +2053,31 @@ InstallMethod( AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "DecompositionOfMorphismInFinitelyGeneratedLinearCategory", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## DimensionOfExt
+InstallMethod( AddDimensionOfExt,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "DimensionOfExt", category, func, -1 );
+    
+end );
+
+InstallMethod( AddDimensionOfExt,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "DimensionOfExt", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -3748,6 +3923,31 @@ InstallMethod( AddInjectiveEnvelopeObject,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "InjectiveEnvelopeObject", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## InjectiveResolutionStep
+InstallMethod( AddInjectiveResolutionStep,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "InjectiveResolutionStep", category, func, -1 );
+    
+end );
+
+InstallMethod( AddInjectiveResolutionStep,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "InjectiveResolutionStep", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -8116,6 +8316,31 @@ InstallMethod( AddProjectiveLift,
     )
 );
 
+## ProjectiveResolutionStep
+InstallMethod( AddProjectiveResolutionStep,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ProjectiveResolutionStep", category, func, -1 );
+    
+end );
+
+InstallMethod( AddProjectiveResolutionStep,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ProjectiveResolutionStep", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## Pushout
 InstallMethod( AddPushout,
                [ IsCapCategory, IsFunction ],
@@ -9359,6 +9584,56 @@ InstallMethod( AddSumOfMorphisms,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "SumOfMorphisms", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## SyzygyEmbedding
+InstallMethod( AddSyzygyEmbedding,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "SyzygyEmbedding", category, func, -1 );
+    
+end );
+
+InstallMethod( AddSyzygyEmbedding,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "SyzygyEmbedding", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## SyzygyObject
+InstallMethod( AddSyzygyObject,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "SyzygyObject", category, func, -1 );
+    
+end );
+
+InstallMethod( AddSyzygyObject,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "SyzygyObject", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

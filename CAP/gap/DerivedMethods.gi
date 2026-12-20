@@ -3158,6 +3158,238 @@ end );
 ###########################
 
 ##
+AddDerivationToCAP( ProjectiveResolutionStep,
+    "Form a short exact sequence using EpimorphismFromProjectiveCoverObject",
+    [ [ EpimorphismFromProjectiveCoverObject, 1 ],
+      [ KernelEmbedding, 1 ] ],
+  function( cat, M )
+    local f;
+
+    f := EpimorphismFromProjectiveCoverObject( cat, M );
+    return [ KernelEmbedding( cat, f ), f ];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( ProjectiveResolutionStep,
+    "Form a short exact sequence using EpimorphismFromSomeProjectiveObject",
+    [ [ EpimorphismFromSomeProjectiveObject, 1 ],
+      [ KernelEmbedding, 1 ] ],
+  function( cat, M )
+    local f;
+
+    f := EpimorphismFromSomeProjectiveObject( cat, M );
+    return [ KernelEmbedding( cat, f ), f ];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( SyzygyEmbedding,
+    "Extract the boundary map of a resolution step",
+    [ [ ProjectiveResolutionStep, 1 ] ],
+  function( cat, M )
+    return ProjectiveResolutionStep( cat, M )[1];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( SyzygyObject,
+    "Take the boundary object of a resolution step",
+    [ [ SyzygyEmbedding, 1 ] ],
+  function( cat, M )
+    return Source( SyzygyEmbedding( cat, M ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( BasisOfExtByProjectives,
+    "Shift along the projective resolution and quotient by the preceding coboundaries",
+    [ [ BasisOfExternalHom, 3 ],
+      [ SyzygyEmbedding, 2 ],
+      [ IsZeroForObjects, 2 ],
+      [ PreCompose, 2 ],
+      [ BasisOfComplementOfSubspaceOfExternalHom, 1 ] ],
+  function( cat, M, N, n )
+    local i, u, restrictions;
+
+    if n = 0 then
+        return BasisOfExternalHom( cat, M, N );
+    fi;
+    for i in [ 1 .. n ] do
+        u := SyzygyEmbedding( cat, M );
+        M := Source( u );
+        if IsZeroForObjects( cat, M ) then
+            return [ ];
+        fi;
+    od;
+    restrictions := List( BasisOfExternalHom( cat, Range( u ), N ), f -> PreCompose( cat, u, f ) );
+    return BasisOfComplementOfSubspaceOfExternalHom( cat, M, N, restrictions,
+        BasisOfExternalHom( cat, M, N ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( DimensionOfExt,
+    "Count representatives from the projective resolution",
+    [ [ BasisOfExtByProjectives, 1 ] ],
+  function( cat, M, N, n )
+    return Length( BasisOfExtByProjectives( cat, M, N, n ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( BasisOfExt,
+    "Splice a pushout into the projective resolution",
+    [ [ BasisOfExtByProjectives, 1 ],
+      [ ProjectiveResolutionStep, 2 ],
+      [ InjectionOfCofactorOfPushout, 2 ],
+      [ UniversalMorphismFromPushout, 2 ],
+      [ ZeroMorphism, 2 ],
+      [ PreCompose, 4 ] ],
+  function( cat, M, N, n )
+    local reps, steps, i, d, extension;
+
+    reps := BasisOfExtByProjectives( cat, M, N, n );
+    if n = 0 or IsEmpty( reps ) then
+        return List( reps, f -> [ f ] );
+    fi;
+    steps := [ ];
+    for i in [ 1 .. n ] do
+        d := ProjectiveResolutionStep( cat, M );
+        Add( steps, d );
+        M := Source( d[1] );
+    od;
+    extension := function( f )
+        local span, a, b, j, maps;
+        span := [ d[1], f ];
+        a := InjectionOfCofactorOfPushout( cat, span, 2 );
+        b := UniversalMorphismFromPushout( cat, span, Range( d[2] ),
+            [ d[2], ZeroMorphism( cat, N, Range( d[2] ) ) ] );
+        maps := [ a ];
+        for j in Reversed( [ 1 .. n - 1 ] ) do
+            Add( maps, PreCompose( cat, b, steps[j][1] ) );
+            b := steps[j][2];
+        od;
+        return Concatenation( maps, [ b ] );
+    end;
+    return List( reps, extension );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( InjectiveResolutionStep,
+    "Form a short exact sequence using MonomorphismIntoInjectiveEnvelopeObject",
+    [ [ MonomorphismIntoInjectiveEnvelopeObject, 1 ],
+      [ CokernelProjection, 1 ] ],
+  function( cat, M )
+    local f;
+
+    f := MonomorphismIntoInjectiveEnvelopeObject( cat, M );
+    return [ f, CokernelProjection( cat, f ) ];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( InjectiveResolutionStep,
+    "Form a short exact sequence using MonomorphismIntoSomeInjectiveObject",
+    [ [ MonomorphismIntoSomeInjectiveObject, 1 ],
+      [ CokernelProjection, 1 ] ],
+  function( cat, M )
+    local f;
+
+    f := MonomorphismIntoSomeInjectiveObject( cat, M );
+    return [ f, CokernelProjection( cat, f ) ];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( CosyzygyProjection,
+    "Extract the boundary map of a resolution step",
+    [ [ InjectiveResolutionStep, 1 ] ],
+  function( cat, M )
+    return InjectiveResolutionStep( cat, M )[2];
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( CosyzygyObject,
+    "Take the boundary object of a resolution step",
+    [ [ CosyzygyProjection, 1 ] ],
+  function( cat, M )
+    return Range( CosyzygyProjection( cat, M ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( BasisOfExtByInjectives,
+    "Shift along the injective resolution and quotient by the preceding coboundaries",
+    [ [ BasisOfExternalHom, 3 ],
+      [ CosyzygyProjection, 2 ],
+      [ IsZeroForObjects, 2 ],
+      [ PreCompose, 2 ],
+      [ BasisOfComplementOfSubspaceOfExternalHom, 1 ] ],
+  function( cat, M, N, n )
+    local i, u, restrictions;
+
+    if n = 0 then
+        return BasisOfExternalHom( cat, M, N );
+    fi;
+    for i in [ 1 .. n ] do
+        u := CosyzygyProjection( cat, N );
+        N := Range( u );
+        if IsZeroForObjects( cat, N ) then
+            return [ ];
+        fi;
+    od;
+    restrictions := List( BasisOfExternalHom( cat, M, Source( u ) ), f -> PreCompose( cat, f, u ) );
+    return BasisOfComplementOfSubspaceOfExternalHom( cat, M, N, restrictions,
+        BasisOfExternalHom( cat, M, N ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( DimensionOfExt,
+    "Count representatives from the injective resolution",
+    [ [ BasisOfExtByInjectives, 1 ] ],
+  function( cat, M, N, n )
+    return Length( BasisOfExtByInjectives( cat, M, N, n ) );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( BasisOfExt,
+    "Splice a pullback into the injective resolution",
+    [ [ BasisOfExtByInjectives, 1 ],
+      [ InjectiveResolutionStep, 2 ],
+      [ UniversalMorphismIntoFiberProduct, 2 ],
+      [ ZeroMorphism, 2 ],
+      [ ProjectionInFactorOfFiberProduct, 2 ],
+      [ PreCompose, 4 ] ],
+  function( cat, M, N, n )
+    local reps, steps, i, d, extension;
+
+    reps := BasisOfExtByInjectives( cat, M, N, n );
+    if n = 0 or IsEmpty( reps ) then
+        return List( reps, f -> [ f ] );
+    fi;
+    steps := [ ];
+    for i in [ 1 .. n ] do
+        d := InjectiveResolutionStep( cat, N );
+        Add( steps, d );
+        N := Range( d[2] );
+    od;
+    extension := function( f )
+        local span, a, b, j, maps;
+        span := [ d[2], f ];
+        a := UniversalMorphismIntoFiberProduct( cat, span, Source( d[1] ),
+            [ d[1], ZeroMorphism( cat, Source( d[1] ), M ) ] );
+        b := ProjectionInFactorOfFiberProduct( cat, span, 2 );
+        maps := [ b ];
+        for j in Reversed( [ 1 .. n - 1 ] ) do
+            Add( maps, PreCompose( cat, steps[j][2], a ) );
+            a := steps[j][1];
+        od;
+        return Reversed( Concatenation( maps, [ a ] ) );
+    end;
+    return List( reps, extension );
+end : CategoryFilter := IsAbelianCategory );
+
+##
+AddDerivationToCAP( BasisOfExtOne,
+    "Represent degree one by short exact sequences",
+    [ [ BasisOfExt, 1 ] ],
+  function( cat, M, N )
+    return BasisOfExt( cat, M, N, 1 );
+end : CategoryFilter := IsAbelianCategory );
+
+##
 AddDerivationToCAP( ProjectiveDimension,
                     "ProjectiveDimension by iteratively testing whether the syzygy object is projective",
                     [ [ IsProjective, 2 ],
