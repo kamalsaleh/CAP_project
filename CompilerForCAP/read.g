@@ -53,3 +53,4 @@ ReadPackage( "CompilerForCAP", "gap/PrecompileCategory.gi" );
 ReadPackage( "CompilerForCAP", "gap/ProofAssistant.gi" );
 ReadPackage( "CompilerForCAP", "gap/ConstructorAttributes.gi" );
 ReadPackage( "CompilerForCAP", "gap/CategoryParameters.gi" );
+ReadPackage( "CompilerForCAP", "gap/InstallationPlans.gi" );
