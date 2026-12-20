@@ -5058,6 +5058,42 @@ ExtensionFromCoefficients := rec(
   dual_postprocessor_func_string := "seq -> List( Reversed( seq ), f -> MorphismConstructor( cat, ObjectConstructor( cat, Range( f ) ), f, ObjectConstructor( cat, Source( f ) ) ) )",
 ),
 
+YonedaProductWithGivenProjectiveResolutionSteps := rec(
+  filter_list := [ "category", "morphism", "morphism", "list_of_lists_of_morphisms", "list_of_lists_of_morphisms" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "YonedaProductWithGivenInjectiveResolutionSteps",
+  pre_function := function( cat, f, g, left, right )
+      if Length( left ) <> Length( right ) or not ForAll( Concatenation( left, right ), pair -> Length( pair ) = 2 ) then
+          return [ false, "expected equally many source and target resolution steps, each a pair of maps" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, f, g, left, right )
+      local opposite;
+      opposite := steps -> List( steps, pair -> List( Reversed( pair ), h -> MorphismDatum( cat, h ) ) );
+      return NTuple( 5, OppositeCategory( cat ), MorphismDatum( cat, g ), MorphismDatum( cat, f ),
+          opposite( right ), opposite( left ) );
+  end,
+),
+
+YonedaProductWithGivenInjectiveResolutionSteps := rec(
+  filter_list := [ "category", "morphism", "morphism", "list_of_lists_of_morphisms", "list_of_lists_of_morphisms" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "YonedaProductWithGivenProjectiveResolutionSteps",
+  pre_function := function( cat, f, g, left, right )
+      if Length( left ) <> Length( right ) or not ForAll( Concatenation( left, right ), pair -> Length( pair ) = 2 ) then
+          return [ false, "expected equally many source and target resolution steps, each a pair of maps" ];
+      fi;
+      return [ true ];
+  end,
+  dual_preprocessor_func := function( cat, f, g, left, right )
+      local opposite;
+      opposite := steps -> List( steps, pair -> List( Reversed( pair ), h -> MorphismDatum( cat, h ) ) );
+      return NTuple( 5, OppositeCategory( cat ), MorphismDatum( cat, g ), MorphismDatum( cat, f ),
+          opposite( right ), opposite( left ) );
+  end,
+),
+
 YonedaProduct := rec(
   filter_list := [ "category", "list_of_objects", "integer", "integer", "list_of_elements_of_commutative_semiring_of_linear_structure", "list_of_elements_of_commutative_semiring_of_linear_structure" ],
   return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",

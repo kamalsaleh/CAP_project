@@ -11107,6 +11107,56 @@ InstallMethod( AddYonedaProduct,
     )
 );
 
+## YonedaProductWithGivenInjectiveResolutionSteps
+InstallMethod( AddYonedaProductWithGivenInjectiveResolutionSteps,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "YonedaProductWithGivenInjectiveResolutionSteps", category, func, -1 );
+    
+end );
+
+InstallMethod( AddYonedaProductWithGivenInjectiveResolutionSteps,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "YonedaProductWithGivenInjectiveResolutionSteps", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## YonedaProductWithGivenProjectiveResolutionSteps
+InstallMethod( AddYonedaProductWithGivenProjectiveResolutionSteps,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "YonedaProductWithGivenProjectiveResolutionSteps", category, func, -1 );
+    
+end );
+
+InstallMethod( AddYonedaProductWithGivenProjectiveResolutionSteps,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "YonedaProductWithGivenProjectiveResolutionSteps", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## ZeroMorphism
 InstallMethod( AddZeroMorphism,
                [ IsCapCategory, IsFunction ],

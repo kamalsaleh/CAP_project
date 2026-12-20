@@ -3231,18 +3231,30 @@ AddDerivationToCAP( DimensionOfExt,
     return Length( BasisOfExtByProjectives( cat, M, N, n ) );
 end : CategoryFilter := IsAbelianCategory );
 
-BindGlobal( "CAP_INTERNAL_PROJECTIVE_EXTENSIONS", function( cat, M, N, n, reps )
-    local steps, i, d, extension;
+BindGlobal( "CAP_INTERNAL_PROJECTIVE_STEPS", function( cat, M, n )
+    local steps, i, d;
 
-    if n = 0 or IsEmpty( reps ) then
-        return List( reps, f -> [ f ] );
-    fi;
     steps := [ ];
     for i in [ 1 .. n ] do
         d := ProjectiveResolutionStep( cat, M );
         Add( steps, d );
         M := Source( d[1] );
     od;
+    return steps;
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_PROJECTIVE_STEPS := [ [ "ProjectiveResolutionStep", 2 ] ],
+) );
+
+BindGlobal( "CAP_INTERNAL_PROJECTIVE_EXTENSIONS", function( cat, M, N, n, reps )
+    local steps, d, extension;
+
+    if n = 0 or IsEmpty( reps ) then
+        return List( reps, f -> [ f ] );
+    fi;
+    steps := CAP_INTERNAL_PROJECTIVE_STEPS( cat, M, n );
+    d := Last( steps );
     extension := function( f )
         local span, a, b, j, maps;
         span := [ d[1], f ];
@@ -3355,18 +3367,30 @@ AddDerivationToCAP( DimensionOfExt,
     return Length( BasisOfExtByInjectives( cat, M, N, n ) );
 end : CategoryFilter := IsAbelianCategory );
 
-BindGlobal( "CAP_INTERNAL_INJECTIVE_EXTENSIONS", function( cat, M, N, n, reps )
-    local steps, i, d, extension;
+BindGlobal( "CAP_INTERNAL_INJECTIVE_STEPS", function( cat, N, n )
+    local steps, i, d;
 
-    if n = 0 or IsEmpty( reps ) then
-        return List( reps, f -> [ f ] );
-    fi;
     steps := [ ];
     for i in [ 1 .. n ] do
         d := InjectiveResolutionStep( cat, N );
         Add( steps, d );
         N := Range( d[2] );
     od;
+    return steps;
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_INJECTIVE_STEPS := [ [ "InjectiveResolutionStep", 2 ] ],
+) );
+
+BindGlobal( "CAP_INTERNAL_INJECTIVE_EXTENSIONS", function( cat, M, N, n, reps )
+    local steps, d, extension;
+
+    if n = 0 or IsEmpty( reps ) then
+        return List( reps, f -> [ f ] );
+    fi;
+    steps := CAP_INTERNAL_INJECTIVE_STEPS( cat, N, n );
+    d := Last( steps );
     extension := function( f )
         local span, a, b, j, maps;
         span := [ d[2], f ];
@@ -3541,27 +3565,42 @@ AddDerivationToCAP( ExtensionFromCoefficients,
 end : CategoryFilter := IsAbelianCategory );
 
 ##
+AddDerivationToCAP( YonedaProductWithGivenProjectiveResolutionSteps,
+    "Compose representatives and retain the projective comparison maps",
+    [ [ PreCompose, 5 ],
+      [ ProjectiveLift, 2 ],
+      [ LiftAlongMonomorphism, 2 ] ],
+  function( cat, f, g, left, right )
+    local result, i, d, e, lift;
+
+    result := [ ];
+    for i in [ 1 .. Length( left ) ] do
+        d := left[i];
+        e := right[i];
+        lift := ProjectiveLift( cat, PreCompose( cat, d[2], f ), e[2] );
+        f := LiftAlongMonomorphism( cat, e[1], PreCompose( cat, d[1], lift ) );
+        Add( result, lift );
+        Add( result, f );
+    od;
+    Add( result, PreCompose( cat, f, g ) );
+    return result;
+end : CategoryFilter := IsAbelianCategory );
+
+##
 AddDerivationToCAP( YonedaProduct,
     "Compose classes by shifting along the projective resolution",
     [ [ ProjectiveRepresentativeFromExtCoefficients, 2 ],
       [ ProjectiveResolutionStep, 4 ],
-      [ PreCompose, 5 ],
-      [ ProjectiveLift, 2 ],
-      [ LiftAlongMonomorphism, 2 ],
+      [ YonedaProductWithGivenProjectiveResolutionSteps, 1 ],
       [ ExtCoefficientsOfProjectiveRepresentative, 1 ] ],
   function( cat, objects, m, n, alpha, beta )
-    local f, g, i, d, e, lift;
+    local f, g, steps;
 
     f := ProjectiveRepresentativeFromExtCoefficients( cat, objects[1], objects[2], m, alpha );
     g := ProjectiveRepresentativeFromExtCoefficients( cat, objects[2], objects[3], n, beta );
-    # Lift alpha n times to a map Omega^(m+n) X -> Omega^n Y.
-    for i in [ 1 .. n ] do
-        d := ProjectiveResolutionStep( cat, Source( f ) );
-        e := ProjectiveResolutionStep( cat, Range( f ) );
-        lift := ProjectiveLift( cat, PreCompose( cat, d[2], f ), e[2] );
-        f := LiftAlongMonomorphism( cat, e[1], PreCompose( cat, d[1], lift ) );
-    od;
-    return ExtCoefficientsOfProjectiveRepresentative( cat, objects[1], objects[3], m+n, PreCompose( cat, f, g ) );
+    steps := List( [ Source( f ), Range( f ) ], X -> CAP_INTERNAL_PROJECTIVE_STEPS( cat, X, n ) );
+    return ExtCoefficientsOfProjectiveRepresentative( cat, objects[1], objects[3], m+n,
+        Last( YonedaProductWithGivenProjectiveResolutionSteps( cat, f, g, steps[1], steps[2] ) ) );
 end : CategoryFilter := IsAbelianCategory );
 
 ##
@@ -3692,27 +3731,42 @@ AddDerivationToCAP( ExtensionFromCoefficients,
 end : CategoryFilter := IsAbelianCategory );
 
 ##
+AddDerivationToCAP( YonedaProductWithGivenInjectiveResolutionSteps,
+    "Compose representatives and retain the injective comparison maps",
+    [ [ PreCompose, 5 ],
+      [ InjectiveColift, 2 ],
+      [ ColiftAlongEpimorphism, 2 ] ],
+  function( cat, f, g, left, right )
+    local result, i, d, e, lift;
+
+    result := [ ];
+    for i in [ 1 .. Length( left ) ] do
+        d := left[i];
+        e := right[i];
+        lift := InjectiveColift( cat, d[1], PreCompose( cat, g, e[1] ) );
+        g := ColiftAlongEpimorphism( cat, d[2], PreCompose( cat, lift, e[2] ) );
+        Add( result, lift );
+        Add( result, g );
+    od;
+    Add( result, PreCompose( cat, f, g ) );
+    return result;
+end : CategoryFilter := IsAbelianCategory );
+
+##
 AddDerivationToCAP( YonedaProduct,
     "Compose classes by shifting along the injective resolution",
     [ [ InjectiveRepresentativeFromExtCoefficients, 2 ],
       [ InjectiveResolutionStep, 4 ],
-      [ PreCompose, 5 ],
-      [ InjectiveColift, 2 ],
-      [ ColiftAlongEpimorphism, 2 ],
+      [ YonedaProductWithGivenInjectiveResolutionSteps, 1 ],
       [ ExtCoefficientsOfInjectiveRepresentative, 1 ] ],
   function( cat, objects, m, n, alpha, beta )
-    local f, g, i, d, e, lift;
+    local f, g, steps;
 
     f := InjectiveRepresentativeFromExtCoefficients( cat, objects[1], objects[2], m, alpha );
     g := InjectiveRepresentativeFromExtCoefficients( cat, objects[2], objects[3], n, beta );
-    # Extend beta m times to a map Sigma^m Y -> Sigma^(m+n) Z.
-    for i in [ 1 .. m ] do
-        d := InjectiveResolutionStep( cat, Source( g ) );
-        e := InjectiveResolutionStep( cat, Range( g ) );
-        lift := InjectiveColift( cat, d[1], PreCompose( cat, g, e[1] ) );
-        g := ColiftAlongEpimorphism( cat, d[2], PreCompose( cat, lift, e[2] ) );
-    od;
-    return ExtCoefficientsOfInjectiveRepresentative( cat, objects[1], objects[3], m+n, PreCompose( cat, f, g ) );
+    steps := List( [ Source( g ), Range( g ) ], X -> CAP_INTERNAL_INJECTIVE_STEPS( cat, X, m ) );
+    return ExtCoefficientsOfInjectiveRepresentative( cat, objects[1], objects[3], m+n,
+        Last( YonedaProductWithGivenInjectiveResolutionSteps( cat, f, g, steps[1], steps[2] ) ) );
 end : CategoryFilter := IsAbelianCategory );
 
 ##

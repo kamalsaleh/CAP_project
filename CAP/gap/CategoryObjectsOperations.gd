@@ -872,3 +872,25 @@ DeclareOperation( "ExtensionFromCoefficients", [ IsCapCategoryObject, IsCapCateg
 #! @Arguments objects, m, n, alpha, beta
 #! @Returns a list of scalars
 DeclareOperation( "YonedaProduct", [ IsList, IsInt, IsInt, IsList, IsList ] );
+
+#! @Description
+#! Compose projective representatives <A>f</A> and <A>g</A> in this order.
+#! Supply the successive projective resolution steps at the source and range
+#! of <A>f</A>, one pair of maps per degree of <A>g</A>, starting at degree one.
+#! Each step follows the convention of <C>ProjectiveResolutionStep</C>.
+#! Return the lift and induced boundary map at each step in order,
+#! followed by the product representative. Empty lists give ordinary composition.
+#! @Arguments f, g, source_steps, target_steps
+#! @Returns a list of morphisms
+DeclareOperation( "YonedaProductWithGivenProjectiveResolutionSteps", [ IsCapCategoryMorphism, IsCapCategoryMorphism, IsList, IsList ] );
+
+#! @Description
+#! Compose injective representatives <A>f</A> and <A>g</A> in this order.
+#! Supply the successive injective resolution steps at the source and range
+#! of <A>g</A>, one pair of maps per degree of <A>f</A>, starting at degree one.
+#! Each step follows the convention of <C>InjectiveResolutionStep</C>.
+#! Return the colift and induced boundary map at each step in order,
+#! followed by the product representative. Empty lists give ordinary composition.
+#! @Arguments f, g, source_steps, target_steps
+#! @Returns a list of morphisms
+DeclareOperation( "YonedaProductWithGivenInjectiveResolutionSteps", [ IsCapCategoryMorphism, IsCapCategoryMorphism, IsList, IsList ] );
