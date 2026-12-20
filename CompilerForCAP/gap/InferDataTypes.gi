@@ -109,7 +109,7 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
     
     symbolic := First( input_types, t -> CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( t ) <> fail );
     # The existing list mapper infers its function with the actual element type.
-    if symbolic <> fail and not ( gvar = "List" and Length( input_types ) = 2
+    if symbolic <> fail and not ( gvar in [ "List", "ForAll", "ForAny" ] and Length( input_types ) = 2
         and input_types[1].filter = IsList and input_types[2].filter = IsFunction ) then
         return CAP_JIT_INTERNAL_SYMBOLIC_RESULT( gvar, input_types, CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( symbolic ) );
     fi;

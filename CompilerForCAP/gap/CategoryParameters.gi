@@ -25,7 +25,7 @@ InstallGlobalFunction( CapJitTypeOverCategoryParameter, function ( role, paramet
             element := role{[ 9 .. Length( role ) - 1 ]};
         fi;
         return CapJitDataTypeOfListOf( CapJitTypeOverCategoryParameter( element, parameter ) );
-    elif role in [ "bool", "integer", "list_of_integers" ] then
+    elif role in [ "bool", "integer", "list_of_integers", "arbitrary_list", "nonneg_integer_or_infinity" ] then
         return CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( role, false );
     fi;
     return fail;
@@ -157,10 +157,75 @@ BindGlobal( "CAP_JIT_INTERNAL_CATEGORY_PROJECTION", function ( name, types, para
     return CapJitTypeOverCategoryParameter( roles.(call.funcref.gvar), parameter );
 end );
 
+# A signature may return an input list's element type after checking its
+# nesting depth. Interpret only that syntax and verify every assertion.
+BindGlobal( "CAP_JIT_INTERNAL_LIST_ELEMENT_PROJECTION", function ( name, types )
+    local matches, fn, tree, stats, read, s, t;
+    if not IsBound( CAP_JIT_INTERNAL_TYPE_SIGNATURES.(name) )
+       or ForAny( CAP_JIT_INTERNAL_TYPE_SIGNATURES.(name), x -> x[1] = "any" ) then return fail; fi;
+    matches := Filtered( CAP_JIT_INTERNAL_TYPE_SIGNATURES.(name),
+        x -> IsSpecializationOfFilterList( x[1], List( types, y -> y.filter ) ) );
+    if Length( matches ) <> 1 then return fail; fi;
+    fn := matches[1][2];
+    if not IsFunction( fn ) or IsOperation( fn ) or IsKernelFunction( fn )
+       or NumberArgumentsFunction( fn ) <> 1 then return fail; fi;
+    tree := SYNTAX_TREE( fn );
+    if not IsBound( tree.stats.statements ) then return fail; fi;
+    stats := tree.stats.statements;
+    if IsEmpty( stats ) or Last( stats ).type <> "STAT_RETURN_OBJ" then return fail; fi;
+    read := function ( x )
+        local item;
+        if x.type = "EXPR_ELM_LIST" and x.list = rec( type := "EXPR_REF_LVAR", lvar := 1 )
+           and x.pos.type = "EXPR_INT" and x.pos.value in [ 1 .. Length( types ) ] then
+            return types[x.pos.value];
+        elif x.type = "EXPR_ELM_REC_NAME" and x.name = "element_type" then
+            item := read( x.record );
+            if item <> fail and item.filter = IsList and IsBound( item.element_type ) then return item.element_type; fi;
+        fi;
+        return fail;
+    end;
+    for s in stats{[ 1 .. Length( stats ) - 1 ]} do
+        if s.type <> "STAT_ASSERT_2ARGS" or s.condition.type <> "EXPR_EQ"
+           or s.condition.right <> rec( type := "EXPR_REF_GVAR", gvar := "IsList" )
+           or s.condition.left.type <> "EXPR_ELM_REC_NAME" or s.condition.left.name <> "filter" then return fail; fi;
+        t := read( s.condition.left.record );
+        if t = fail or t.filter <> IsList then return fail; fi;
+    od;
+    t := Last( stats ).obj;
+    if t.type <> "EXPR_ELM_REC_NAME" or t.name <> "element_type" then return fail; fi;
+    return read( t );
+end );
+
 # All category-bearing arguments must agree. Never instantiate a category,
 # infer equality from a shared filter, or call a category-dependent callback.
 InstallGlobalFunction( CAP_JIT_INTERNAL_SYMBOLIC_RESULT, function ( name, types, parameter )
-    local info, roles, output, i, required;
+    local info, roles, output, i, required, first, n;
+    n := Length( types );
+    if n = 1 and IsBoundGlobal( name ) and IsCategory( ValueGlobal( name ) ) then
+        return rec( filter := IsBool );
+    elif name = "{}" and n = 2 and types[1].filter = IsList
+         and types[2] = CapJitTypeOverCategoryParameter( "list_of_integers", parameter ) then
+        return types[1];
+    elif name = "Concatenation" and n = 1 and types[1].filter = IsList
+         and IsBound( types[1].element_type ) and types[1].element_type.filter = IsList then
+        return types[1].element_type;
+    elif name in [ "CreateCapCategoryObjectWithAttributes", "CreateCapCategoryMorphismWithAttributes" ] then
+        # The attributes may store cells of the base. Only the receiver and
+        # the endpoints determine the owner of the constructed cell.
+        if not IsOddInt( n ) or types[1] <> CapJitTypeOverCategoryParameter( "category", parameter ) then return fail; fi;
+        first := 2;
+        output := "object";
+        if name = "CreateCapCategoryMorphismWithAttributes" then
+            if n < 3 or types[2] <> CapJitTypeOverCategoryParameter( "object", parameter )
+               or types[3] <> types[2] then return fail; fi;
+            first := 4;
+            output := "morphism";
+        fi;
+        for i in [ first, first + 2 .. n - 1 ] do
+            if not IsSpecializationOfFilter( IsFunction, types[i].filter ) then return fail; fi;
+        od;
+        return CapJitTypeOverCategoryParameter( output, parameter );
+    fi;
     if name in [ "Source", "Range", "Target" ] then
         roles := [ "morphism" ];
         output := "object";
@@ -187,10 +252,26 @@ InstallGlobalFunction( CAP_JIT_INTERNAL_SYMBOLIC_RESULT, function ( name, types,
             roles := roles{[ 2 .. Length( roles ) ]};
         fi;
         output := info.return_type;
+    elif ValueOption( "CapJitSymbolicContext" ) <> fail and not IsBound( types[1].category_parameter )
+         and ForAny( types, t -> t.filter = IsList )
+         and ForAll( types, t -> CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( t ) in [ fail, parameter ] ) then
+        return CAP_JIT_INTERNAL_LIST_ELEMENT_PROJECTION( name, types );
     else
         return CAP_JIT_INTERNAL_CATEGORY_PROJECTION( name, types, parameter );
     fi;
-    if Length( roles ) <> Length( types ) then return fail; fi;
+    if Length( roles ) <> n then
+        # CAP may declare an additional arity through CapJitAddTypeSignature.
+        # Never use this fallback for a conflicting owner or a malformed
+        # call at the standard arity.
+        if ValueOption( "CapJitSymbolicContext" ) <> fail and n > 0
+           and types[1] = CapJitTypeOverCategoryParameter( "category", parameter )
+           and ForAll( types, t -> CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( t ) in [ fail, parameter ] )
+           and IsBound( CAP_JIT_INTERNAL_TYPE_SIGNATURES.(name) )
+           and ForAll( CAP_JIT_INTERNAL_TYPE_SIGNATURES.(name), s -> s[1] <> "any" ) then
+            return CAP_JIT_INTERNAL_CATEGORY_PROJECTION( name, types, parameter );
+        fi;
+        return fail;
+    fi;
     for i in [ 1 .. Length( roles ) ] do
         required := CapJitTypeOverCategoryParameter( roles[i], parameter );
         if required = fail or required <> types[i] then return fail; fi;

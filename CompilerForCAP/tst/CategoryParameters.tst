@@ -79,4 +79,31 @@ gap> infer17( "CapJitExampleTable", [ m17 ] : CapJitSymbolicContext := ctx19 ) =
 true
 gap> infer17( "CapJitExampleTable", [ role17( "object", other17 ) ] : CapJitSymbolicContext := ctx19 ) = fail;
 true
+gap> # Resolve generic list projections only when all declared guards hold.
+gap> DeclareGlobalFunction( "CapJitExampleFlatten" );
+gap> CapJitAddTypeSignature( "CapJitExampleFlatten", [ IsInt, IsList ],
+> function( inputs )
+>     Assert( 0, inputs[2].element_type.filter = IsList );
+>     return inputs[2].element_type;
+> end );
+gap> row110 := role17( "list_of_morphisms", a17 );;
+gap> infer17( "CapJitExampleFlatten", [ idx17, mat17 ] : CapJitSymbolicContext := ctx19 ) = row110;
+true
+gap> infer17( "CapJitExampleFlatten", [ idx17, row110 ] : CapJitSymbolicContext := ctx19 ) = fail;
+true
+gap> infer17( "Concatenation", [ mat17 ] ) = row110;
+true
+gap> infer17( "{}", [ row110, role17( "list_of_integers", a17 ) ] ) = row110;
+true
+gap> infer17( "{}", [ row110, row110 ] ) = fail;
+true
+gap> cat110 := role17( "category", a17 );;
+gap> infer17( "DirectSumFunctorial", [ cat110, row110 ] : CapJitSymbolicContext := ctx19 ) = m17;
+true
+gap> infer17( "DirectSumFunctorial", [ cat110, role17( "list_of_morphisms", other17 ) ] : CapJitSymbolicContext := ctx19 ) = fail;
+true
+gap> infer17( "CreateCapCategoryMorphismWithAttributes", [ cat110, o17, o17 ] ) = m17;
+true
+gap> infer17( "CreateCapCategoryMorphismWithAttributes", [ cat110, o17, role17( "object", other17 ) ] ) = fail;
+true
 gap> STOP_TEST( "CategoryParameters" );
