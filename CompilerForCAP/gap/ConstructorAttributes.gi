@@ -9,6 +9,10 @@ BindGlobal( "CAP_JIT_INTERNAL_CONSTRUCTOR_RETURN", function ( func, cat, inputs 
     tree := CapJitInlinedFunctionCalls( tree );
     tree := CapJitInlinedBindingsFully( tree );
     tree := CapJitInferredDataTypes( tree );
+    if ValueOption( "CapJitReturnSignature" ) = true then
+        if not IsBound( tree.data_type ) then return fail; fi;
+        return tree.data_type.signature[2];
+    fi;
     return tree.bindings.BINDING_RETURN_VALUE;
 end );
 
@@ -88,4 +92,64 @@ InstallGlobalFunction( "CapJitConstructorAttributes", function ( cat, op )
         return fail;
     fi;
     return result[2];
+end );
+
+BindGlobal( "CAP_JIT_INTERNAL_DATUM_BODY", function ( cat, name )
+    local func, inputs, tree;
+    func := cat!.operations.(name).func;
+    inputs := CAP_INTERNAL_GET_DATA_TYPES_FROM_STRINGS( CAP_INTERNAL_METHOD_NAME_RECORD.(name).filter_list, cat );
+    if fail in inputs then return fail; fi;
+    Add( CAP_JIT_INTERNAL_COMPILED_FUNCTIONS_STACK, func );
+    tree := CAP_JIT_INTERNAL_CONSTRUCTOR_RETURN( func, cat, inputs : CapJitReturnSignature := true );
+    Remove( CAP_JIT_INTERNAL_COMPILED_FUNCTIONS_STACK );
+    return tree;
+end );
+
+InstallGlobalFunction( "CapJitInferConstructorTypes", function ( categories, seeds )
+    local entries, rows, datum, lookup, pending, more, steps, e, name, op, r, stack, depth, options, item;
+    entries := List( categories, c -> rec( cat := c, types := rec(), inspected := [] ) );
+    rows := ShallowCopy( seeds );
+    steps := [];
+    datum := function ( cat, key )
+        local entry;
+        entry := First( entries, x -> IsIdenticalObj( x.cat, cat ) );
+        if entry = fail or not IsBound( entry.types.(key) ) then return fail; fi;
+        return entry.types.(key);
+    end;
+    lookup := CapJitConstructorAttributeLookup( rows );
+    stack := CAP_JIT_INTERNAL_COMPILED_FUNCTIONS_STACK;
+    repeat
+        pending := [];
+        more := [];
+        for e in entries do
+            for name in [ "ObjectDatum", "MorphismDatum" ] do
+                if ValueGlobal( Concatenation( name, "Type" ) )( e.cat ) = fail
+                   and not IsBound( e.types.(name) ) and IsBound( e.cat!.operations.(name) ) then
+                    depth := Length( stack );
+                    options := ShallowCopy( OptionsStack );
+                    r := CALL_WITH_CATCH( CAP_JIT_INTERNAL_DATUM_BODY, [ e.cat, name ]
+                        : CAPDatumFallback := datum, CapJitMissingType := lookup, CapJitProbing := true );
+                    if not r[1] then
+                        while Length( stack ) > depth do Remove( stack ); od;
+                        while not IsEmpty( OptionsStack ) do Remove( OptionsStack ); od;
+                        Append( OptionsStack, options );
+                    elif r[2] <> fail then
+                        Add( pending, [ e, name, r[2] ] );
+                    fi;
+                fi;
+            od;
+            for op in [ "ObjectConstructor", "MorphismConstructor" ] do
+                if op in e.inspected or not IsBound( e.cat!.operations.(op) ) then continue; fi;
+                r := CapJitConstructorAttributes( e.cat, op : CAPDatumFallback := datum );
+                if r <> fail and not IsEmpty( r ) then
+                    Add( e.inspected, op );
+                    Append( more, r );
+                fi;
+            od;
+        od;
+        for item in pending do item[1].types.(item[2]) := item[3]; od;
+        Append( rows, more );
+        Add( steps, [ Length( pending ), Length( more ) ] );
+    until IsEmpty( pending ) and IsEmpty( more );
+    return rec( datum := datum, lookup := lookup, rows := rows, steps := steps );
 end );

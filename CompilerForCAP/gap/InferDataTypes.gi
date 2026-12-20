@@ -153,6 +153,7 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
         if IsFunction( ValueOption( "CapJitMissingType" ) ) then
             output_type := ValueOption( "CapJitMissingType" )( gvar, input_types );
             if output_type <> fail then return output_type; fi;
+            if ValueOption( "CapJitProbing" ) = true then return fail; fi;
         fi;
         
         DisplayWithCurrentlyCompiledFunctionLocation( Concatenation( "WARNING: Could not find declaration of ", gvar, " (current input: ", String( input_filters ), ")" ) );
@@ -166,6 +167,7 @@ InstallGlobalFunction( "CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_I
         if IsFunction( ValueOption( "CapJitMissingType" ) ) then
             output_type := ValueOption( "CapJitMissingType" )( gvar, input_types );
             if output_type <> fail then return output_type; fi;
+            if ValueOption( "CapJitProbing" ) = true then return fail; fi;
         fi;
         
         DisplayWithCurrentlyCompiledFunctionLocation( Concatenation( "WARNING: Could not find matching declaration of ", gvar, " for input ", String( input_filters ) ) );

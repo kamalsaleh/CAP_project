@@ -25,4 +25,15 @@ gap> CAP_JIT_INTERNAL_GET_OUTPUT_TYPE_OF_GLOBAL_FUNCTION_BY_INPUT_TYPES( "CapJit
 true
 gap> IsBound( CAP_JIT_INTERNAL_TYPE_SIGNATURES.CapJitExampleDatum );
 false
+gap> AddMorphismDatum( c15, function( cat, m ) return CapJitExampleDatum( Source( m ) ); end );
+gap> DeclareAttribute( "CapJitExampleMapDatum", IsCapCategoryMorphism );;
+gap> AddMorphismConstructor( c15, function( cat, s, n, t )
+> return CreateCapCategoryMorphismWithAttributes( cat, s, t, CapJitExampleMapDatum, n ); end );
+gap> fp15 := CapJitInferConstructorTypes( [ c15 ], [] );;
+gap> fp15.steps;
+[ [ 0, 1 ], [ 1, 0 ], [ 0, 1 ], [ 0, 0 ] ]
+gap> fp15.datum( c15, "MorphismDatum" ).filter = IsInt;
+true
+gap> MorphismDatumType( c15 ) = fail;
+true
 gap> STOP_TEST( "ConstructorAttributes" );

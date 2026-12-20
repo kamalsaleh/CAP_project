@@ -19,3 +19,14 @@ DeclareGlobalFunction( "CapJitConstructorAttributes" );
 #! @Arguments rows
 #! @Returns a function
 DeclareGlobalFunction( "CapJitConstructorAttributeLookup" );
+
+#! @Description
+#! Propagate missing datum and constructor attribute types over a finite list
+#! of categories. Only the previous round supplies facts. No category is
+#! modified. Use the resulting datum and lookup functions as CAPDatumFallback
+#! and CapJitMissingType respectively. The second argument contains trusted
+#! attribute records, or an empty list. Use BreakOnError set to false when
+#! surveying unsupported constructor bodies in a batch.
+#! @Arguments categories, seeds
+#! @Returns a record
+DeclareGlobalFunction( "CapJitInferConstructorTypes" );
