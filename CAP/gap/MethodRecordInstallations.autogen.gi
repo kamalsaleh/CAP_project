@@ -378,6 +378,31 @@ InstallMethod( AddBasisOfIrreducibleMorphisms,
     )
 );
 
+## BasisOfRadicalLayerOfExternalHom
+InstallMethod( AddBasisOfRadicalLayerOfExternalHom,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfRadicalLayerOfExternalHom", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfRadicalLayerOfExternalHom,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfRadicalLayerOfExternalHom", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfRadicalOfExternalHom
 InstallMethod( AddBasisOfRadicalOfExternalHom,
                [ IsCapCategory, IsFunction ],
@@ -694,6 +719,31 @@ InstallMethod( AddCoefficientsOfMorphism,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "CoefficientsOfMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## CoefficientsOfMorphismModuloNextRadicalPower
+InstallMethod( AddCoefficientsOfMorphismModuloNextRadicalPower,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CoefficientsOfMorphismModuloNextRadicalPower", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCoefficientsOfMorphismModuloNextRadicalPower,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CoefficientsOfMorphismModuloNextRadicalPower", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

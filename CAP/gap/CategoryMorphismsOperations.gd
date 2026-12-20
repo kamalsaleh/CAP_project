@@ -1572,6 +1572,25 @@ DeclareOperation( "BasisOfRadicalOfExternalHom",
 DeclareProperty( "IsInRadical", IsCapCategoryMorphism );
 
 #! @Description
+#! Return ordered representatives of a basis of $J^n(a,b)/J^{n+1}(a,b)$
+#! for nonnegative <A>n</A>. Here $J^0$ is the full external Hom.
+#! The generic derivation puts the identity first for a nonzero object in
+#! degree zero and uses <C>BasisOfIrreducibleMorphisms</C> in degree one.
+#! @Arguments a, b, n
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfRadicalLayerOfExternalHom",
+                  [ IsCapCategoryObject, IsCapCategoryObject, IsInt ] );
+
+#! @Description
+#! Given a morphism <A>f</A> in $J^n$, return its coordinates modulo
+#! $J^{n+1}$ in the basis chosen by <C>BasisOfRadicalLayerOfExternalHom</C>.
+#! The empty list represents the unique class in a zero-dimensional layer.
+#! @Arguments f, n
+#! @Returns a list of scalars
+DeclareOperation( "CoefficientsOfMorphismModuloNextRadicalPower",
+                  [ IsCapCategoryMorphism, IsInt ] );
+
+#! @Description
 #! Return a basis of the <A>n</A>-th power of the categorical radical
 #! from <A>a</A> to <A>b</A>. The zeroth power is the full external Hom.
 #! For positive powers the generic construction uses all intermediate

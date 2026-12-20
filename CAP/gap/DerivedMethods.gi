@@ -4688,30 +4688,16 @@ AddDerivationToCAP( IsInRadicalPower,
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
-##
-AddDerivationToCAP( BasisOfIrreducibleMorphisms,
-                    "Extend a basis of the radical square by radical morphisms",
-                    [ [ BasisOfRadicalOfExternalHom, 1 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
-                      [ CoefficientsOfMorphism, 2 ] ],
-
-  function( cat, a, b )
-    local radical, square, rows, pivots, result, f, row, i, pivot;
-
-    radical := BasisOfRadicalOfExternalHom( cat, a, b );
-    if IsEmpty( radical ) then
-        return [ ];
-    fi;
-    square := BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 );
-    if IsEmpty( square ) then
-        return radical;
-    fi;
+# Extend the denominator basis without changing the chosen lifts.
+BindGlobal( "CAP_INTERNAL_RADICAL_COMPLEMENT", function( cat, denominator, candidates )
+    local rows, pivots, result, f, row, i, pivot;
 
     # Reduce only the coordinates. Preserve the chosen morphisms and
-    # their order even when the radical square is not a coordinate space.
+    # their order even when the denominator is not a coordinate space.
     rows := [ ];
     pivots := [ ];
     result := [ ];
-    for f in Concatenation( square, radical ) do
+    for f in Concatenation( denominator, candidates ) do
         row := CoefficientsOfMorphism( cat, f );
         for i in [ 1 .. Length( rows ) ] do
             if not IsZero( row[pivots[i]] ) then
@@ -4722,12 +4708,54 @@ AddDerivationToCAP( BasisOfIrreducibleMorphisms,
         if pivot <> fail then
             Add( pivots, pivot );
             Add( rows, row[pivot]^-1 * row );
-            if Length( rows ) > Length( square ) then
+            if Length( rows ) > Length( denominator ) then
                 Add( result, f );
             fi;
         fi;
     od;
     return result;
+
+end );
+
+BindGlobal( "CAP_INTERNAL_RADICAL_COORDINATES", function( cat, f, representatives, denominator, message )
+    local rows, coeffs;
+
+    rows := List( Concatenation( representatives, denominator ), g -> CoefficientsOfMorphism( cat, g ) );
+    if IsEmpty( rows ) then
+        if IsZeroForMorphisms( cat, f ) then
+            return [ ];
+        fi;
+        Error( message );
+    fi;
+
+    coeffs := SolutionMat( rows, CoefficientsOfMorphism( cat, f ) );
+    if coeffs = fail then
+        Error( message );
+    fi;
+    return coeffs{[ 1 .. Length( representatives ) ]};
+
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_RADICAL_COMPLEMENT := [ [ "CoefficientsOfMorphism", 2 ] ],
+    CAP_INTERNAL_RADICAL_COORDINATES := [ [ "CoefficientsOfMorphism", 3 ], [ "IsZeroForMorphisms", 1 ] ],
+) );
+
+##
+AddDerivationToCAP( BasisOfIrreducibleMorphisms,
+                    "Extend a basis of the radical square by radical morphisms",
+                    [ [ BasisOfRadicalOfExternalHom, 1 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
+                      [ CoefficientsOfMorphism, 2 ] ],
+
+  function( cat, a, b )
+    local radical;
+
+    radical := BasisOfRadicalOfExternalHom( cat, a, b );
+    if IsEmpty( radical ) then
+        return [ ];
+    fi;
+    return CAP_INTERNAL_RADICAL_COMPLEMENT( cat,
+        BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 ), radical );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
@@ -4738,25 +4766,52 @@ AddDerivationToCAP( CoefficientsOfMorphismModuloRadicalSquare,
                       [ CoefficientsOfMorphism, 3 ], [ IsZeroForMorphisms, 1 ] ],
 
   function( cat, f )
-    local a, b, representatives, square, rows, coeffs;
+    local a, b;
 
     a := Source( f );
     b := Range( f );
-    representatives := BasisOfIrreducibleMorphisms( cat, a, b );
-    square := BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 );
-    rows := List( Concatenation( representatives, square ), g -> CoefficientsOfMorphism( cat, g ) );
-    if IsEmpty( rows ) then
-        if IsZeroForMorphisms( cat, f ) then
-            return [ ];
-        fi;
-        Error( "expected a radical morphism" );
-    fi;
+    return CAP_INTERNAL_RADICAL_COORDINATES( cat, f,
+        BasisOfIrreducibleMorphisms( cat, a, b ),
+        BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 ), "expected a radical morphism" );
 
-    coeffs := SolutionMat( rows, CoefficientsOfMorphism( cat, f ) );
-    if coeffs = fail then
-        Error( "expected a radical morphism" );
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+##
+AddDerivationToCAP( BasisOfRadicalLayerOfExternalHom,
+                    "Choose lifts of a basis of each successive radical quotient",
+                    [ [ BasisOfRadicalPowerOfExternalHom, 2 ], [ BasisOfIrreducibleMorphisms, 1 ],
+                      [ IsEqualForObjects, 1 ], [ IdentityMorphism, 1 ], [ CoefficientsOfMorphism, 2 ] ],
+  function( cat, a, b, n )
+    local candidates;
+
+    if n = 1 then
+        return BasisOfIrreducibleMorphisms( cat, a, b );
     fi;
-    return coeffs{[ 1 .. Length( representatives ) ]};
+    candidates := BasisOfRadicalPowerOfExternalHom( cat, a, b, n );
+    if IsEmpty( candidates ) then
+        return [ ];
+    fi;
+    if n = 0 and IsEqualForObjects( cat, a, b ) then
+        candidates := Concatenation( [ IdentityMorphism( cat, a ) ], candidates );
+    fi;
+    return CAP_INTERNAL_RADICAL_COMPLEMENT( cat,
+        BasisOfRadicalPowerOfExternalHom( cat, a, b, n + 1 ), candidates );
+
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+##
+AddDerivationToCAP( CoefficientsOfMorphismModuloNextRadicalPower,
+                    "Express a morphism in its chosen radical layer",
+                    [ [ BasisOfRadicalLayerOfExternalHom, 1 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
+                      [ CoefficientsOfMorphism, 3 ], [ IsZeroForMorphisms, 1 ] ],
+  function( cat, f, n )
+    local a, b;
+
+    a := Source( f );
+    b := Range( f );
+    return CAP_INTERNAL_RADICAL_COORDINATES( cat, f,
+        BasisOfRadicalLayerOfExternalHom( cat, a, b, n ),
+        BasisOfRadicalPowerOfExternalHom( cat, a, b, n + 1 ), "expected a morphism in the given radical power" );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 

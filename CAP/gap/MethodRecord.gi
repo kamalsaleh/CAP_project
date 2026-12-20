@@ -4250,6 +4250,34 @@ IsInRadical := rec(
   dual_operation := "IsInRadical",
 ),
 
+BasisOfRadicalLayerOfExternalHom := rec(
+  filter_list := [ "category", "object", "object", "integer" ],
+  pre_function := function( cat, a, b, n )
+      if n < 0 then
+          return [ false, "the radical exponent must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  return_type := "list_of_morphisms",
+  dual_operation := "BasisOfRadicalLayerOfExternalHom",
+  dual_preprocessor_func := function( cat, a, b, n )
+      return NTuple( 4, OppositeCategory( cat ), ObjectDatum( cat, b ), ObjectDatum( cat, a ), n );
+  end,
+),
+
+CoefficientsOfMorphismModuloNextRadicalPower := rec(
+  filter_list := [ "category", "morphism", "integer" ],
+  pre_function := function( cat, f, n )
+      if n < 0 then
+          return [ false, "the radical exponent must be nonnegative" ];
+      fi;
+      return [ true ];
+  end,
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_postprocessor_func := IdFunc,
+  dual_operation := "CoefficientsOfMorphismModuloNextRadicalPower",
+),
+
 BasisOfRadicalPowerOfExternalHom := rec(
   filter_list := [ "category", "object", "object", "integer" ],
   pre_function := function( cat, a, b, n )
