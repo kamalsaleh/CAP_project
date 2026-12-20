@@ -72,4 +72,12 @@ gap> List( plans114, p -> p.factory ) = [ "CreateCapCategory", "Reinterpretation
 true
 gap> plans114[1].assignments[1].property = "IsAdditiveCategory" and plans114[2].inherit = rec( kind := "argument", index := 1 );
 true
+gap> traits115 := CapJitConstructorTraits( [ "IsAbelianCategory", "IsAdditiveCategory", "MissingTestFilter115" ] );;
+gap> traits115.unavailable = [ "MissingTestFilter115" ] and "IsAdditiveCategory" in traits115.entries.IsAbelianCategory.properties;
+true
+gap> path115 := Filename( DirectoryTemporary(), "overloads.gi" );;
+gap> PrintTo( path115, "InstallMethod( IdentityMorphism, [ IsAdditiveCategory ], IdFunc ); InstallOtherMethod( IdentityMorphism, [ IsAbelianCategory ], IdFunc );" );;
+gap> family115 := CapJitConstructorOverloads( path115, "IdentityMorphism", "IdFunc" );;
+gap> List( family115.methods, m -> m.dominates ) = [ [], [ 1 ] ] and IsEmpty( family115.rejected );
+true
 gap> STOP_TEST( "InstallationPlans" );

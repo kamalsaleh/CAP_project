@@ -54,3 +54,4 @@ ReadPackage( "CompilerForCAP", "gap/ProofAssistant.gd" );
 ReadPackage( "CompilerForCAP", "gap/ConstructorAttributes.gd" );
 ReadPackage( "CompilerForCAP", "gap/CategoryParameters.gd" );
 ReadPackage( "CompilerForCAP", "gap/InstallationPlans.gd" );
+ReadPackage( "CompilerForCAP", "gap/ConstructorSpecialization.gd" );
