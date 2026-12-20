@@ -66,6 +66,7 @@ ReadPackage( "CAP", "gap/CategoryConstructor.gd" );
 ReadPackage( "CAP", "gap/TerminalCategory.gd" );
 
 ReadPackage( "CAP", "gap/FiniteSkeletalDiscreteCategory.gd" );
+ReadPackage( "CAP", "gap/TruncatedYonedaCategory.gd" );
 
 ReadPackage( "CAP", "gap/ReinterpretationOfCategory.gd" );
 
