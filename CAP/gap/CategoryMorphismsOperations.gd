@@ -1992,3 +1992,21 @@ DeclareAttribute( "SomeReductionBySplitEpiSummand_MorphismToInputRange",
 #! @Arguments alpha
 DeclareAttribute( "SomeReductionBySplitEpiSummand_MorphismFromInputRange",
                   IsCapCategoryMorphism );
+
+#! @Description
+#! Return the first independent subsequence spanning the supplied maps from a to b.
+#! @Arguments a, b, maps
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfSpanOfMorphisms", [ IsCapCategoryObject, IsCapCategoryObject, IsList ] );
+
+#! @Description
+#! Return the first independent subsequence of candidates modulo the span of subspace in Hom(a,b). Both lists may contain redundant maps.
+#! @Arguments a, b, subspace, candidates
+#! @Returns a list of morphisms
+DeclareOperation( "BasisOfComplementOfSubspaceOfExternalHom", [ IsCapCategoryObject, IsCapCategoryObject, IsList, IsList ] );
+
+#! @Description
+#! Express the class of f in the supplied basis modulo the span of subspace. The basis must be independent modulo this span and contain the class of f in its span.
+#! @Arguments f, subspace, basis
+#! @Returns a list of scalars
+DeclareOperation( "CoefficientsOfMorphismModuloSubspace", [ IsCapCategoryMorphism, IsList, IsList ] );

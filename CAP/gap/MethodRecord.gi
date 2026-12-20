@@ -4237,6 +4237,47 @@ BasisOfExternalHom := rec(
   dual_arguments_reversed := true
 ),
 
+BasisOfSpanOfMorphisms := rec(
+  filter_list := [ "category", "object", "object", "list_of_morphisms" ],
+  return_type := "list_of_morphisms",
+  dual_preprocessor_func := function( arg )
+      local list;
+      list := CAP_INTERNAL_OPPOSITE_RECURSIVE( arg );
+      return NTuple( 4, list[1], list[3], list[2], list[4] );
+  end,
+  dual_operation := "BasisOfSpanOfMorphisms",
+),
+
+BasisOfComplementOfSubspaceOfExternalHom := rec(
+  filter_list := [ "category", "object", "object", "list_of_morphisms", "list_of_morphisms" ],
+  return_type := "list_of_morphisms",
+  dual_preprocessor_func := function( arg )
+      local list;
+      list := CAP_INTERNAL_OPPOSITE_RECURSIVE( arg );
+      return NTuple( 5, list[1], list[3], list[2], list[4], list[5] );
+  end,
+  dual_operation := "BasisOfComplementOfSubspaceOfExternalHom",
+),
+
+CoefficientsOfMorphismModuloSubspace := rec(
+  filter_list := [ "category", "morphism", "list_of_morphisms", "list_of_morphisms" ],
+  return_type := "list_of_elements_of_commutative_semiring_of_linear_structure",
+  dual_postprocessor_func := IdFunc,
+  dual_operation := "CoefficientsOfMorphismModuloSubspace",
+),
+
+ComponentsOfMinimalRightAlmostSplitMorphism := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "ComponentsOfMinimalLeftAlmostSplitMorphism",
+),
+
+ComponentsOfMinimalLeftAlmostSplitMorphism := rec(
+  filter_list := [ "category", "object" ],
+  return_type := "list_of_morphisms",
+  dual_operation := "ComponentsOfMinimalRightAlmostSplitMorphism",
+),
+
 BasisOfRadicalOfExternalHom := rec(
   filter_list := [ "category", "object", "object" ],
   return_type := "list_of_morphisms",

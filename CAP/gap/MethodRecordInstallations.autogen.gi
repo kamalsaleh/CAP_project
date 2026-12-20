@@ -328,6 +328,31 @@ InstallMethod( AddAuslanderReitenTranslateOrFail,
     )
 );
 
+## BasisOfComplementOfSubspaceOfExternalHom
+InstallMethod( AddBasisOfComplementOfSubspaceOfExternalHom,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfComplementOfSubspaceOfExternalHom", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfComplementOfSubspaceOfExternalHom,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfComplementOfSubspaceOfExternalHom", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
 ## BasisOfExternalHom
 InstallMethod( AddBasisOfExternalHom,
                [ IsCapCategory, IsFunction ],
@@ -523,6 +548,31 @@ InstallMethod( AddBasisOfSolutionsOfHomogeneousLinearSystemInLinearCategory,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "BasisOfSolutionsOfHomogeneousLinearSystemInLinearCategory", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## BasisOfSpanOfMorphisms
+InstallMethod( AddBasisOfSpanOfMorphisms,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "BasisOfSpanOfMorphisms", category, func, -1 );
+    
+end );
+
+InstallMethod( AddBasisOfSpanOfMorphisms,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "BasisOfSpanOfMorphisms", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -819,6 +869,31 @@ InstallMethod( AddCoefficientsOfMorphismModuloRadicalSquare,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "CoefficientsOfMorphismModuloRadicalSquare", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## CoefficientsOfMorphismModuloSubspace
+InstallMethod( AddCoefficientsOfMorphismModuloSubspace,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "CoefficientsOfMorphismModuloSubspace", category, func, -1 );
+    
+end );
+
+InstallMethod( AddCoefficientsOfMorphismModuloSubspace,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "CoefficientsOfMorphismModuloSubspace", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )
@@ -1630,6 +1705,56 @@ InstallMethod( AddComponentOfMorphismIntoDirectSum,
         function( CAP_NAMED_ARGUMENTS, category, func, weight )
             
             AddCapOperation( "ComponentOfMorphismIntoDirectSum", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## ComponentsOfMinimalLeftAlmostSplitMorphism
+InstallMethod( AddComponentsOfMinimalLeftAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ComponentsOfMinimalLeftAlmostSplitMorphism", category, func, -1 );
+    
+end );
+
+InstallMethod( AddComponentsOfMinimalLeftAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ComponentsOfMinimalLeftAlmostSplitMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
+            
+        end
+    )
+);
+
+## ComponentsOfMinimalRightAlmostSplitMorphism
+InstallMethod( AddComponentsOfMinimalRightAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction ],
+               
+  function( category, func )
+    
+    AddCapOperation( "ComponentsOfMinimalRightAlmostSplitMorphism", category, func, -1 );
+    
+end );
+
+InstallMethod( AddComponentsOfMinimalRightAlmostSplitMorphism,
+               [ IsCapCategory, IsFunction, IsInt ],
+               
+    FunctionWithNamedArguments(
+        [
+            [ "IsPrecompiledDerivation", false ],
+        ],
+        function( CAP_NAMED_ARGUMENTS, category, func, weight )
+            
+            AddCapOperation( "ComponentsOfMinimalRightAlmostSplitMorphism", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
             
         end
     )

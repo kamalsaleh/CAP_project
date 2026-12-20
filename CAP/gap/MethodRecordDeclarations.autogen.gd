@@ -241,6 +241,25 @@ DeclareOperation( "AddAuslanderReitenTranslateOrFail",
 #! @Description
 #! The arguments are a category $C$ and a function $F$.
 #! This operation adds the given function $F$
+#! to the category for the basic operation `BasisOfComplementOfSubspaceOfExternalHom`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4, arg5 ) \mapsto \mathtt{BasisOfComplementOfSubspaceOfExternalHom}(arg2, arg3, arg4, arg5)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddBasisOfComplementOfSubspaceOfExternalHom",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddBasisOfComplementOfSubspaceOfExternalHom",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
 #! to the category for the basic operation `BasisOfExternalHom`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight = less complex = faster execution).
@@ -385,6 +404,25 @@ DeclareOperation( "AddBasisOfSolutionsOfHomogeneousLinearSystemInLinearCategory"
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddBasisOfSolutionsOfHomogeneousLinearSystemInLinearCategory",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `BasisOfSpanOfMorphisms`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt{BasisOfSpanOfMorphisms}(arg2, arg3, arg4)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddBasisOfSpanOfMorphisms",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddBasisOfSpanOfMorphisms",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -575,6 +613,25 @@ DeclareOperation( "AddCoefficientsOfMorphismModuloRadicalSquare",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddCoefficientsOfMorphismModuloRadicalSquare",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `CoefficientsOfMorphismModuloSubspace`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt{CoefficientsOfMorphismModuloSubspace}(arg2, arg3, arg4)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddCoefficientsOfMorphismModuloSubspace",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddCoefficientsOfMorphismModuloSubspace",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 
@@ -1069,6 +1126,44 @@ DeclareOperation( "AddComponentOfMorphismIntoDirectSum",
 
 #! @Arguments C, F, weight
 DeclareOperation( "AddComponentOfMorphismIntoDirectSum",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ComponentsOfMinimalLeftAlmostSplitMorphism`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{ComponentsOfMinimalLeftAlmostSplitMorphism}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddComponentsOfMinimalLeftAlmostSplitMorphism",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddComponentsOfMinimalLeftAlmostSplitMorphism",
+                  [ IsCapCategory, IsFunction, IsInt ] );
+#! @EndGroup
+
+
+#! @BeginGroup
+#! @Description
+#! The arguments are a category $C$ and a function $F$.
+#! This operation adds the given function $F$
+#! to the category for the basic operation `ComponentsOfMinimalRightAlmostSplitMorphism`.
+#! Optionally, a weight (default: 100) can be specified which should roughly correspond
+#! to the computational complexity of the function (lower weight = less complex = faster execution).
+#! $F: ( arg2 ) \mapsto \mathtt{ComponentsOfMinimalRightAlmostSplitMorphism}(arg2)$.
+#! @Returns nothing
+#! @Arguments C, F
+DeclareOperation( "AddComponentsOfMinimalRightAlmostSplitMorphism",
+                  [ IsCapCategory, IsFunction ] );
+
+#! @Arguments C, F, weight
+DeclareOperation( "AddComponentsOfMinimalRightAlmostSplitMorphism",
                   [ IsCapCategory, IsFunction, IsInt ] );
 #! @EndGroup
 

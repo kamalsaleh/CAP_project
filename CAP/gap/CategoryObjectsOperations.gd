@@ -740,3 +740,15 @@ DeclareAttribute( "ProjectiveDimension",
 #! @Arguments A
 DeclareAttribute( "InjectiveDimension",
                   IsCapCategoryObject );
+
+#! @Description
+#! Return the incoming components at an indecomposable a, one per generator over the source residue division algebras.
+#! @Arguments a
+#! @Returns a list of morphisms
+DeclareAttribute( "ComponentsOfMinimalRightAlmostSplitMorphism", IsCapCategoryObject );
+
+#! @Description
+#! Return the outgoing components at an indecomposable a, one per generator over the target residue division algebras.
+#! @Arguments a
+#! @Returns a list of morphisms
+DeclareAttribute( "ComponentsOfMinimalLeftAlmostSplitMorphism", IsCapCategoryObject );

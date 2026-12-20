@@ -4700,15 +4700,20 @@ AddDerivationToCAP( IsInRadicalPower,
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
 # Extend the denominator basis without changing the chosen lifts.
-BindGlobal( "CAP_INTERNAL_RADICAL_COMPLEMENT", function( cat, denominator, candidates )
-    local rows, pivots, result, f, row, i, pivot;
+AddDerivationToCAP( BasisOfComplementOfSubspaceOfExternalHom,
+    "Select independent lifts by reducing coordinates modulo the supplied generators",
+    [ [ CoefficientsOfMorphism, 2 ] ],
+  function( cat, a, b, denominator, candidates )
+    local rows, pivots, result, maps, h, f, row, i, pivot;
 
     # Reduce only the coordinates. Preserve the chosen morphisms and
     # their order even when the denominator is not a coordinate space.
     rows := [ ];
     pivots := [ ];
     result := [ ];
-    for f in Concatenation( denominator, candidates ) do
+    maps := Concatenation( denominator, candidates );
+    for h in [ 1 .. Length( maps ) ] do
+        f := maps[h];
         row := CoefficientsOfMorphism( cat, f );
         for i in [ 1 .. Length( rows ) ] do
             if not IsZero( row[pivots[i]] ) then
@@ -4719,20 +4724,28 @@ BindGlobal( "CAP_INTERNAL_RADICAL_COMPLEMENT", function( cat, denominator, candi
         if pivot <> fail then
             Add( pivots, pivot );
             Add( rows, row[pivot]^-1 * row );
-            if Length( rows ) > Length( denominator ) then
+            if h > Length( denominator ) then
                 Add( result, f );
             fi;
         fi;
     od;
     return result;
 
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+AddDerivationToCAP( BasisOfSpanOfMorphisms,
+    "Select a basis modulo the zero subspace",
+    [ [ BasisOfComplementOfSubspaceOfExternalHom, 1 ] ],
+  function( cat, a, b, maps )
+    return BasisOfComplementOfSubspaceOfExternalHom( cat, a, b, [ ], maps );
 end );
 
-BindGlobal( "CAP_INTERNAL_RADICAL_COORDINATES", function( cat, f, representatives, denominator, message )
+# Keep the more specific domain errors in the radical specializations.
+BindGlobal( "CAP_INTERNAL_SUBSPACE_COORDINATES", function( cat, f, denominator, representatives, message )
     local rows, coeffs;
 
     rows := List( Concatenation( representatives, denominator ), g -> CoefficientsOfMorphism( cat, g ) );
-    if IsEmpty( rows ) then
+    if IsEmpty( rows ) or IsEmpty( rows[1] ) then
         if IsZeroForMorphisms( cat, f ) then
             return [ ];
         fi;
@@ -4748,9 +4761,16 @@ BindGlobal( "CAP_INTERNAL_RADICAL_COORDINATES", function( cat, f, representative
 end );
 
 CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
-    CAP_INTERNAL_RADICAL_COMPLEMENT := [ [ "CoefficientsOfMorphism", 2 ] ],
-    CAP_INTERNAL_RADICAL_COORDINATES := [ [ "CoefficientsOfMorphism", 3 ], [ "IsZeroForMorphisms", 1 ] ],
+    CAP_INTERNAL_SUBSPACE_COORDINATES := [ [ "CoefficientsOfMorphism", 3 ], [ "IsZeroForMorphisms", 1 ] ],
 ) );
+
+AddDerivationToCAP( CoefficientsOfMorphismModuloSubspace,
+    "Solve for the coefficients of a class modulo the supplied generators",
+    [ [ CoefficientsOfMorphism, 3 ], [ IsZeroForMorphisms, 1 ] ],
+  function( cat, f, denominator, representatives )
+    return CAP_INTERNAL_SUBSPACE_COORDINATES( cat, f, denominator, representatives,
+        "the supplied classes do not span this morphism modulo the subspace" );
+end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
 # Restrict the radical of End(a + b) to the (a,b) corner. This also
 # works with a supplied endomorphism radical and no linear combinations.
@@ -4766,7 +4786,7 @@ BindGlobal( "CAP_INTERNAL_RADICAL_CORNER", function( cat, a, b )
     fi;
     inc := InjectionOfCofactorOfDirectSumWithGivenDirectSum( cat, pair, 1, sum );
     proj := ProjectionInFactorOfDirectSumWithGivenDirectSum( cat, pair, 2, sum );
-    return CAP_INTERNAL_RADICAL_COMPLEMENT( cat, [ ], List( radical,
+    return BasisOfSpanOfMorphisms( cat, a, b, List( radical,
         f -> PreCompose( cat, PreCompose( cat, inc, f ), proj ) ) );
 end );
 
@@ -4775,7 +4795,7 @@ CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
         [ "DirectSum", 1 ], [ "BasisOfJacobsonRadicalOfEndomorphismAlgebra", 8 ],
         [ "InjectionOfCofactorOfDirectSumWithGivenDirectSum", 1 ],
         [ "ProjectionInFactorOfDirectSumWithGivenDirectSum", 1 ],
-        [ "CoefficientsOfMorphism", 2 ], [ "PreCompose", 2 ] ],
+        [ "BasisOfSpanOfMorphisms", 1 ], [ "PreCompose", 2 ] ],
 ) );
 
 ##
@@ -4784,7 +4804,7 @@ AddDerivationToCAP( BasisOfRadicalOfExternalHom,
                     [ [ DirectSum, 1 ], [ BasisOfJacobsonRadicalOfEndomorphismAlgebra, 8 ],
                       [ InjectionOfCofactorOfDirectSumWithGivenDirectSum, 1 ],
                       [ ProjectionInFactorOfDirectSumWithGivenDirectSum, 1 ],
-                      [ CoefficientsOfMorphism, 2 ], [ PreCompose, 2 ] ],
+                      [ BasisOfSpanOfMorphisms, 1 ], [ PreCompose, 2 ] ],
   function( cat, a, b )
     return CAP_INTERNAL_RADICAL_CORNER( cat, a, b );
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
@@ -4793,7 +4813,7 @@ end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 AddDerivationToCAP( BasisOfIrreducibleMorphisms,
                     "Extend a basis of the radical square by radical morphisms",
                     [ [ BasisOfRadicalOfExternalHom, 1 ], [ BasisOfRadicalPowerOfExternalHom, 1 ],
-                      [ CoefficientsOfMorphism, 2 ] ],
+                      [ BasisOfComplementOfSubspaceOfExternalHom, 1 ] ],
 
   function( cat, a, b )
     local radical;
@@ -4802,7 +4822,7 @@ AddDerivationToCAP( BasisOfIrreducibleMorphisms,
     if IsEmpty( radical ) then
         return [ ];
     fi;
-    return CAP_INTERNAL_RADICAL_COMPLEMENT( cat,
+    return BasisOfComplementOfSubspaceOfExternalHom( cat, a, b,
         BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 ), radical );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
@@ -4818,9 +4838,9 @@ AddDerivationToCAP( CoefficientsOfMorphismModuloRadicalSquare,
 
     a := Source( f );
     b := Range( f );
-    return CAP_INTERNAL_RADICAL_COORDINATES( cat, f,
-        BasisOfIrreducibleMorphisms( cat, a, b ),
-        BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 ), "expected a radical morphism" );
+    return CAP_INTERNAL_SUBSPACE_COORDINATES( cat, f,
+        BasisOfRadicalPowerOfExternalHom( cat, a, b, 2 ), BasisOfIrreducibleMorphisms( cat, a, b ),
+        "expected a radical morphism" );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
@@ -4828,7 +4848,7 @@ end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 AddDerivationToCAP( BasisOfRadicalLayerOfExternalHom,
                     "Choose lifts of a basis of each successive radical quotient",
                     [ [ BasisOfRadicalPowerOfExternalHom, 2 ], [ BasisOfIrreducibleMorphisms, 1 ],
-                      [ IsEqualForObjects, 1 ], [ IdentityMorphism, 1 ], [ CoefficientsOfMorphism, 2 ] ],
+                      [ IsEqualForObjects, 1 ], [ IdentityMorphism, 1 ], [ BasisOfComplementOfSubspaceOfExternalHom, 1 ] ],
   function( cat, a, b, n )
     local candidates;
 
@@ -4842,7 +4862,7 @@ AddDerivationToCAP( BasisOfRadicalLayerOfExternalHom,
     if n = 0 and IsEqualForObjects( cat, a, b ) then
         candidates := Concatenation( [ IdentityMorphism( cat, a ) ], candidates );
     fi;
-    return CAP_INTERNAL_RADICAL_COMPLEMENT( cat,
+    return BasisOfComplementOfSubspaceOfExternalHom( cat, a, b,
         BasisOfRadicalPowerOfExternalHom( cat, a, b, n + 1 ), candidates );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
@@ -4857,9 +4877,9 @@ AddDerivationToCAP( CoefficientsOfMorphismModuloNextRadicalPower,
 
     a := Source( f );
     b := Range( f );
-    return CAP_INTERNAL_RADICAL_COORDINATES( cat, f,
-        BasisOfRadicalLayerOfExternalHom( cat, a, b, n ),
-        BasisOfRadicalPowerOfExternalHom( cat, a, b, n + 1 ), "expected a morphism in the given radical power" );
+    return CAP_INTERNAL_SUBSPACE_COORDINATES( cat, f,
+        BasisOfRadicalPowerOfExternalHom( cat, a, b, n + 1 ), BasisOfRadicalLayerOfExternalHom( cat, a, b, n ),
+        "expected a morphism in the given radical power" );
 
 end : CategoryFilter := cat -> CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 # A finite generating family ensures nilpotence. A single Hom can have
@@ -5008,23 +5028,12 @@ BindGlobal( "CAP_INTERNAL_INDEPENDENT_ORBIT_INDICES", function( matrices )
     return selected;
 end );
 
-# In a Krull-Schmidt category every indecomposable occurs among additive
-# generators up to isomorphism. Two indecomposables are isomorphic exactly
-# when their Hom space is strictly larger than its radical.
-BindGlobal( "CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS", function( cat, a, right )
-    local representatives, x, components;
+BindGlobal( "CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS", function( cat, a, right, representatives )
+    local components;
 
     if not IsIndecomposableObject( cat, a ) then
         Error( "expected an indecomposable object" );
     fi;
-    representatives := [ ];
-    for x in AdditiveGenerators( cat ) do
-        if IsIndecomposableObject( cat, x ) and ForAll( representatives, y ->
-            Length( BasisOfExternalHom( cat, x, y ) ) = Length( BasisOfRadicalOfExternalHom( cat, x, y ) ) ) then
-            Add( representatives, x );
-        fi;
-    od;
-
     components := function( x )
         local basis, ends, matrices;
 
@@ -5052,45 +5061,99 @@ end );
 
 CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
     CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS := [
+        [ "IsIndecomposableObject", 1 ],
+        [ "BasisOfExternalHom", 1 ], [ "BasisOfRadicalOfExternalHom", 1 ],
+        [ "BasisOfIrreducibleMorphisms", 2 ], [ "PreCompose", 2 ],
+        [ "CoefficientsOfMorphismModuloRadicalSquare", 1 ] ],
+) );
+
+# Retain a path independent of certification for categories in which
+# certification itself needs almost split morphisms.
+BindGlobal( "CAP_INTERNAL_AR_COMPONENTS_FROM_GENERATORS", function( cat, a, right )
+    local representatives, x;
+
+    representatives := [ ];
+    for x in AdditiveGenerators( cat ) do
+        if IsIndecomposableObject( cat, x ) and ForAll( representatives, y ->
+            Length( BasisOfExternalHom( cat, x, y ) ) = Length( BasisOfRadicalOfExternalHom( cat, x, y ) ) ) then
+            Add( representatives, x );
+        fi;
+    od;
+
+    return CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS( cat, a, right, representatives );
+end );
+
+CAP_INTERNAL_ADD_REPLACEMENTS_FOR_METHOD_RECORD( rec(
+    CAP_INTERNAL_AR_COMPONENTS_FROM_GENERATORS := [
         [ "AdditiveGenerators", 1 ], [ "IsIndecomposableObject", 2 ],
         [ "BasisOfExternalHom", 2 ], [ "BasisOfRadicalOfExternalHom", 2 ],
         [ "BasisOfIrreducibleMorphisms", 2 ], [ "PreCompose", 2 ],
         [ "CoefficientsOfMorphismModuloRadicalSquare", 1 ] ],
 ) );
 
-##
+AddDerivationToCAP( ComponentsOfMinimalRightAlmostSplitMorphism,
+    "Choose independent right almost split components using CertifiedAdditiveGenerators",
+    [ [ CertifiedAdditiveGenerators, 1 ], [ IsIndecomposableObject, 1 ],
+      [ BasisOfExternalHom, 1 ], [ BasisOfRadicalOfExternalHom, 1 ],
+      [ BasisOfIrreducibleMorphisms, 2 ], [ PreCompose, 2 ],
+      [ CoefficientsOfMorphismModuloRadicalSquare, 1 ] ],
+  function( cat, a )
+    return CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS( cat, a, true, CertifiedAdditiveGenerators( cat ) );
+end : CategoryFilter := cat -> HasIsKrullSchmidtCategory( cat ) and IsKrullSchmidtCategory( cat )
+          and CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
+AddDerivationToCAP( ComponentsOfMinimalRightAlmostSplitMorphism,
+    "Choose independent right almost split components using AdditiveGenerators",
+    [ [ AdditiveGenerators, 1 ], [ IsIndecomposableObject, 2 ],
+      [ BasisOfExternalHom, 2 ], [ BasisOfRadicalOfExternalHom, 2 ],
+      [ BasisOfIrreducibleMorphisms, 2 ], [ PreCompose, 2 ],
+      [ CoefficientsOfMorphismModuloRadicalSquare, 1 ] ],
+  function( cat, a )
+    return CAP_INTERNAL_AR_COMPONENTS_FROM_GENERATORS( cat, a, true );
+end : CategoryFilter := cat -> HasIsKrullSchmidtCategory( cat ) and IsKrullSchmidtCategory( cat )
+          and CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+
 AddDerivationToCAP( MinimalRightAlmostSplitMorphism,
-                    "Assemble a minimal right almost split morphism from irreducible components",
-                    [ [ AdditiveGenerators, 1 ], [ IsIndecomposableObject, 2 ],
-                      [ BasisOfExternalHom, 2 ], [ BasisOfRadicalOfExternalHom, 2 ],
-                      [ BasisOfIrreducibleMorphisms, 2 ], [ PreCompose, 2 ],
-                      [ CoefficientsOfMorphismModuloRadicalSquare, 1 ], [ UniversalMorphismFromDirectSum, 1 ] ],
-
+    "Assemble a minimal right almost split morphism from its components",
+    [ [ ComponentsOfMinimalRightAlmostSplitMorphism, 1 ], [ UniversalMorphismFromDirectSum, 1 ] ],
   function( cat, a )
     local maps;
 
-    maps := CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS( cat, a, true );
+    maps := ComponentsOfMinimalRightAlmostSplitMorphism( cat, a );
     return UniversalMorphismFromDirectSum( cat, List( maps, Source ), a, maps );
+end );
 
+AddDerivationToCAP( ComponentsOfMinimalLeftAlmostSplitMorphism,
+    "Choose independent left almost split components using CertifiedAdditiveGenerators",
+    [ [ CertifiedAdditiveGenerators, 1 ], [ IsIndecomposableObject, 1 ],
+      [ BasisOfExternalHom, 1 ], [ BasisOfRadicalOfExternalHom, 1 ],
+      [ BasisOfIrreducibleMorphisms, 2 ], [ PreCompose, 2 ],
+      [ CoefficientsOfMorphismModuloRadicalSquare, 1 ] ],
+  function( cat, a )
+    return CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS( cat, a, false, CertifiedAdditiveGenerators( cat ) );
 end : CategoryFilter := cat -> HasIsKrullSchmidtCategory( cat ) and IsKrullSchmidtCategory( cat )
           and CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
-##
-AddDerivationToCAP( MinimalLeftAlmostSplitMorphism,
-                    "Assemble a minimal left almost split morphism from irreducible components",
-                    [ [ AdditiveGenerators, 1 ], [ IsIndecomposableObject, 2 ],
-                      [ BasisOfExternalHom, 2 ], [ BasisOfRadicalOfExternalHom, 2 ],
-                      [ BasisOfIrreducibleMorphisms, 2 ], [ PreCompose, 2 ],
-                      [ CoefficientsOfMorphismModuloRadicalSquare, 1 ], [ UniversalMorphismIntoDirectSum, 1 ] ],
+AddDerivationToCAP( ComponentsOfMinimalLeftAlmostSplitMorphism,
+    "Choose independent left almost split components using AdditiveGenerators",
+    [ [ AdditiveGenerators, 1 ], [ IsIndecomposableObject, 2 ],
+      [ BasisOfExternalHom, 2 ], [ BasisOfRadicalOfExternalHom, 2 ],
+      [ BasisOfIrreducibleMorphisms, 2 ], [ PreCompose, 2 ],
+      [ CoefficientsOfMorphismModuloRadicalSquare, 1 ] ],
+  function( cat, a )
+    return CAP_INTERNAL_AR_COMPONENTS_FROM_GENERATORS( cat, a, false );
+end : CategoryFilter := cat -> HasIsKrullSchmidtCategory( cat ) and IsKrullSchmidtCategory( cat )
+          and CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
 
+AddDerivationToCAP( MinimalLeftAlmostSplitMorphism,
+    "Assemble a minimal left almost split morphism from its components",
+    [ [ ComponentsOfMinimalLeftAlmostSplitMorphism, 1 ], [ UniversalMorphismIntoDirectSum, 1 ] ],
   function( cat, a )
     local maps;
 
-    maps := CAP_INTERNAL_ALMOST_SPLIT_COMPONENTS( cat, a, false );
+    maps := ComponentsOfMinimalLeftAlmostSplitMorphism( cat, a );
     return UniversalMorphismIntoDirectSum( cat, List( maps, Range ), a, maps );
-
-end : CategoryFilter := cat -> HasIsKrullSchmidtCategory( cat ) and IsKrullSchmidtCategory( cat )
-          and CAP_INTERNAL_RADICAL_FIELD( cat ) <> fail );
+end );
 
 ##
 AddDerivationToCAP( AlmostSplitSequenceEndingInOrFail,
