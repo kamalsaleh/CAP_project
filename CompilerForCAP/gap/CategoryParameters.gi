@@ -40,7 +40,7 @@ end );
 # Use the known instance only to select a signature by its filters.
 # The result is derived syntactically, without calling the signature.
 BindGlobal( "CAP_JIT_INTERNAL_CONTEXT_PROJECTION", function ( name, types, parameter, context )
-    local index, filters, t, role, sigs, fn, tree, call, arg, roles, projection, target, foreign, guard;
+    local index, filters, t, role, sigs, fn, tree, call, arg, roles, projection, target, foreign, guard, layers, result;
     index := PositionProperty( context, x -> x.parameter = parameter );
     if index = fail or not IsBound( types[1].category_parameter ) then return fail; fi;
     filters := [];
@@ -52,7 +52,11 @@ BindGlobal( "CAP_JIT_INTERNAL_CONTEXT_PROJECTION", function ( name, types, param
             role := First( [ "category", "object", "morphism", "twocell" ],
                 r -> t = CapJitTypeOverCategoryParameter( r, target.parameter ) );
             if role = fail then return fail; fi;
-            Add( filters, CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( role, target.cat ).filter );
+            if IsBound( target.filters ) then
+                Add( filters, target.filters[Position( [ "category", "object", "morphism", "twocell" ], role )] );
+            else
+                Add( filters, CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( role, target.cat ).filter );
+            fi;
         else
             Add( filters, t.filter );
         fi;
@@ -70,6 +74,12 @@ BindGlobal( "CAP_JIT_INTERNAL_CONTEXT_PROJECTION", function ( name, types, param
     if not IsBound( tree.stats.statements ) or not Length( tree.stats.statements ) in [ 1, 2 ]
        or Last( tree.stats.statements ).type <> "STAT_RETURN_OBJ" then return fail; fi;
     call := Last( tree.stats.statements ).obj;
+    layers := 0;
+    while IsBound( context[index].filters ) and call.type = "EXPR_FUNCCALL_1ARGS"
+          and call.funcref.type = "EXPR_REF_GVAR" and call.funcref.gvar = "CapJitDataTypeOfListOf" do
+        layers := layers + 1;
+        call := call.args[1];
+    od;
     roles := rec( CapJitDataTypeOfCategory := "category", CapJitDataTypeOfObjectOfCategory := "object",
                   CapJitDataTypeOfMorphismOfCategory := "morphism", CapJitDataTypeOfTwoCellOfCategory := "twocell" );
     if call.type <> "EXPR_FUNCCALL_1ARGS" or call.funcref.type <> "EXPR_REF_GVAR"
@@ -85,7 +95,10 @@ BindGlobal( "CAP_JIT_INTERNAL_CONTEXT_PROJECTION", function ( name, types, param
            or guard.condition.args <> [ projection ] or guard.condition.funcref.type <> "EXPR_REF_GVAR"
            or not IsBoundGlobal( guard.condition.funcref.gvar ) then return fail; fi;
         guard := ValueGlobal( guard.condition.funcref.gvar );
-        if not IsFilter( guard ) or not IS_SUBSET_FLAGS( FlagsType( TypeObj( context[index].cat ) ), FLAGS_FILTER( guard ) ) then return fail; fi;
+        if not IsFilter( guard ) then return fail; fi;
+        if IsBound( context[index].filters ) then
+            if not IsSpecializationOfFilter( guard, context[index].filters[1] ) then return fail; fi;
+        elif not IS_SUBSET_FLAGS( FlagsType( TypeObj( context[index].cat ) ), FLAGS_FILTER( guard ) ) then return fail; fi;
     fi;
     arg := call.args[1];
     if foreign then
@@ -99,13 +112,19 @@ BindGlobal( "CAP_JIT_INTERNAL_CONTEXT_PROJECTION", function ( name, types, param
         else return fail;
         fi;
     fi;
-    if arg = projection then return CapJitTypeOverCategoryParameter( role, parameter ); fi;
-    if not foreign and index < Length( context ) and arg.type = "EXPR_FUNCCALL_1ARGS"
+    if arg = projection then
+        result := CapJitTypeOverCategoryParameter( role, parameter );
+    elif not foreign and index < Length( context ) and arg.type = "EXPR_FUNCCALL_1ARGS"
        and arg.funcref.type = "EXPR_REF_GVAR" and arg.funcref.gvar = "UnderlyingCategory"
        and arg.args = [ projection ] then
-        return CapJitTypeOverCategoryParameter( role, context[index+1].parameter );
+        result := CapJitTypeOverCategoryParameter( role, context[index+1].parameter );
+    else return fail;
     fi;
-    return fail;
+    while layers > 0 do
+        result := CapJitDataTypeOfListOf( result );
+        layers := layers - 1;
+    od;
+    return result;
 end );
 
 # Recognize only a single direct return of a CapJit type constructor
@@ -274,4 +293,187 @@ InstallGlobalFunction( CapJitAbstractCategoryOperation, function ( cat, name )
     tree := CapJitInferredDataTypes( tree : CapJitSymbolicContext := context );
     return rec( tree := tree, parameters := List( context, x -> x.parameter ),
         captures := List( captures, i -> i - 1 ) );
+end );
+
+# Read direct category constructors as data. Never execute the constructor,
+# its installer, or a type signature callback.
+InstallGlobalFunction( CapJitConstructorPlan, function ( path, operation )
+    local call, select, tree, creates, ctor, assign, receiver, links, input,
+          filters, installers, fn, base, methods, visit, requirements, guard,
+          name, matches, body, node, key, candidate, flatten, statements, writes, inst, base_assignment;
+    call := function ( x )
+        if IsRecord( x ) and IsBound( x.funcref ) and IsBound( x.funcref.gvar ) then
+            return x.funcref.gvar;
+        fi;
+        return "";
+    end;
+    select := function ( root, pred )
+        local walk, result;
+        result := [];
+        walk := function ( x )
+            local k;
+            if IsRecord( x ) then
+                if pred( x ) then Add( result, x ); fi;
+                for k in RecNames( x ) do walk( x.(k) ); od;
+            elif IsList( x ) and not IsString( x ) then
+                for k in [ 1 .. Length( x ) ] do
+                    if IsBound( x[k] ) then walk( x[k] ); fi;
+                od;
+            fi;
+        end;
+        walk( root );
+        return result;
+    end;
+    tree := SYNTAX_TREE( ReadAsFunction( path ) );
+    creates := select( tree, x -> call( x ) = "FunctionWithNamedArguments" and
+        Length( select( x, y -> call( y ) = "CreateCapCategory" ) ) = 1 );
+    if Length( creates ) <> 1 then return fail; fi;
+    ctor := Last( creates[1].args );
+    if not IsBound( ctor.stats ) or not IsBound( ctor.stats.statements ) then return fail; fi;
+    flatten := function ( x )
+        if StartsWith( x.type, "STAT_SEQ" ) then return Concatenation( List( x.statements, flatten ) ); fi;
+        return [ x ];
+    end;
+    # Local positions are meaningful only in their defining lexical scope.
+    writes := function ( scope, slot )
+        local scan;
+        scan := function ( x, depth )
+            if IsRecord( x ) then
+                if IsBound( x.type ) and x.type = "EXPR_FUNC" then depth := depth + 1; fi;
+                if IsBound( x.lvar ) and depth = 0 and x.lvar = slot and x.type <> "EXPR_REF_LVAR" then return 1; fi;
+                if IsBound( x.hvar ) and x.hvar = depth * 65536 + slot and x.type <> "EXPR_REF_HVAR" then return 1; fi;
+                return Sum( RecNames( x ), k -> scan( x.(k), depth ) );
+            elif IsList( x ) and not IsString( x ) then
+                return Sum( x, y -> scan( y, depth ) );
+            fi;
+            return 0;
+        end;
+        return scan( scope.stats, 0 );
+    end;
+    statements := flatten( ctor.stats );
+    assign := First( statements, x -> x.type = "STAT_ASS_LVAR" and call( x.rhs ) = "CreateCapCategory" );
+    if assign = fail or Length( assign.rhs.args ) <> 5 then return fail; fi;
+    receiver := rec( type := "EXPR_REF_LVAR", lvar := assign.lvar );
+    links := Filtered( statements, x -> call( x ) = "SetUnderlyingCategory" and x.args[1] = receiver );
+    if Length( links ) <> 1 then return fail; fi;
+    input := links[1].args[2];
+    if input.type <> "EXPR_REF_LVAR" or input.lvar > ctor.narg or input.lvar = assign.lvar
+       or writes( ctor, input.lvar ) <> 0 or writes( ctor, assign.lvar ) <> 1
+       or Position( statements, assign ) >= Position( statements, links[1] ) then return fail; fi;
+    filters := assign.rhs.args{[ 2 .. 5 ]};
+    if not ForAll( filters, x -> x.type = "EXPR_REF_GVAR" and IsBoundGlobal( x.gvar ) and IsFilter( ValueGlobal( x.gvar ) ) ) then return fail; fi;
+    installers := select( tree, x -> call( x ) = "InstallGlobalFunction" and IsBound( x.args[1].gvar )
+        and ForAny( statements, y -> call( y ) = x.args[1].gvar and y.args = [ receiver ] )
+        and not IsEmpty( select( x, y -> call( y ) = Concatenation( "Add", operation ) ) ) );
+    if Length( installers ) <> 1 then return fail; fi;
+    inst := Filtered( statements, x -> call( x ) = installers[1].args[1].gvar and x.args = [ receiver ] );
+    if Length( inst ) <> 1 or Position( statements, links[1] ) >= Position( statements, inst[1] ) then return fail; fi;
+    fn := installers[1].args[2];
+    if not IsBound( fn.narg ) or fn.narg <> 1 or fn.variadic then return fail; fi;
+    matches := Filtered( flatten( fn.stats ), x -> x.type = "STAT_ASS_LVAR" and call( x.rhs ) = "UnderlyingCategory"
+        and x.rhs.args = [ rec( type := "EXPR_REF_LVAR", lvar := 1 ) ] );
+    if Length( matches ) <> 1 then return fail; fi;
+    base_assignment := matches[1];
+    base := base_assignment.lvar;
+    if writes( fn, base ) <> 1 or writes( fn, 1 ) <> 0 then return fail; fi;
+    statements := flatten( fn.stats );
+    guard := function ( x )
+        local l, r;
+        if x.type = "EXPR_AND" then
+            l := guard( x.left ); r := guard( x.right );
+            if l <> fail and r <> fail then return Concatenation( l, r ); fi;
+        elif call( x ) = "CanCompute" and Length( x.args ) = 2 and x.args[1] = rec( type := "EXPR_REF_LVAR", lvar := base )
+             and x.args[2].type = "EXPR_STRING" then return [ x.args[2].value ];
+        fi;
+        return fail;
+    end;
+    methods := rec();
+    for name in Set( [ operation, "ObjectDatum", "MorphismDatum" ] ) do
+        key := Concatenation( "Add", name );
+        matches := select( fn, x -> call( x ) = key );
+        if Length( matches ) <> 1 then return fail; fi;
+        candidate := matches[1];
+        if PositionProperty( statements, x -> not IsEmpty( select( x, y -> call( y ) = key ) ) )
+           <= Position( statements, base_assignment ) then return fail; fi;
+        if Length( candidate.args ) <> 2 or candidate.args[1] <> rec( type := "EXPR_REF_LVAR", lvar := 1 )
+           or candidate.args[2].type <> "EXPR_FUNC" then return fail; fi;
+        requirements := [];
+        body := fn.stats;
+        while body <> candidate do
+            if StartsWith( body.type, "STAT_SEQ" ) then
+                body := First( body.statements, x -> not IsEmpty( select( x, y -> call( y ) = key ) ) );
+                if body = fail then return fail; fi;
+            elif StartsWith( body.type, "STAT_IF" ) and Length( body.branches ) = 1 then
+                node := guard( body.branches[1].condition );
+                if node = fail then return fail; fi;
+                Append( requirements, node );
+                body := body.branches[1].body;
+            else return fail;
+            fi;
+        od;
+        body := StructuralCopy( candidate.args[2] );
+        if body.narg < 1 or writes( body, 1 ) <> 0 then return fail; fi;
+        # Only direct captures of the installer base are supported. Refuse
+        # nested external captures rather than guessing a lexical binding.
+        visit := function ( x, depth )
+            local k;
+            if IsRecord( x ) then
+                if IsBound( x.type ) and x.type = "EXPR_FUNC" then depth := depth + 1; fi;
+                if IsBound( x.hvar ) and QuoInt( x.hvar, 65536 ) >= depth then
+                    if depth <> 1 or x.type <> "EXPR_REF_HVAR" or x.hvar <> 65536 + base then return false; fi;
+                    Unbind( x.hvar );
+                    x.type := "EXPR_FUNCCALL_1ARGS";
+                    x.funcref := rec( type := "EXPR_REF_GVAR", gvar := "UnderlyingCategory" );
+                    x.args := [ rec( type := "EXPR_REF_LVAR", lvar := 1 ) ];
+                fi;
+                return ForAll( RecNames( x ), k -> visit( x.(k), depth ) );
+            elif IsList( x ) and not IsString( x ) then
+                return ForAll( x, y -> visit( y, depth ) );
+            fi;
+            return true;
+        end;
+        if not visit( body, 0 ) then return fail; fi;
+        methods.(name) := rec( body := body, requirements := requirements );
+    od;
+    return rec( base_argument := input.lvar, filters := List( filters, x -> ValueGlobal( x.gvar ) ), methods := methods );
+end );
+
+InstallGlobalFunction( CapJitCompileConstructorOperation, function ( plan, operation )
+    local context, infer, obj, mor, tree, expected, p;
+    if plan = fail or not IsBound( plan.methods.(operation) ) then return fail; fi;
+    context := [ rec( filters := plan.filters, parameter := CapJitCategoryParameter() ),
+                 rec( filters := [ IsCapCategory, IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryTwoCell ],
+                      parameter := CapJitCategoryParameter() ) ];
+    infer := function ( name )
+        local args, t;
+        if not IsBound( CAP_INTERNAL_METHOD_NAME_RECORD.(name) ) then return fail; fi;
+        args := List( CAP_INTERNAL_METHOD_NAME_RECORD.(name).filter_list,
+            r -> CapJitTypeOverCategoryParameter( r, context[1].parameter ) );
+        if fail in args then return fail; fi;
+        t := ENHANCED_SYNTAX_TREE( SYNTAX_TREE_CODE( plan.methods.(name).body ) );
+        if t.narg <> Length( args ) or t.variadic then return fail; fi;
+        t.data_type := rec( filter := IsFunction, signature := [ args, fail ] );
+        t := CapJitResolvedGlobalVariables( t );
+        t := CapJitInlinedArguments( t );
+        t := CapJitInlinedFunctionCalls( t );
+        t := CapJitInlinedBindingsFully( t );
+        t := CapJitInferredDataTypes( t : CapJitSymbolicContext := context );
+        if not IsBound( t.data_type ) or t.data_type.signature[2] = fail then return fail; fi;
+        return t;
+    end;
+    obj := infer( "ObjectDatum" );
+    mor := infer( "MorphismDatum" );
+    if obj = fail or mor = fail then return fail; fi;
+    obj := obj.data_type.signature[2];
+    mor := mor.data_type.signature[2];
+    if CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( obj ) <> context[2].parameter
+       or CAP_JIT_INTERNAL_PARAMETER_OF_TYPE( mor ) <> context[2].parameter then return fail; fi;
+    p := CapJitCategoryParameterWithDataTypes( obj, mor );
+    context[1].parameter := p;
+    tree := infer( operation );
+    if tree = fail then return fail; fi;
+    expected := CapJitTypeOverCategoryParameter( CAP_INTERNAL_METHOD_NAME_RECORD.(operation).return_type, p );
+    if tree.data_type.signature[2] <> expected then return fail; fi;
+    return rec( tree := CapJitResolvedOperations( tree ), parameters := [ p, context[2].parameter ],
+        requirements := Union( List( RecNames( plan.methods ), n -> plan.methods.(n).requirements ) ) );
 end );

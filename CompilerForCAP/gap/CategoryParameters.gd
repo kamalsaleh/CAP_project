@@ -35,3 +35,17 @@ DeclareGlobalFunction( "CapJitCategoryParameterWithDataTypes" );
 #! @Returns a record or fail
 DeclareGlobalFunction( "CapJitAbstractCategoryOperation" );
 DeclareGlobalFunction( "CAP_JIT_INTERNAL_ABSTRACT_TYPE" );
+
+#! @Description
+#! Read a single direct constructor from a GAP file and identify its base
+#! argument, filters, datum callbacks and guarded operation registration.
+#! @Arguments path, operation
+#! @Returns a record or fail
+DeclareGlobalFunction( "CapJitConstructorPlan" );
+
+#! @Description
+#! Infer the datum types and compile an operation over a fresh abstract
+#! underlying category. The caller must enforce the returned requirements.
+#! @Arguments plan, operation
+#! @Returns a record or fail
+DeclareGlobalFunction( "CapJitCompileConstructorOperation" );

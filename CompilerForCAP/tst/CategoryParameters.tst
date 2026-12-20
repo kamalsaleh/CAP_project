@@ -64,4 +64,19 @@ gap> outside18 := CreateCapCategory( "outside" );;
 gap> AddPreCompose( outside18, make18( receiver18 ) );;
 gap> CapJitAbstractCategoryOperation( outside18, "PreCompose" ) = fail;
 true
+gap> # Resolve a nested signature with only declaration filters, without a category instance.
+gap> DeclareOperation( "CapJitExampleTable", [ IsCapCategoryObject ] );;
+gap> CapJitAddTypeSignature( "CapJitExampleTable", [ IsCapCategoryObject ],
+> function( inputs )
+>     Assert( 0, IsCapCategory( inputs[1].category ) );
+>     return CapJitDataTypeOfListOf( CapJitDataTypeOfListOf(
+>         CapJitDataTypeOfMorphismOfCategory( inputs[1].category ) ) );
+> end );
+gap> ctx19 := [ rec( parameter := a17, filters := [ IsCapCategory, IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryTwoCell ] ) ];;
+gap> infer17( "CapJitExampleTable", [ o17 ] : CapJitSymbolicContext := ctx19 ) = role17( "list_of_lists_of_morphisms", a17 );
+true
+gap> infer17( "CapJitExampleTable", [ m17 ] : CapJitSymbolicContext := ctx19 ) = fail;
+true
+gap> infer17( "CapJitExampleTable", [ role17( "object", other17 ) ] : CapJitSymbolicContext := ctx19 ) = fail;
+true
 gap> STOP_TEST( "CategoryParameters" );
