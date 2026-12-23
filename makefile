@@ -73,6 +73,11 @@ doc_ToricSheaves:
 	$(MAKE) -C ToricSheaves doc
 
 ################################
+PJ_PACKAGES := CAP ActionsForCAP AdditiveClosuresForCAP AttributeCategoryForCAP CartesianCategories CompilerForCAP ComplexesAndFilteredObjectsForCAP FinSetsForCAP FreydCategoriesForCAP GeneralizedMorphismsForCAP GradedModulePresentationsForCAP GroupRepresentationsForCAP GroupsAsCategoriesForCAP HomologicalAlgebraForCAP InternalExteriorAlgebraForCAP LinearAlgebraForCAP LinearClosuresForCAP ModulePresentationsForCAP ModulesOverLocalRingsForCAP MonoidalCategories Toposes ToricSheaves
+.PHONY: test-parallel test-failed
+test-parallel test-failed: doc
+	python3 $(firstword $(PJ_PACKAGES))/tst/parallel_tests.py $(PJ_PACKAGES) $(if $(filter test-failed,$@),--failed)
+
 test: doc test_CAP test_ActionsForCAP test_AdditiveClosuresForCAP test_AttributeCategoryForCAP test_CartesianCategories test_CompilerForCAP test_ComplexesAndFilteredObjectsForCAP test_FinSetsForCAP test_FreydCategoriesForCAP test_GeneralizedMorphismsForCAP test_GradedModulePresentationsForCAP test_GroupRepresentationsForCAP test_GroupsAsCategoriesForCAP test_HomologicalAlgebraForCAP test_InternalExteriorAlgebraForCAP test_LinearAlgebraForCAP test_LinearClosuresForCAP test_ModulePresentationsForCAP test_ModulesOverLocalRingsForCAP test_MonoidalCategories test_Toposes test_ToricSheaves
 
 test_CAP:
