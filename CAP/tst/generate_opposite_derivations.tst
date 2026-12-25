@@ -499,6 +499,5 @@ gap> if not IsExistingFileInPackageForHomalg( "CAP", "DerivedMethods.autogen.gi"
 
 #@fi
 
-#
-gap> STOP_TEST( "generate_opposite_derivations" );
 # drop_example_in_Julia
+gap> STOP_TEST( "generate_opposite_derivations" );
