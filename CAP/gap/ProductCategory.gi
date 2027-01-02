@@ -171,8 +171,10 @@ BindGlobal( "CAP_INTERNAL_INSTALL_PRODUCT_ADDS_FROM_CATEGORY",
                     fi;
                     
                     if not ForAll( [ 1 .. l ] , i ->
-                                   IsList( product_args[i] ) and Length( product_args[i] ) = 1 and IsCapCategoryCell( product_args[i][1] ) and
-                                   IsIdenticalObj( factors[i], CapCategory( product_args[i][1] ) ) ) then
+                                   IsList( product_args[i] ) and
+                                   ForAll( product_args[i], a ->
+                                           IsCapCategoryCell( a ) and
+                                           IsIdenticalObj( factors[i], CapCategory( a ) ) ) ) then
                         
                         return false;
                         
