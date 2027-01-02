@@ -16,11 +16,22 @@ InstallTrueMethod( IsDiscreteCategory, IsTerminalCategory );
 InstallGlobalFunction( FiniteSkeletalDiscreteCategory,
                        
   FunctionWithNamedArguments(
-  [
+  [ 
+    [ "range_cat", fail ],
     [ "FinalizeCategory", true ],
-  ],
+    ],
   function( CAP_NAMED_ARGUMENTS, list_of_gap_objects )
     local name, D;
+    
+    if IsInt( list_of_gap_objects ) then
+        
+        list_of_gap_objects := [ 0 .. list_of_gap_objects - 1 ];
+        
+    elif not IsList( list_of_gap_objects ) then
+        
+        Error( "the argument `list_of_gap_objects` must either be a list of GAP objects or an integer\n" );
+        
+    fi;
     
     name := Concatenation( "FiniteSkeletalDiscreteCategory( ", String( list_of_gap_objects ), " )" );
     
@@ -37,6 +48,10 @@ InstallGlobalFunction( FiniteSkeletalDiscreteCategory,
     D!.compiler_hints := rec( category_attribute_names := [ "UnderlyingListOfGapObjects" ] );
     
     SetUnderlyingListOfGapObjects( D, list_of_gap_objects );
+    
+    SetIsCategoryWithDecidableLifts( D, true );
+    
+    SetIsCategoryWithDecidableColifts( D, true );
     
     SetIsFiniteCategory( D, true );
     
@@ -115,12 +130,20 @@ InstallGlobalFunction( FiniteSkeletalDiscreteCategory,
     end );
     
     ##
+    AddIsHomSetInhabited( D,
+      function( D, source, target )
+          
+          return IsEqualForObjects( D, source, target );
+          
+    end );
+    
+    ##
     AddIsEqualForMorphisms( D,
       function( D, morphism_1, morphism_2 )
         
         return true;
         
-    end );
+    end, 1 );
     
     ##
     AddIdentityMorphism( D,
@@ -135,6 +158,70 @@ InstallGlobalFunction( FiniteSkeletalDiscreteCategory,
       function( D, morphism_1, morphism_2 )
         
         return morphism_1;
+        
+    end );
+    
+    ##
+    AddIsMonomorphism( D,
+      function( D, mor )
+        
+        return true;
+        
+    end, 1 );
+    
+    ##
+    AddIsEpimorphism( D,
+      function( D, mor )
+        
+        return true;
+        
+    end, 1 );
+    
+    ##
+    AddIsIsomorphism( D,
+      function( D, mor )
+        
+        return true;
+        
+    end, 1 );
+    
+    ##
+    AddInverseForMorphisms( D,
+      function( D, alpha )
+        
+        return IdentityMorphism( D, Source( alpha ) );
+        
+    end );
+    
+    ##
+    AddIsLiftable( D,
+      function( D, mor1, mor2 )
+        
+        return true;
+        
+    end, 1 );
+    
+    ##
+    AddLift( D,
+      function( D, alpha, beta )
+        
+        return IdentityMorphism( D, Source( alpha ) );
+        
+    end );
+    
+    ##
+    AddIsColiftable( D,
+      function( D, mor1, mor2 )
+        
+        return true;
+        
+    end, 1 );
+    
+    ##
+    AddColift( D,
+      function( D, alpha, beta )
+        
+        return IdentityMorphism( D, Range( alpha ) );
         
     end );
     
@@ -160,7 +247,7 @@ InstallGlobalFunction( FiniteSkeletalDiscreteCategory,
         
         return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", D ) );
         
-    end );
+    end, 1 );
     
     ## all morphisms are identity morphisms, which are represented by the empty word
     AddDecompositionOfMorphismInFinitelyGeneratedCategory( D,
@@ -168,7 +255,7 @@ InstallGlobalFunction( FiniteSkeletalDiscreteCategory,
         
         return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", D ) );
         
-    end );
+    end, 1 );
     
     ##
     AddSetOfDefiningRelationsOfCategory( D,
@@ -177,6 +264,12 @@ InstallGlobalFunction( FiniteSkeletalDiscreteCategory,
         return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", D ) );
         
     end, 1 );
+    
+    if IsCapCategory( CAP_NAMED_ARGUMENTS.range_cat ) then
+        
+        SET_RANGE_CATEGORY_Of_HOMOMORPHISM_STRUCTURE( D, CAP_NAMED_ARGUMENTS.range_cat );
+        
+    fi;
     
     ##
     AddMorphismsOfExternalHom( D,

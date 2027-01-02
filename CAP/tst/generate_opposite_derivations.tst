@@ -1,6 +1,6 @@
 gap> START_TEST( "generate_opposite_derivations" );
 
-gap> # drop_example_in_Julia
+#@if LoadPackage( "CompilerForCAP", ">= 2026.12-04", false ) = true
 
 #
 gap> LoadPackage( "CompilerForCAP", false );
@@ -497,5 +497,9 @@ gap> if not IsExistingFileInPackageForHomalg( "CAP", "DerivedMethods.autogen.gi"
 >   
 > fi;
 
+#@fi
+
 #
 gap> STOP_TEST( "generate_opposite_derivations" );
+
+gap> # drop_example_in_Julia
